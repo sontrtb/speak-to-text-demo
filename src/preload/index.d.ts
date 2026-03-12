@@ -4,5 +4,9 @@ declare global {
   interface Window {
     electron: ElectronAPI
     api: unknown
+
+    electronAPI: {
+      getDesktopSources: (options: any) => Promise<any[]>
+    }
   }
 }

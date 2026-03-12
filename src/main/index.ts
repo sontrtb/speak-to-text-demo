@@ -1,7 +1,44 @@
-import { app, shell, BrowserWindow, ipcMain } from 'electron'
+import { app, shell, BrowserWindow, ipcMain, desktopCapturer, systemPreferences, dialog } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
+
+let screenPermissionDialogShown = false
+
+ipcMain.handle('jitsi-screen-sharing-get-sources', async (_event, options) => {
+  if (process.platform === 'darwin') {
+    const status = systemPreferences.getMediaAccessStatus('screen')
+    if (status !== 'granted') {
+      if (!screenPermissionDialogShown) {
+        screenPermissionDialogShown = true
+        dialog.showMessageBox({
+          type: 'warning',
+          title: 'Screen Recording Permission Required',
+          message:
+            'This app needs Screen Recording permission to share your screen.\n\nPlease go to System Settings → Privacy & Security → Screen Recording and enable this app, then restart.',
+          buttons: ['Open System Settings', 'Cancel'],
+          defaultId: 0
+        }).then(({ response }) => {
+          if (response === 0) {
+            shell.openExternal(
+              'x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture'
+            )
+          }
+        })
+      }
+      throw new Error('Screen recording permission not granted.')
+    }
+  }
+
+  const sources = await desktopCapturer.getSources(options)
+
+  return sources.map((item) => ({
+    ...item,
+    thumbnail: {
+      dataUrl: item.thumbnail.toDataURL()
+    }
+  }))
+})
 
 function createWindow(): void {
   // Create the browser window.

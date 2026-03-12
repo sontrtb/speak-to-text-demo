@@ -40,18 +40,31 @@ function LiveMeeting(props: LiveMeetingProps) {
                 }}
                 onApiReady={(externalApi) => {
                     setJitsiApi(externalApi)
+
+                    if (window.electronAPI) {
+                        externalApi.on('_requestDesktopSources', async (request, callback) => {
+                            const { options } = request
+
+                            window.electronAPI.getDesktopSources(options)
+                                .then((sources) => {
+                                    callback({ sources })
+                                })
+                                .catch((error) => {
+                                    callback({ error })
+                                })
+                        })
+                    }
                 }}
                 getIFrameRef={(iframeRef) => {
                     iframeRef.style.height = '100%';
                     iframeRef.style.width = '100%';
-                    iframeRef.allow = 'camera; microphone; display-capture; autoplay; clipboard-write';
                 }}
             />
 
             <MeetingCaption />
 
             <button className="absolute z-60 top-2 right-2 bg-white p-1 rounded-lg cursor-pointer">
-                <Fullscreen size={32}/>
+                <Fullscreen size={32} />
             </button>
         </div>
     )
