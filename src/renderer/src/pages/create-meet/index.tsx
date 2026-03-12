@@ -1,0 +1,117 @@
+import Title from "@/components/ui/title"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Separator } from "@/components/ui/separator"
+import { Info, LayoutDashboard, Users, Vote } from "lucide-react"
+import InforMeet from "./components/infor-meet"
+import Members from "./components/members"
+import Voting from "./components/voting"
+import RoomMap from "./components/room-map"
+import { createRoomSchema } from "./validaton"
+import type { ICreateRoomForm } from "./validaton";
+import { yupResolver } from "@hookform/resolvers/yup"
+import { FormProvider, useForm } from "react-hook-form"
+import type { SubmitHandler } from "react-hook-form";
+import { Button } from "@/components/ui/button"
+import { errorToast, successToast } from "@/lib/toast"
+import { useMutation } from "@tanstack/react-query"
+import { createRoom } from "@/apis/room"
+import { useNavigate } from "react-router-dom"
+
+function CreateMeet() {
+    const navigate = useNavigate()
+
+    const form = useForm({
+        resolver: yupResolver(createRoomSchema),
+        defaultValues: {
+            expectedStartTime: new Date(),
+            votes: []
+        },
+    })
+
+    console.log("form", form.formState.errors)
+
+    const createRoomMutation = useMutation({
+        mutationFn: createRoom,
+        onSuccess: () => {
+            successToast("Tạo mới thành công")
+            navigate("/dashboard")
+        },
+    })
+
+    const validationData = (data: ICreateRoomForm) => {
+        const isChuTri = data.personal?.find(d => d.isChuTri)
+        if(!isChuTri) {
+            errorToast("Vui lòng chọn người chủ trì")
+            return false
+        }
+
+        const isRoom = data.roomId
+        if(!isRoom) {
+            errorToast("Vui lòng chọn phòng")
+            return false
+        }
+
+        const isName = data.name && data.name.length > 0
+        if(!isName) {
+            errorToast("Vui lòng nhập tên cuộc họp")
+            return false
+        }
+
+        return true;
+    }
+
+    const onSubmit: SubmitHandler<ICreateRoomForm> = (data) => {
+        if(!validationData(data)) return;    
+        createRoomMutation.mutate(data)
+    }
+
+    return (
+        <FormProvider {...form}>
+            <form className="p-4" onSubmit={form.handleSubmit(onSubmit)}>
+                <Title>Tạo cuộc họp mới</Title>
+
+                <Separator className="my-4" />
+
+                <Tabs defaultValue="infor">
+                    <TabsList>
+                        <TabsTrigger value="infor">
+                            <Info />
+                            Thông tin cuộc họp
+                        </TabsTrigger>
+                        <TabsTrigger value="members">
+                            <Users />
+                            Thành viên
+                        </TabsTrigger>
+                        <TabsTrigger value="voting">
+                            <Vote />
+                            Biểu quyết
+                        </TabsTrigger>
+                        <TabsTrigger value="room-map">
+                            <LayoutDashboard />
+                            Sơ đồ phòng họp
+                        </TabsTrigger>
+                    </TabsList>
+
+                    <TabsContent value="infor" forceMount className="data-[state=inactive]:hidden">
+                        <InforMeet form={form as any} />
+                    </TabsContent>
+                    <TabsContent value="members" forceMount className="data-[state=inactive]:hidden">
+                        <Members form={form as any} />
+                    </TabsContent>
+                    <TabsContent value="voting" forceMount className="data-[state=inactive]:hidden">
+                        <Voting />
+                    </TabsContent>
+                    <TabsContent value="room-map" forceMount className="data-[state=inactive]:hidden">
+                        <RoomMap form={form as any} />
+                    </TabsContent>
+                </Tabs>
+
+                <Button className="mt-4 float-right" type="submit">
+                    + Tạo cuộc họp
+                </Button>
+            </form>
+        </FormProvider>
+    )
+}
+
+export default CreateMeet

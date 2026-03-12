@@ -1,0 +1,238 @@
+import { useEffect, useRef, useState } from "react";
+import { Bot, Send, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
+import { useMutation } from "@tanstack/react-query";
+import { askAi } from "@/apis/ai";
+
+type Message = {
+    id: number;
+    role: "ai" | "user";
+    text: string;
+};
+
+const INITIAL_MESSAGES: Message[] = [
+    {
+        id: 1,
+        role: "ai",
+        text: "Xin chào! Bạn muốn hỏi gì về phòng họp, lịch đặt phòng hoặc tính năng hệ thống?",
+    },
+];
+
+function ChatAI() {
+    const [isOpen, setIsOpen] = useState(false);
+
+    const [mesage, setMessage] = useState("")
+    const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
+
+    // --- Drag logic dùng useRef để tránh stale closure ---
+    const containerRef = useRef<HTMLDivElement>(null);
+    const positionRef = useRef({ x: 0, y: 0 });
+    const dragRef = useRef<{
+        active: boolean;
+        startMouse: { x: number; y: number };
+        startPos: { x: number; y: number };
+    } | null>(null);
+    const hasDraggedRef = useRef(false);
+    const [, forceUpdate] = useState(0);
+    const bottomRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        function onMouseMove(e: MouseEvent) {
+            if (!dragRef.current?.active) return;
+            const dx = e.clientX - dragRef.current.startMouse.x;
+            const dy = e.clientY - dragRef.current.startMouse.y;
+            // Chỉ tính là kéo khi di chuyển hơn 4px
+            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+                hasDraggedRef.current = true;
+            }
+            positionRef.current = {
+                x: dragRef.current.startPos.x + dx,
+                y: dragRef.current.startPos.y + dy,
+            };
+            forceUpdate((n) => n + 1);
+        }
+
+        function onMouseUp() {
+            if (dragRef.current?.active) {
+                dragRef.current = null;
+            }
+        }
+
+        window.addEventListener("mousemove", onMouseMove);
+        window.addEventListener("mouseup", onMouseUp);
+        return () => {
+            window.removeEventListener("mousemove", onMouseMove);
+            window.removeEventListener("mouseup", onMouseUp);
+        };
+    }, []);
+
+    function handleButtonMouseDown(e: React.MouseEvent) {
+        hasDraggedRef.current = false;
+        dragRef.current = {
+            active: true,
+            startMouse: { x: e.clientX, y: e.clientY },
+            startPos: { ...positionRef.current },
+        };
+    }
+
+    function handleButtonClick() {
+        // Nếu vừa kéo thì không toggle chat
+        if (hasDraggedRef.current) return;
+        setIsOpen((prev) => !prev);
+    }
+
+    // --- Tự động cuộn xuống khi có tin nhắn mới hoặc mở chat ---
+    useEffect(() => {
+        if (isOpen) {
+            bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+        }
+    }, [messages, isOpen]);
+
+    // --- Click ngoài để đóng ---
+    useEffect(() => {
+        if (!isOpen) return;
+        function handleClickOutside(e: MouseEvent) {
+            if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+                setIsOpen(false);
+            }
+        }
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, [isOpen]);
+
+    const { x, y } = positionRef.current;
+
+    // Gửi tin nhắn
+    const askAiMutation = useMutation({
+        mutationFn: askAi,
+        onSuccess: (res) => {
+            const newMessage: Message = {
+                id: new Date().getTime(),
+                role: "ai",
+                text: res.answer
+            }
+            setMessages(pre => [...pre, newMessage])
+        }
+    })
+    const onSend = () => {
+        const newMessage: Message = {
+            id: new Date().getTime(),
+            role: "user",
+            text: mesage
+        }
+        setMessages(pre => [...pre, newMessage])
+        askAiMutation.mutate({
+            question: mesage
+        })
+        setMessage("")
+    }
+
+    return (
+        <div
+            ref={containerRef}
+            className="fixed bottom-6 right-6 z-9999 flex flex-col items-end gap-3"
+            style={{ transform: `translate3d(${x}px, ${y}px, 0)` }}
+        >
+            {/* Cửa sổ chat */}
+            {isOpen && (
+                <div className="w-100 rounded-2xl border border-border bg-white text-card-foreground shadow-2xl flex flex-col overflow-hidden">
+                    {/* Header */}
+                    <div
+                        className="flex items-center justify-between gap-2 bg-primary px-4 py-3 select-none"
+                    >
+                        <div className="flex items-center gap-2 min-w-0">
+                            <div className="flex items-center justify-center size-8 rounded-full bg-white/15 shrink-0">
+                                <Bot className="size-4 text-primary-foreground" />
+                            </div>
+                            <div className="flex flex-col min-w-0">
+                                <span className="text-[11px] font-medium text-primary-foreground/70 uppercase tracking-wide leading-none mb-0.5">
+                                    AI trợ lý
+                                </span>
+                                <div className="flex items-center gap-1.5">
+                                    <span className="size-2 rounded-full bg-green-400 shadow-[0_0_0_3px_rgba(74,222,128,0.3)] shrink-0" />
+                                    <span className="text-sm font-semibold text-primary-foreground truncate">
+                                        Chat hỏi đáp thông minh
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0">
+                            <Button
+                                variant="ghost"
+                                size="icon"
+                                className="size-7 rounded-full text-primary-foreground hover:bg-white/20 hover:text-primary-foreground"
+                                onClick={() => setIsOpen(false)}
+                            >
+                                <X className="size-4" />
+                            </Button>
+                        </div>
+                    </div>
+
+                    {/* Messages */}
+                    <ScrollArea className="h-120 px-3 py-3">
+                        <div className="flex flex-col gap-3">
+                            {messages.map((msg) =>
+                                msg.role === "ai" ? (
+                                    <div key={msg.id} className="flex items-start gap-2 max-w-[88%]">
+                                        <div className="flex items-center justify-center size-6 rounded-full bg-primary/10 shrink-0 mt-0.5">
+                                            <Bot className="size-3.5 text-primary" />
+                                        </div>
+                                        <div className="rounded-2xl rounded-tl-sm bg-muted px-3 py-2 text-sm leading-relaxed">
+                                            {msg.text}
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <div key={msg.id} className="flex justify-end">
+                                        <div className="max-w-[88%] rounded-2xl rounded-tr-sm bg-primary px-3 py-2 text-sm text-primary-foreground leading-relaxed">
+                                            {msg.text}
+                                        </div>
+                                    </div>
+                                )
+                            )}
+                            <div ref={bottomRef} />
+                        </div>
+                    </ScrollArea>
+
+                    <Separator />
+
+                    {/* Footer */}
+                    <div
+                        className="flex items-center gap-2 p-3"
+                    >
+                        <Input
+                            className="h-9 rounded-full bg-muted border-0 focus-visible:ring-1"
+                            placeholder="Nhập câu hỏi của bạn..."
+                            value={mesage}
+                            onChange={e => setMessage(e.target.value)}
+                        />
+                        <Button
+                            isLoading={askAiMutation.isPending}
+                            type="button"
+                            size="icon"
+                            className="size-9 rounded-full shrink-0"
+                            onClick={onSend}
+                        >
+                            {!askAiMutation.isPending && <Send className="size-4" />}
+                        </Button>
+                    </div>
+                </div>
+            )}
+
+            {/* Nút trôi nổi — kéo để di chuyển, nhấn để mở/đóng chat */}
+            <Button
+                size="icon"
+                className="size-18 rounded-full shadow-xl text-lg cursor-grab hover:opacity-100"
+                onMouseDown={handleButtonMouseDown}
+                onClick={handleButtonClick}
+                title="Hỏi đáp AI"
+            >
+                {isOpen ? <X className="size-10" /> : <Bot className="size-10" />}
+            </Button>
+        </div>
+    );
+}
+
+export default ChatAI;

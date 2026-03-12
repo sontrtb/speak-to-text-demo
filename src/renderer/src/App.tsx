@@ -1,0 +1,37 @@
+import { Routes, Route } from 'react-router-dom'
+import HomePage from '@/pages/home'
+import { SignIn } from '@/pages/sign-in'
+import DashboardPage from '@/pages/dashboard'
+import CreateMeet from '@/pages/create-meet'
+import Settings from '@/pages/settings'
+import SettingsProfile from '@/pages/settings/profile'
+import ChangePassword from '@/pages/settings/change-password'
+import FaceId from '@/pages/settings/face-id'
+import MettingRoom from '@/pages/metting-room'
+import AuthenticatedLayout from '@/layouts/authenticated-layout'
+import SidebarLayout from '@/layouts/sidebar-layout'
+
+import '@excalidraw/excalidraw/index.css'
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/sign-in" element={<SignIn />} />
+
+      <Route element={<AuthenticatedLayout />}>
+        <Route element={<SidebarLayout />}>
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/create-meet" element={<CreateMeet />} />
+          <Route path="/settings" element={<Settings />}>
+            <Route index element={<SettingsProfile />} />
+            <Route path="change-password" element={<ChangePassword />} />
+            <Route path="face-id" element={<FaceId />} />
+          </Route>
+        </Route>
+
+        <Route path="/meeting-room/:id" element={<MettingRoom />} />
+      </Route>
+    </Routes>
+  )
+}

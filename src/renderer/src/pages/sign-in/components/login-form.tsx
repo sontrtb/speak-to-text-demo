@@ -1,0 +1,155 @@
+import {
+    Field,
+    FieldGroup,
+    FieldLabel,
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import type { ILoginForm } from "../validation"
+import type { SubmitHandler } from "react-hook-form";
+import { useForm } from "react-hook-form"
+import { Separator } from "@/components/ui/separator"
+import { useMutation } from "@tanstack/react-query"
+import { login } from "@/apis/auth"
+import { successToast } from "@/lib/toast"
+import { useUserStore  } from "@/stores/useUserStore"
+import type {IUserStore} from "@/stores/useUserStore";
+import { useNavigate, useSearchParams } from "react-router-dom"
+import { Button } from "@/components/ui/button"
+import {
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog"
+import { useRef, useState } from "react";
+import FaceDetection from "@/components/face-detection";
+import type { IFaceDetectionRef } from "@/components/face-detection";
+import { loginFaceImage } from "@/apis/face-id";
+import { listMeeting } from "@/apis/meeting";
+import type { IListMeetingParams } from "@/apis/meeting";
+import moment from "moment";
+import type { IDataResponse } from "@/apis/root-api";
+
+function LoginForm() {
+    const { setUser } = useUserStore()
+    const navigate = useNavigate()
+    const [searchParams] = useSearchParams()
+    const redirect = searchParams.get("redirect") ?? undefined
+
+    const [openFaceId, setOpenFaceId] = useState(false)
+
+    const params: IListMeetingParams = {
+        expectedStartTime: moment().format("YYYY-MM-DD")
+    }
+    const listMeetingQuery = useMutation({
+        mutationFn: listMeeting
+    })
+
+    const onLoginSuccess = (res: IDataResponse<IUserStore>) => {
+        if (res.data) {
+            setUser(res.data)
+
+            listMeetingQuery.mutate(params, {
+                onSuccess: (listMeet) => {
+                    const liveMeeting = listMeet.data?.data?.find(m => m.status === 1 || m.status === 0)
+                    if (liveMeeting) {
+                        navigate(`/meeting-room/${liveMeeting.id}`)
+                    } else {
+                        navigate(redirect ?? "/dashboard")
+                    }
+                }
+            })
+        }
+    }
+
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<ILoginForm>()
+
+    const loginMutation = useMutation({
+        mutationFn: login,
+        onSuccess: (res) => {
+            successToast("Đăng nhập thành công")
+            onLoginSuccess(res)
+        },
+    })
+
+    const onSubmit: SubmitHandler<ILoginForm> = (data) => {
+        loginMutation.mutate(data)
+    }
+
+    // face id
+    const faceDetectionRef = useRef<IFaceDetectionRef>(null)
+
+    const registerFaceImageMutation = useMutation({
+        mutationFn: loginFaceImage,
+        onSuccess: (res) => {
+            setOpenFaceId(false)
+            successToast("Đăng nhập Face ID thành công")
+            onLoginSuccess(res)
+        }
+    })
+
+    const handleImageFace = async () => {
+        const imageFace = await faceDetectionRef.current?.getImageFace()
+
+        if (imageFace && !registerFaceImageMutation.isPending) {
+            console.log("imageFace", URL.createObjectURL(imageFace))
+            registerFaceImageMutation.mutate(imageFace)
+        }
+    }
+
+    return (
+        <form onSubmit={handleSubmit(onSubmit)} className="w-md mt-4 pb-8">
+            <FieldGroup>
+                <Field>
+                    <FieldLabel>Tên đăng nhập</FieldLabel>
+                    <Input
+                        placeholder="abc123"
+                        {...register("username")}
+                    />
+                </Field>
+
+                <Field>
+                    <FieldLabel>Mật khẩu</FieldLabel>
+                    <Input type="password" {...register("password")} />
+                </Field>
+
+                <Field>
+                    <Button
+                        type="submit"
+                        isLoading={listMeetingQuery.isPending}
+                    >Đăng nhập</Button>
+                    <Separator className="my-4" />
+
+                    <Button variant="outline" type="button" onClick={() => setOpenFaceId(true)}>
+                        Đăng nhập bằng Face ID
+                    </Button>
+                </Field>
+            </FieldGroup>
+
+            <Dialog open={openFaceId} onOpenChange={setOpenFaceId}>
+                <DialogContent className="max-w-210!">
+                    <DialogHeader className="w-200">
+                        <DialogTitle>Đăng nhập bằng Face ID</DialogTitle>
+                    </DialogHeader>
+
+                    <div className="w-full flex justify-center mt-4">
+                        <FaceDetection
+                            ref={faceDetectionRef}
+                            onChecked={(checked) => {
+                                if (checked) {
+                                    handleImageFace()
+                                }
+                            }}
+                        />
+                    </div>
+                </DialogContent>
+            </Dialog>
+        </form>
+    )
+}
+
+export default LoginForm

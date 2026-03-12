@@ -1,0 +1,89 @@
+import { Mic, MicOff, Video, VideoOff } from "lucide-react";
+import { useMutation } from "@tanstack/react-query";
+import { controlParticipantState, ESyncParticipantStateAction } from "@/apis/meeting";
+import { useMeeting } from "../../providers/metting-provider";
+import { useUserMeeting } from "../../providers/user-metting-provider";
+import type { IMember } from "../../providers/user-metting-provider";
+import { Badge } from "@/components/ui/badge";
+import ButtonTool from "../button-tool";
+
+const AVATAR_PLACEHOLDER = "https://cellphones.com.vn/sforum/wp-content/uploads/2023/12/anh-dai-dien-zalo-30.jpg";
+
+function MembersGrid() {
+    const { meeting } = useMeeting();
+    const { members, isMainMember } = useUserMeeting();
+
+    const controlParticipantStateMutation = useMutation({
+        mutationFn: controlParticipantState,
+    });
+
+    const toggleControlParticipantState = (member: IMember, action: ESyncParticipantStateAction) => {
+        controlParticipantStateMutation.mutate({
+            meetingId: meeting.id,
+            username: member.userName,
+            action,
+            value: action === ESyncParticipantStateAction.audio ? !member.micOn : !member.cameraOn,
+        });
+    };
+
+    return (
+        <div className="overflow-y-auto hide-scrollbar h-[calc(100vh-180px)]">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                {members.map((member) => (
+                    <div
+                        key={member.id}
+                        className="aspect-square rounded-xl overflow-hidden"
+                    >
+                        <div
+                            className="relative w-full h-full bg-cover bg-center"
+                            style={{
+                                backgroundImage: `url(${AVATAR_PLACEHOLDER})`,
+                            }}
+                        >
+                            <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent" />
+
+                            <div className="absolute inset-0 flex flex-col justify-between p-2">
+                                <div className="flex flex-wrap gap-1">
+                                    {member.isChuTri && (
+                                        <Badge className="bg-green-500/90 text-xs">⭐ Chủ trì</Badge>
+                                    )}
+                                    {member.isThuKy && (
+                                        <Badge className="bg-orange-500/90 text-xs">Thư ký</Badge>
+                                    )}
+                                </div>
+
+                                <div>
+                                    <p className="font-medium text-white text-sm truncate drop-shadow-md">
+                                        {member.fullName ?? member.userName}
+                                    </p>
+                                    {isMainMember && meeting.status === 1 && (
+                                        <div className="flex items-center gap-1 mt-1.5" onClick={(e) => e.stopPropagation()}>
+                                            <ButtonTool
+                                                isOn={!member.micOn}
+                                                icon={MicOff}
+                                                iconOff={Mic}
+                                                onClick={() => toggleControlParticipantState(member, ESyncParticipantStateAction.audio)}
+                                            />
+                                            <ButtonTool
+                                                isOn={!member.cameraOn}
+                                                icon={VideoOff}
+                                                iconOff={Video}
+                                                onClick={() => toggleControlParticipantState(member, ESyncParticipantStateAction.video)}
+                                            />
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+
+            {members.length === 0 && (
+                <p className="text-center text-sm text-muted-foreground py-8">Không có thành viên nào</p>
+            )}
+        </div>
+    );
+}
+
+export default MembersGrid;

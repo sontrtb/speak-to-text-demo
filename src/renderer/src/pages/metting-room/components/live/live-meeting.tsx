@@ -1,0 +1,61 @@
+import { JitsiMeeting } from "@jitsi/react-sdk";
+import type { IJitsiMeetExternalApi } from "@jitsi/react-sdk/lib/types";
+import { useMeeting } from "../../providers/metting-provider";
+import { useUserStore } from "@/stores/useUserStore";
+import MeetingCaption from "./meeting-caption";
+import { Fullscreen } from "lucide-react";
+
+interface LiveMeetingProps {
+    setJitsiApi: React.Dispatch<React.SetStateAction<IJitsiMeetExternalApi | null>>
+}
+
+function LiveMeeting(props: LiveMeetingProps) {
+    const { setJitsiApi } = props
+
+    const { meeting } = useMeeting()
+    const { user } = useUserStore()
+
+    return (
+        <div className="relative w-full h-[calc(100vh-190px)] bg-black overflow-hidden rounded-lg">
+            <JitsiMeeting
+                domain="meet.d2s.com.vn:8443"
+                roomName={meeting.id}
+                configOverwrite={{
+                    toolbarButtons: [],
+                    prejoinConfig: {
+                        enabled: false
+                    },
+                    startWithAudioMuted: true,
+                    disableModeratorIndicator: true,
+                    startScreenSharing: true,
+                    enableEmailInStats: false,
+                    tileViewEnabled: true
+                }}
+                interfaceConfigOverwrite={{
+                    DISABLE_JOIN_LEAVE_NOTIFICATIONS: true
+                }}
+                userInfo={{
+                    displayName: user?.accountInfo.fullName ?? "AN",
+                    email: user?.accountInfo.email ?? ""
+                }}
+                onApiReady={(externalApi) => {
+                    setJitsiApi(externalApi)
+                }}
+                getIFrameRef={(iframeRef) => {
+                    iframeRef.style.height = '100%';
+                    iframeRef.style.width = '100%';
+                    iframeRef.allow = 'camera; microphone; display-capture; autoplay; clipboard-write';
+                }}
+            />
+
+            <MeetingCaption />
+
+            <button className="absolute z-60 top-2 right-2 bg-white p-1 rounded-lg cursor-pointer">
+                <Fullscreen size={32}/>
+            </button>
+        </div>
+    )
+}
+
+export default LiveMeeting
+
