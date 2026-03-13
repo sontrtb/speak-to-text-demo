@@ -1,4 +1,5 @@
 import BackgroundAuth from "@/components/background-auth";
+import logoBca from "@/assets/logo_bca.png";
 import { Button } from "@/components/ui/button";
 import { useUserStore } from "@/stores/useUserStore";
 import { Link } from "react-router-dom";
@@ -15,7 +16,7 @@ function HomePage() {
                     <div className="flex justify-center mb-6">
                         <div className="w-32 h-32 flex items-center justify-center">
                             <img
-                                src="/logo_bca.png"
+                                src={logoBca}
                                 alt="Logo C06 Bộ Công an"
                                 className="w-full h-full object-contain"
                             />

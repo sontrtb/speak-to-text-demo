@@ -1,5 +1,6 @@
 import type { IFilesCommon } from "@/apis/meeting"
 import formatBytes from "@/lib/format-bytes"
+import { getFileIcon } from "@/lib/file-icon"
 
 interface IFileItemMeetingMinutes {
     setFileSelected: React.Dispatch<React.SetStateAction<IFilesCommon | undefined>>
@@ -15,7 +16,7 @@ function FileItemMeetingMinutes(props: IFileItemMeetingMinutes) {
             onClick={() => setFileSelected(file)}
         >
             <img
-                src={`/${file.icon}`}
+                src={getFileIcon(file.icon)}
                 className="w-8 h-8 shrink-0"
             />
 

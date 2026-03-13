@@ -5,6 +5,7 @@ import {
 } from "@/components/ui/card"
 
 import BackgroundAuth from "@/components/background-auth"
+import logoBca from "@/assets/logo_bca.png"
 import LoginForm from "./components/login-form"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import LoginGuestForm from "./components/login-guest-form"
@@ -21,7 +22,7 @@ export function SignIn() {
                             <div className="flex justify-center mb-4">
                                 <div className="w-20 h-20 flex items-center justify-center">
                                     <img
-                                        src="/logo_bca.png"
+                                        src={logoBca}
                                         alt="Logo C06 Bộ Công an"
                                         className="w-full h-full object-contain"
                                     />

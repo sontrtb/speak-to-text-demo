@@ -1,4 +1,5 @@
 import { EManagerMeeting } from "@/apis/auth"
+import logoBca from "@/assets/logo_bca.png"
 import {
     Sidebar,
     SidebarContent,
@@ -46,7 +47,7 @@ export function AppSidebar() {
         <Sidebar collapsible="icon">
             <SidebarHeader>
                 <img
-                    src="/logo_bca.png"
+                    src={logoBca}
                     alt="Logo C06 Bộ Công an"
                     className="w-full pt-6 object-contain"
                 />

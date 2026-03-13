@@ -1,4 +1,5 @@
 import { errorToast } from "@/lib/toast";
+import { getFileIcon } from "@/lib/file-icon";
 import React, { useEffect } from "react";
 import { FileInput, LoaderCircle, Trash } from "lucide-react";
 import { Input } from "./input";
@@ -65,7 +66,7 @@ function InputFile({
                 files.map((file) => (
                     <div key={file.id} className="flex gap-4 p-2 items-center border rounded-md mb-2">
                         <img
-                            src={`/${file.icon}`}
+                            src={getFileIcon(file.icon)}
                             className="w-8 h-8 shrink-0"
                         />
 

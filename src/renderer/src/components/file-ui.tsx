@@ -1,5 +1,6 @@
 import type { IFile } from "@/apis/file"
 import formatBytes from "@/lib/format-bytes"
+import { getFileIcon } from "@/lib/file-icon"
 import { Button } from "./ui/button"
 import { Eye } from "lucide-react"
 import {
@@ -15,7 +16,7 @@ function FileUi({ file }: { file: IFile }) {
         <div className="border rounded-md mt-2 flex justify-between items-center">
             <div className="flex gap-4 p-2 items-center">
                 <img
-                    src={`/${file.icon}`}
+                    src={getFileIcon(file.icon)}
                     className="w-8 h-8 shrink-0"
                 />
 

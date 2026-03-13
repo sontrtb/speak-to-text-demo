@@ -1,3 +1,4 @@
+import bgMeetingRoom from "@/assets/img/bg_meeting-room.png"
 import Documents from "./components/doccuments"
 import Voting from "./components/voting"
 import { useNavigate, useParams } from "react-router-dom";
@@ -131,7 +132,7 @@ function MettingRoom() {
                 <div
                     className="relative flex flex-col min-h-screen bg-center bg-no-repeat"
                     style={{
-                        backgroundImage: "url(/img/bg_meeting-room.png)",
+                        backgroundImage: `url(${bgMeetingRoom})`,
                         backgroundSize: "100% 100%",
                     }}
                 >
