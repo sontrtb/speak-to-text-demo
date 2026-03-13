@@ -28,7 +28,6 @@ function ModalJoinMeet(props: IModalJoinMeet) {
     const {
         register,
         handleSubmit,
-        formState: { errors },
     } = useForm<{ code: string }>()
 
     const onSubmit: SubmitHandler<{ code: string }> = (data) => {

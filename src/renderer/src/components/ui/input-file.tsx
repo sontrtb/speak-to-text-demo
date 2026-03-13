@@ -1,6 +1,6 @@
 import { errorToast } from "@/lib/toast";
 import React, { useEffect } from "react";
-import { Eye, FileInput, LoaderCircle, Trash } from "lucide-react";
+import { FileInput, LoaderCircle, Trash } from "lucide-react";
 import { Input } from "./input";
 import { useMutation } from "@tanstack/react-query";
 import { uploadFile } from "@/apis/file";
@@ -57,10 +57,6 @@ function InputFile({
                 files: file,
             })
         }
-    };
-
-    const handlePreview = (f?: IFile) => {
-        if (f) window.open(f.fileName);
     };
 
     return (

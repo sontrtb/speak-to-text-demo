@@ -19,7 +19,7 @@ export const formCreateVoteSchema = yup.object({
 
   time: yup
     .number()
-    .transform((value, originalValue) => {
+    .transform((_value, originalValue) => {
       return originalValue === "" ? undefined : Number(originalValue)
     })
     .typeError("Time must be a number")

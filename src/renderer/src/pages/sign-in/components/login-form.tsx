@@ -65,7 +65,6 @@ function LoginForm() {
     const {
         register,
         handleSubmit,
-        formState: { errors },
     } = useForm<ILoginForm>()
 
     const loginMutation = useMutation({

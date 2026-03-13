@@ -3,12 +3,10 @@ import { cn } from "@/lib/utils"
 import { Excalidraw } from "@excalidraw/excalidraw"
 import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types"
 import { Eraser, PenLine } from "lucide-react"
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import { useMeeting } from "../providers/metting-provider"
 import { useUserStore } from "@/stores/useUserStore"
 import throttle from "lodash.throttle"
-import { EActionNoti, useNotificationStore } from "@/stores/useNotificationStore";
-
 type Tool = "freedraw" | "eraser"
 
 export default function Whiteboard() {
@@ -23,7 +21,7 @@ export default function Whiteboard() {
 
     const throttledBroadcastTranscription = useMemo(() => {
         return throttle(
-            (payload: IBroadcastTranscription) => {
+            (_payload: IBroadcastTranscription) => {
                 // broadcastTranscriptionMutation.mutate(payload);
             },
             1000,

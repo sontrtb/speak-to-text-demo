@@ -77,7 +77,7 @@ function VideoConference() {
                         <h4 className="font-medium mb-3">Điểm cầu khả dụng</h4>
 
                         {
-                            [1, 2, 3].map((e, index) => (
+                            [1, 2, 3].map((_e, index) => (
                                 <div key={index}
                                     className="bg-card border border-gray-200 rounded-lg p-3 hover:border-[#003d82] transition-colors cursor-pointer mb-2"
                                 >

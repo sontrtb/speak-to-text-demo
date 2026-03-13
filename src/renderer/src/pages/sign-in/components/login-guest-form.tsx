@@ -26,7 +26,6 @@ function LoginGuestForm() {
     const {
         register,
         handleSubmit,
-        formState: { errors },
     } = useForm<{ name: string, meetingId: string }>({
         // resolver: yupResolver(formCreateVoteSchema),
         defaultValues: {

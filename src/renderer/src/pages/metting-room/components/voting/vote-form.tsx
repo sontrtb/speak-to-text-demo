@@ -34,9 +34,7 @@ function VoteForm(props: IVoteForm) {
     const {
         register,
         handleSubmit,
-        reset,
         control,
-        formState: { errors },
     } = useForm<ICreateVoteForm>({
         disabled: type === "view",
         resolver: yupResolver(formCreateVoteSchema),

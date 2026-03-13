@@ -25,7 +25,7 @@ function MemberDrag(props: IMemberDrag) {
             )}
         >
             <div className="w-12 h-12 bg-linear-to-br from-lime-400 to-green-500 rounded-full flex items-center justify-center text-white font-bold shadow-md">
-                {getInitials(member.fullName)}
+                {getInitials(member.fullName ?? '')}
             </div>
             <div className="flex-1">
                 <h4 className="font-semibold text-gray-900 truncate">{member.fullName}</h4>

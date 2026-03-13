@@ -1,6 +1,6 @@
 import DocumentsList from "./documents-list"
 import chooseFile from "@/lib/choose-file"
-import { Plus, Upload } from "lucide-react"
+import { Upload } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useMeeting } from "../../providers/metting-provider"
 import { useMutation, useQueryClient } from "@tanstack/react-query"

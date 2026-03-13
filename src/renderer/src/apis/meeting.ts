@@ -1,5 +1,4 @@
 import rootApi from "./root-api";
-import type { IMeetingVote } from "./vote";
 
 export interface IMeeting {
     id: string;
@@ -116,6 +115,8 @@ export interface IUserMeeting {
 
   isActive: boolean;
 }
+
+export type ITreeOrgAndUser = IUserMeeting;
 
 export interface IToggleAllMedia {
     action: ESyncParticipantStateAction;

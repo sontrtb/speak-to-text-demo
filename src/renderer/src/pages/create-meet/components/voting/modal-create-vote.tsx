@@ -33,7 +33,6 @@ function ModalCreateVote(props: IModalCreateVote) {
         handleSubmit,
         reset,
         control,
-        formState: { errors },
     } = useForm({
         resolver: yupResolver(formCreateVoteSchema),
         defaultValues: {

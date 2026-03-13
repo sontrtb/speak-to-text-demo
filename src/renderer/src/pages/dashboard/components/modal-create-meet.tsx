@@ -31,7 +31,6 @@ function ModalCreateMeet(props: IModalCreateMeet) {
     const {
         register,
         handleSubmit,
-        formState: { errors },
     } = useForm<{ name: string }>({
         defaultValues: {
             name: `Cuộc họp ngày ${moment().format("DD/MM/YYYY")}`
