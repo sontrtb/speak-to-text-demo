@@ -3,6 +3,8 @@ import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 
+import { machineIdSync } from "node-machine-id";
+
 let screenPermissionDialogShown = false
 
 ipcMain.handle('jitsi-screen-sharing-get-sources', async (_event, options) => {
@@ -58,6 +60,8 @@ function createWindow(): void {
     mainWindow.show()
   })
 
+  
+
   mainWindow.webContents.setWindowOpenHandler((details) => {
     shell.openExternal(details.url)
     return { action: 'deny' }
@@ -88,6 +92,10 @@ app.whenReady().then(() => {
 
   // IPC test
   ipcMain.on('ping', () => console.log('pong'))
+
+  ipcMain.handle('getDeviceId', () => {
+    return machineIdSync()
+  })
 
   createWindow()
 

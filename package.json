@@ -74,6 +74,7 @@
     "lodash.throttle": "^4.1.1",
     "lucide-react": "^0.545.0",
     "moment": "^2.30.1",
+    "node-machine-id": "^1.1.12",
     "ovenplayer": "^0.10.48",
     "radix-ui": "^1.4.3",
     "react": "^19.2.1",

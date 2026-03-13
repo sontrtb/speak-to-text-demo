@@ -8,5 +8,9 @@ declare global {
     electronAPI: {
       getDesktopSources: (options: any) => Promise<any[]>
     }
+
+    device: {
+      getId: () => Promise<string>
+    }
   }
 }

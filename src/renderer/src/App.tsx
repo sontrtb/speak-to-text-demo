@@ -14,28 +14,38 @@ import { VirtualKeyboardProvider } from '@/providers/virtual-keyboard-provider'
 
 import '@excalidraw/excalidraw/index.css'
 import 'react-simple-keyboard/build/css/index.css';
+import { useEffect } from 'react'
 
 export default function App() {
+
+  useEffect(() => {
+    const getDeviceId = async () => {
+      const id = await window.device.getId();
+      console.log("ididid", id);
+    }
+    getDeviceId()
+  }, [])
+
   return (
     <VirtualKeyboardProvider>
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/sign-in" element={<SignIn />} />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/sign-in" element={<SignIn />} />
 
-      <Route element={<AuthenticatedLayout />}>
-        <Route element={<SidebarLayout />}>
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/create-meet" element={<CreateMeet />} />
-          <Route path="/settings" element={<Settings />}>
-            <Route index element={<SettingsProfile />} />
-            <Route path="change-password" element={<ChangePassword />} />
-            <Route path="face-id" element={<FaceId />} />
+        <Route element={<AuthenticatedLayout />}>
+          <Route element={<SidebarLayout />}>
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/create-meet" element={<CreateMeet />} />
+            <Route path="/settings" element={<Settings />}>
+              <Route index element={<SettingsProfile />} />
+              <Route path="change-password" element={<ChangePassword />} />
+              <Route path="face-id" element={<FaceId />} />
+            </Route>
           </Route>
-        </Route>
 
-        <Route path="/meeting-room/:id" element={<MettingRoom />} />
-      </Route>
-    </Routes>
+          <Route path="/meeting-room/:id" element={<MettingRoom />} />
+        </Route>
+      </Routes>
     </VirtualKeyboardProvider>
   )
 }

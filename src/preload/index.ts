@@ -10,6 +10,9 @@ if (process.contextIsolated) {
   try {
     contextBridge.exposeInMainWorld('electron', electronAPI)
     contextBridge.exposeInMainWorld('electronAPI', api)
+    contextBridge.exposeInMainWorld("device", {
+      getId: () => ipcRenderer.invoke("getDeviceId")
+    });
   } catch (error) {
     console.error(error)
   }
