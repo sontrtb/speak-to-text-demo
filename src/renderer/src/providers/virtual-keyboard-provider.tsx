@@ -1,7 +1,10 @@
 "use client"
 
 import * as React from "react"
+import { createPortal } from "react-dom"
 import SimpleKeyboard from "react-simple-keyboard"
+
+const DIALOG_CONTENT_SELECTOR = '[data-slot="dialog-content"]'
 
 export type KeyboardLayout = "default" | "shift" | "numeric"
 
@@ -112,12 +115,67 @@ export function VirtualKeyboardProvider({ children }: { children: React.ReactNod
   const layoutName =
     activeInput?.layout === "numeric" ? "numeric" : keyboardLayout === "shift" ? "shift" : "default"
 
-  // Đẩy nội dung app lên khi bàn phím hiện (padding-bottom = chiều cao bàn phím)
+  // Khi input đang focus nằm trong modal → render bàn phím BÊN TRONG dialog content để click phím không bị coi là "outside" → modal không đóng
+  const portalContainer =
+    activeInput?.ref.current?.closest(DIALOG_CONTENT_SELECTOR) ?? null
+
+  const keyboardMarkup = (
+    <div
+      ref={wrapperRef}
+      className={`virtual-keyboard-wrapper${portalContainer ? " virtual-keyboard-wrapper--in-dialog" : ""}`}
+      style={{ display }}
+      onPointerDown={(e) => e.preventDefault()}
+    >
+      <SimpleKeyboard
+        keyboardRef={(r) => {
+          keyboardRef.current = r as { setInput: (v: string) => void } | null
+        }}
+        onChange={onChange}
+        onKeyPress={onKeyPress}
+        input={keyboardValueRef.current}
+        layoutName={layoutName}
+        layout={{
+          default: [
+            "1 2 3 4 5 6 7 8 9 0 {bksp}",
+            "q w e r t y u i o p",
+            "a s d f g h j k l",
+            "{shift} z x c v b n m {shift}",
+            "@ . {space}",
+          ],
+          shift: [
+            "1 2 3 4 5 6 7 8 9 0 {bksp}",
+            "Q W E R T Y U I O P",
+            "A S D F G H J K L",
+            "{shift} Z X C V B N M {shift}",
+            "@ . {space}",
+          ],
+          numeric: [
+            "1 2 3",
+            "4 5 6",
+            "7 8 9",
+            ". 0 {bksp}",
+          ],
+        }}
+        display={{
+          "{bksp}": "⌫",
+          "{shift}": "⇧",
+          "{lock}": "⇧",
+          "{space}": "Space",
+        }}
+        theme="hg-theme-default"
+        physicalKeyboardHighlight={false}
+      />
+    </div>
+  )
+
+  // Đẩy nội dung app lên khi bàn phím hiện (padding-bottom = chiều cao bàn phím) — chỉ khi bàn phím gắn dưới body
   React.useEffect(() => {
     if (!activeInput || !wrapperRef.current) {
       document.body.style.paddingBottom = ""
       return
     }
+    // Không đẩy body khi bàn phím nằm trong modal (tránh double scroll)
+    if (portalContainer) return
     const el = wrapperRef.current
     const ro = new ResizeObserver(() => {
       document.body.style.paddingBottom = `${el.offsetHeight}px`
@@ -128,57 +186,14 @@ export function VirtualKeyboardProvider({ children }: { children: React.ReactNod
       ro.disconnect()
       document.body.style.paddingBottom = ""
     }
-  }, [activeInput])
+  }, [activeInput, portalContainer])
 
   return (
     <VirtualKeyboardContext.Provider value={{ registerInput, unregisterInput }}>
       {children}
-      <div
-        ref={wrapperRef}
-        className="virtual-keyboard-wrapper"
-        style={{ display }}
-        onPointerDown={(e) => e.preventDefault()}
-      >
-        <SimpleKeyboard
-          keyboardRef={(r) => {
-            keyboardRef.current = r as { setInput: (v: string) => void } | null
-          }}
-          onChange={onChange}
-          onKeyPress={onKeyPress}
-          input={keyboardValueRef.current}
-          layoutName={layoutName}
-          layout={{
-            default: [
-              "1 2 3 4 5 6 7 8 9 0 {bksp}",
-              "q w e r t y u i o p",
-              "a s d f g h j k l",
-              "{shift} z x c v b n m {shift}",
-              "@ . {space}",
-            ],
-            shift: [
-              "1 2 3 4 5 6 7 8 9 0 {bksp}",
-              "Q W E R T Y U I O P",
-              "A S D F G H J K L",
-              "{shift} Z X C V B N M {shift}",
-              "@ . {space}",
-            ],
-            numeric: [
-              "1 2 3",
-              "4 5 6",
-              "7 8 9",
-              ". 0 {bksp}",
-            ],
-          }}
-          display={{
-            "{bksp}": "⌫",
-            "{shift}": "⇧",
-            "{lock}": "⇧",
-            "{space}": "Space",
-          }}
-          theme="hg-theme-default"
-          physicalKeyboardHighlight={false}
-        />
-      </div>
+      {portalContainer
+        ? createPortal(keyboardMarkup, portalContainer as HTMLElement)
+        : keyboardMarkup}
     </VirtualKeyboardContext.Provider>
   )
 }

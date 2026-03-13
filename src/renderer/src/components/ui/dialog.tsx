@@ -53,16 +53,42 @@ function DialogContent({
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean
 }) {
+  const isTargetInVirtualKeyboard = React.useCallback((e: { detail?: { originalEvent?: Event } }) => {
+    const orig = e.detail?.originalEvent
+    if (!orig) return false
+    const keyboardWrapper = document.querySelector(".virtual-keyboard-wrapper")
+    if (!keyboardWrapper) return false
+    // PointerDownOutside: target = element được click
+    const target = orig.target as Node | null
+    if (target && keyboardWrapper.contains(target)) return true
+    // FocusOutside: relatedTarget = element nhận focus (bàn phím ảo)
+    const focusOrig = orig as FocusEvent
+    const related = focusOrig.relatedTarget as Node | null
+    return Boolean(related && keyboardWrapper.contains(related))
+  }, [])
+
   return (
     <DialogPortal data-slot="dialog-portal">
       <DialogOverlay />
       <DialogPrimitive.Content
+        {...props}
         data-slot="dialog-content"
         className={cn(
           "bg-background data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg duration-200 outline-none sm:max-w-lg",
           className
         )}
-        {...props}
+        onPointerDownOutside={(e) => {
+          if (isTargetInVirtualKeyboard(e)) e.preventDefault()
+          props.onPointerDownOutside?.(e)
+        }}
+        onFocusOutside={(e) => {
+          if (isTargetInVirtualKeyboard(e)) e.preventDefault()
+          props.onFocusOutside?.(e)
+        }}
+        onInteractOutside={(e) => {
+          if (isTargetInVirtualKeyboard(e)) e.preventDefault()
+          props.onInteractOutside?.(e)
+        }}
       >
         {children}
         {showCloseButton && (

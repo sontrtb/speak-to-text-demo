@@ -18,8 +18,8 @@ function LiveMeeting(props: LiveMeetingProps) {
     return (
         <div className="relative w-full h-[calc(100vh-190px)] bg-black overflow-hidden rounded-lg">
             <JitsiMeeting
-                domain="meet.d2s.com.vn:8443"
-                roomName={meeting.id}
+                domain={import.meta.env.VITE_JITSI_API_URL}
+                roomName={`${meeting.id}HostServer${import.meta.env.VITE_JITSI_HOST_SERVER}`}
                 configOverwrite={{
                     toolbarButtons: [],
                     prejoinConfig: {

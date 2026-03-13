@@ -130,8 +130,17 @@ function MeetingToolBar(props: MeetingToolBarProps) {
     })
     const toggleStartRecording = () => {
         if (isRecord) {
+            jitsiApi?.executeCommand('stopRecording', 'file');
             stopRecordingMutation.mutate(meeting.id)
         } else {
+            jitsiApi?.executeCommand('startRecording', {
+                        mode: 'file',
+                        shouldShare: false,
+                        transcription: false,
+                        extraMetadata: {
+                            title: `${meeting.id}+ServerURL:${import.meta.env.VITE_API_URL.replace('/api', '')}`,
+                        },
+                    });
             startRecordingMutation.mutate(meeting.id)
         }
     }
