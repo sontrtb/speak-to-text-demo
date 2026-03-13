@@ -8,6 +8,7 @@ import { useMutation } from "@tanstack/react-query";
 import { askAi } from "@/apis/ai";
 import iconAI from "@/assets/icon_ai.png"
 import VoiceButton from "./voice-button";
+import { markdown } from "markdown"
 
 type Message = {
     id: number;
@@ -181,12 +182,15 @@ function ChatAI() {
                             {messages.map((msg) =>
                                 msg.role === "ai" ? (
                                     <div key={msg.id} className="flex items-start gap-2 max-w-[88%]">
-                                        <div className="flex items-center justify-center size-6 rounded-full bg-primary/10 shrink-0 mt-0.5">
-                                            <Bot className="size-3.5 text-primary" />
+                                        <div className="flex items-center justify-center size-8 rounded-full bg-primary/10 shrink-0 mt-0.5">
+                                            <Bot className="size-6 text-primary" />
                                         </div>
-                                        <div className="rounded-2xl rounded-tl-sm bg-muted px-3 py-2 text-sm leading-relaxed">
-                                            {msg.text}
-                                        </div>
+                                        <div
+                                            className="rounded-2xl rounded-tl-sm bg-muted px-3 py-2 text-sm leading-relaxed"
+                                            dangerouslySetInnerHTML={{
+                                                __html: markdown.toHTML(msg.text)
+                                            }}
+                                        />
                                     </div>
                                 ) : (
                                     <div key={msg.id} className="flex justify-end">

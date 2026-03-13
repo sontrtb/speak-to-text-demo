@@ -73,6 +73,7 @@
     "js-cookie": "^3.0.5",
     "lodash.throttle": "^4.1.1",
     "lucide-react": "^0.545.0",
+    "markdown": "^0.5.0",
     "moment": "^2.30.1",
     "node-machine-id": "^1.1.12",
     "ovenplayer": "^0.10.48",
