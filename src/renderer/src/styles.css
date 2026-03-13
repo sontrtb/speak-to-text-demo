@@ -169,24 +169,112 @@
   left: 0;
   right: 0;
   z-index: 99999;
-  padding: 0.5rem;
-  background: var(--background);
+  padding: 0.5rem 0.75rem 0.75rem;
+  background: #d1d5db;
   border-top: 1px solid var(--border);
-  box-shadow: 0 -4px 6px -1px rgb(0 0 0 / 0.1);
+  box-shadow: 0 -4px 12px -1px rgb(0 0 0 / 0.2);
 }
 
-/* Khi bàn phím nằm trong modal: không fixed, nằm dưới nội dung dialog, không đè lên form */
-.virtual-keyboard-wrapper--in-dialog {
-  position: relative;
-  bottom: auto;
-  left: auto;
-  right: auto;
-  z-index: auto;
-  margin-top: 0.5rem;
-  border-radius: 0.375rem;
-  border: 1px solid var(--border);
+.dark .virtual-keyboard-wrapper {
+  background: #1e2533;
 }
 
 .virtual-keyboard-wrapper .simple-keyboard {
   max-width: 100%;
+  background: transparent;
+  padding: 0;
+}
+
+/* Căn giữa bàn phím */
+.virtual-keyboard-wrapper .hg-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.virtual-keyboard-wrapper .hg-row {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: center;
+}
+
+/* Staggered rows — mô phỏng layout bàn phím vật lý */
+.virtual-keyboard-wrapper .hg-layout-default .hg-row:nth-child(3),
+.virtual-keyboard-wrapper .hg-layout-shift .hg-row:nth-child(3) {
+  padding-left: 3%;
+}
+
+.virtual-keyboard-wrapper .hg-layout-default .hg-row:nth-child(4),
+.virtual-keyboard-wrapper .hg-layout-shift .hg-row:nth-child(4) {
+  padding-left: 1%;
+}
+
+/* Style từng phím */
+.virtual-keyboard-wrapper .hg-button {
+  height: 2.75rem;
+  min-width: 2.5rem;
+  flex: 1;
+  border-radius: 0.375rem;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-bottom: 2px solid #9ca3af;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.08s, transform 0.08s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dark .virtual-keyboard-wrapper .hg-button {
+  background: #374151;
+  color: #f1f5f9;
+  border-bottom-color: #1f2937;
+}
+
+.virtual-keyboard-wrapper .hg-button:active {
+  background: #e2e8f0;
+  transform: translateY(1px);
+  border-bottom-width: 1px;
+}
+
+.dark .virtual-keyboard-wrapper .hg-button:active {
+  background: #4b5563;
+}
+
+/* Phím đặc biệt — màu khác */
+.virtual-keyboard-wrapper .hg-button.hg-functionBtn,
+.virtual-keyboard-wrapper .hg-button[data-skbtn="{shift}"],
+.virtual-keyboard-wrapper .hg-button[data-skbtn="{bksp}"],
+.virtual-keyboard-wrapper .hg-button[data-skbtn="{enter}"] {
+  background: #9ca3af;
+  color: #1e293b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  flex: 1.5;
+  border-bottom-color: #6b7280;
+}
+
+.dark .virtual-keyboard-wrapper .hg-button.hg-functionBtn,
+.dark .virtual-keyboard-wrapper .hg-button[data-skbtn="{shift}"],
+.dark .virtual-keyboard-wrapper .hg-button[data-skbtn="{bksp}"],
+.dark .virtual-keyboard-wrapper .hg-button[data-skbtn="{enter}"] {
+  background: #4b5563;
+  color: #f1f5f9;
+  border-bottom-color: #374151;
+}
+
+/* Phím space rộng hơn */
+.virtual-keyboard-wrapper .hg-button[data-skbtn="{space}"] {
+  flex: 5;
+  background: #ffffff;
+}
+
+.dark .virtual-keyboard-wrapper .hg-button[data-skbtn="{space}"] {
+  background: #374151;
 }

@@ -1,109 +1,168 @@
 import * as React from "react"
+import ReactModal from "react-modal"
 import { XIcon } from "lucide-react"
-import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
+ReactModal.setAppElement("#root")
+
+// ─── Context ────────────────────────────────────────────────────────────────
+
+type DialogContextValue = {
+  open: boolean
+  setOpen: (open: boolean) => void
+}
+
+const DialogContext = React.createContext<DialogContextValue>({
+  open: false,
+  setOpen: () => {},
+})
+
+// ─── Dialog (root) ──────────────────────────────────────────────────────────
+
 function Dialog({
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Root>) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
-}
+  open: openProp,
+  onOpenChange,
+  defaultOpen = false,
+  children,
+}: {
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+  defaultOpen?: boolean
+  children?: React.ReactNode
+}) {
+  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
+  const isControlled = openProp !== undefined
+  const open = isControlled ? openProp! : internalOpen
 
-function DialogTrigger({
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
-}
+  const setOpen = React.useCallback(
+    (value: boolean) => {
+      if (!isControlled) setInternalOpen(value)
+      onOpenChange?.(value)
+    },
+    [isControlled, onOpenChange],
+  )
 
-function DialogPortal({
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Portal>) {
-  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
-}
-
-function DialogClose({
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Close>) {
-  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
-}
-
-function DialogOverlay({
-  className,
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
   return (
-    <DialogPrimitive.Overlay
-      data-slot="dialog-overlay"
-      className={cn(
-        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/50",
-        className
-      )}
-      {...props}
-    />
+    <DialogContext.Provider value={{ open, setOpen }}>
+      {children}
+    </DialogContext.Provider>
   )
 }
+
+// ─── DialogTrigger ──────────────────────────────────────────────────────────
+
+function DialogTrigger({
+  children,
+  asChild,
+  ...props
+}: React.ComponentProps<"button"> & { asChild?: boolean }) {
+  const { setOpen } = React.useContext(DialogContext)
+
+  if (asChild && React.isValidElement(children)) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const child = children as React.ReactElement<any>
+    return React.cloneElement(child, {
+      onClick: (e: React.MouseEvent) => {
+        child.props.onClick?.(e)
+        setOpen(true)
+      },
+    })
+  }
+
+  return (
+    <button data-slot="dialog-trigger" {...props} onClick={() => setOpen(true)}>
+      {children}
+    </button>
+  )
+}
+
+// ─── DialogPortal (no-op — kept for API compatibility) ──────────────────────
+
+function DialogPortal({ children }: { children?: React.ReactNode }) {
+  return <>{children}</>
+}
+
+// ─── DialogOverlay (no-op — react-modal handles the overlay) ────────────────
+
+function DialogOverlay({ className: _className }: { className?: string }) {
+  return null
+}
+
+// ─── DialogClose ────────────────────────────────────────────────────────────
+
+function DialogClose({
+  children,
+  asChild,
+  ...props
+}: React.ComponentProps<"button"> & { asChild?: boolean }) {
+  const { setOpen } = React.useContext(DialogContext)
+
+  if (asChild && React.isValidElement(children)) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const child = children as React.ReactElement<any>
+    return React.cloneElement(child, {
+      onClick: (e: React.MouseEvent) => {
+        child.props.onClick?.(e)
+        setOpen(false)
+      },
+    })
+  }
+
+  return (
+    <button data-slot="dialog-close" {...props} onClick={() => setOpen(false)}>
+      {children}
+    </button>
+  )
+}
+
+// ─── DialogContent ──────────────────────────────────────────────────────────
 
 function DialogContent({
   className,
   children,
   showCloseButton = true,
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content> & {
+}: {
+  className?: string
+  children?: React.ReactNode
   showCloseButton?: boolean
 }) {
-  const isTargetInVirtualKeyboard = React.useCallback((e: { detail?: { originalEvent?: Event } }) => {
-    const orig = e.detail?.originalEvent
-    if (!orig) return false
-    const keyboardWrapper = document.querySelector(".virtual-keyboard-wrapper")
-    if (!keyboardWrapper) return false
-    // PointerDownOutside: target = element được click
-    const target = orig.target as Node | null
-    if (target && keyboardWrapper.contains(target)) return true
-    // FocusOutside: relatedTarget = element nhận focus (bàn phím ảo)
-    const focusOrig = orig as FocusEvent
-    const related = focusOrig.relatedTarget as Node | null
-    return Boolean(related && keyboardWrapper.contains(related))
-  }, [])
+  const { open, setOpen } = React.useContext(DialogContext)
 
   return (
-    <DialogPortal data-slot="dialog-portal">
-      <DialogOverlay />
-      <DialogPrimitive.Content
-        {...props}
-        data-slot="dialog-content"
-        className={cn(
-          "bg-background data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg duration-200 outline-none sm:max-w-lg",
-          className
-        )}
-        onPointerDownOutside={(e) => {
-          if (isTargetInVirtualKeyboard(e)) e.preventDefault()
-          props.onPointerDownOutside?.(e)
-        }}
-        onFocusOutside={(e) => {
-          if (isTargetInVirtualKeyboard(e)) e.preventDefault()
-          props.onFocusOutside?.(e)
-        }}
-        onInteractOutside={(e) => {
-          if (isTargetInVirtualKeyboard(e)) e.preventDefault()
-          props.onInteractOutside?.(e)
-        }}
-      >
+    <ReactModal
+      isOpen={open}
+      onRequestClose={() => setOpen(false)}
+      shouldFocusAfterRender={false}
+      shouldReturnFocusAfterClose={false}
+      // Disable react-modal default inline styles so Tailwind classes take full control
+      style={{ content: {}, overlay: {} }}
+      overlayClassName="fixed inset-0 z-50 bg-black/50 flex items-center justify-center"
+      className={cn(
+        "bg-background relative grid w-full max-w-[calc(100%-2rem)] gap-4 rounded-lg border p-6 shadow-lg outline-none sm:max-w-lg focus:outline-none",
+        className,
+      )}
+    >
+      {/* data-slot is used by VirtualKeyboardProvider to detect inputs inside dialog */}
+      <div data-slot="dialog-content">
         {children}
-        {showCloseButton && (
-          <DialogPrimitive.Close
-            data-slot="dialog-close"
-            className="ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
-          >
-            <XIcon />
-            <span className="sr-only">Close</span>
-          </DialogPrimitive.Close>
-        )}
-      </DialogPrimitive.Content>
-    </DialogPortal>
+      </div>
+      {showCloseButton && (
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+        >
+          <XIcon />
+          <span className="sr-only">Close</span>
+        </button>
+      )}
+    </ReactModal>
   )
 }
+
+// ─── DialogHeader ────────────────────────────────────────────────────────────
 
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -115,39 +174,35 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// ─── DialogFooter ────────────────────────────────────────────────────────────
+
 function DialogFooter({
   className,
   showCloseButton = false,
   children,
   ...props
-}: React.ComponentProps<"div"> & {
-  showCloseButton?: boolean
-}) {
+}: React.ComponentProps<"div"> & { showCloseButton?: boolean }) {
   return (
     <div
       data-slot="dialog-footer"
-      className={cn(
-        "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
-        className
-      )}
+      className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)}
       {...props}
     >
       {children}
       {showCloseButton && (
-        <DialogPrimitive.Close asChild>
+        <DialogClose asChild>
           <Button variant="outline">Close</Button>
-        </DialogPrimitive.Close>
+        </DialogClose>
       )}
     </div>
   )
 }
 
-function DialogTitle({
-  className,
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Title>) {
+// ─── DialogTitle ─────────────────────────────────────────────────────────────
+
+function DialogTitle({ className, ...props }: React.ComponentProps<"h2">) {
   return (
-    <DialogPrimitive.Title
+    <h2
       data-slot="dialog-title"
       className={cn("text-lg leading-none font-semibold", className)}
       {...props}
@@ -155,12 +210,11 @@ function DialogTitle({
   )
 }
 
-function DialogDescription({
-  className,
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Description>) {
+// ─── DialogDescription ───────────────────────────────────────────────────────
+
+function DialogDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
-    <DialogPrimitive.Description
+    <p
       data-slot="dialog-description"
       className={cn("text-muted-foreground text-sm", className)}
       {...props}

@@ -1,23 +1,25 @@
-"use client"
-
 import * as React from "react"
-import { createPortal } from "react-dom"
 import SimpleKeyboard from "react-simple-keyboard"
-
-const DIALOG_CONTENT_SELECTOR = '[data-slot="dialog-content"]'
 
 export type KeyboardLayout = "default" | "shift" | "numeric"
 
+type VisualLayout = "default" | "shift"
+
+type InputLikeElement = HTMLInputElement | HTMLTextAreaElement
+
 type ActiveInput = {
-  ref: React.RefObject<HTMLInputElement | null>
+  ref: React.RefObject<InputLikeElement | null>
   value: string
   setValue: (v: string) => void
-  layout?: KeyboardLayout
-  type?: string
+  layout: KeyboardLayout
+  inputTag: "input" | "textarea"
 }
 
 const VirtualKeyboardContext = React.createContext<{
-  registerInput: (ref: React.RefObject<HTMLInputElement | null>, options?: { layout?: KeyboardLayout; type?: string }) => void
+  registerInput: (
+    ref: React.RefObject<InputLikeElement | null>,
+    options?: { layout?: KeyboardLayout; type?: string; inputTag?: "input" | "textarea" }
+  ) => void
   unregisterInput: () => void
 } | null>(null)
 
@@ -29,32 +31,37 @@ export function VirtualKeyboardProvider({ children }: { children: React.ReactNod
   const [activeInput, setActiveInput] = React.useState<ActiveInput | null>(null)
   const keyboardRef = React.useRef<{ setInput: (v: string) => void } | null>(null)
   const keyboardValueRef = React.useRef("")
-  const [keyboardLayout, setKeyboardLayout] = React.useState<KeyboardLayout>("default")
+  const [keyboardLayout, setKeyboardLayout] = React.useState<VisualLayout>("default")
 
   const registerInput = React.useCallback(
-    (ref: React.RefObject<HTMLInputElement | null>, options?: { layout?: KeyboardLayout; type?: string }) => {
+    (
+      ref: React.RefObject<InputLikeElement | null>,
+      options?: { layout?: KeyboardLayout; type?: string; inputTag?: "input" | "textarea" }
+    ) => {
       if (!ref?.current) return
       const value = ref.current.value ?? ""
       keyboardValueRef.current = value
-      const layout = options?.layout ?? (options?.type === "number" || options?.type === "numeric" ? "numeric" : "default")
-      setKeyboardLayout(layout)
+      const layout =
+        options?.layout ?? (options?.type === "number" || options?.type === "numeric" ? "numeric" : "default")
+      setKeyboardLayout("default")
       setActiveInput({
         ref,
         value,
         setValue: (v: string) => {
           if (!ref.current) return
-          const input = ref.current
-          const nativeSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set
+          const el = ref.current
+          const proto =
+            el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype
+          const nativeSetter = Object.getOwnPropertyDescriptor(proto, "value")?.set
           if (nativeSetter) {
-            nativeSetter.call(input, v)
-            input.dispatchEvent(new Event("input", { bubbles: true }))
+            nativeSetter.call(el, v)
           } else {
-            input.value = v
-            input.dispatchEvent(new Event("input", { bubbles: true }))
+            el.value = v
           }
+          el.dispatchEvent(new Event("input", { bubbles: true }))
         },
         layout,
-        type: options?.type,
+        inputTag: options?.inputTag ?? "input",
       })
     },
     []
@@ -68,7 +75,7 @@ export function VirtualKeyboardProvider({ children }: { children: React.ReactNod
   activeInputRef.current = activeInput
   const wrapperRef = React.useRef<HTMLDivElement>(null)
 
-  // Chỉ ẩn bàn phím khi user nhấn/chạm ra ngoài (không ẩn khi blur vì nhấn phím cũng gây blur)
+  // Ẩn bàn phím khi user nhấn/chạm ra ngoài keyboard và ngoài ô input đang active
   React.useEffect(() => {
     const handler = (e: MouseEvent | TouchEvent) => {
       const target = e.target as Node
@@ -88,41 +95,50 @@ export function VirtualKeyboardProvider({ children }: { children: React.ReactNod
 
   const onChange = React.useCallback(
     (input: string) => {
-      activeInput?.setValue(input)
-      // Cập nhật qua ref, không setState để tránh re-render sớm → form chưa kịp nhận "input" event, value bị ghi đè thiếu ký tự cuối
       keyboardValueRef.current = input
-      keyboardRef.current?.setInput(input)
+      activeInput?.setValue(input)
+      // Refocus input và đặt cursor về cuối sau mỗi lần nhấn phím
+      const el = activeInput?.ref.current
+      if (el) {
+        requestAnimationFrame(() => {
+          el.focus({ preventScroll: true })
+          el.setSelectionRange(input.length, input.length)
+        })
+      }
     },
     [activeInput]
   )
 
-  const onKeyPress = React.useCallback(
-    (button: string) => {
-      if (button === "{shift}" || button === "{lock}") {
-        setKeyboardLayout((prev) => (prev === "default" ? "shift" : "default"))
-      }
-    },
-    []
-  )
-
-  React.useEffect(() => {
-    if (activeInput?.ref.current && keyboardRef.current) {
-      keyboardRef.current.setInput(activeInput.value)
+  const onKeyPress = React.useCallback((button: string) => {
+    if (button === "{shift}" || button === "{lock}") {
+      setKeyboardLayout((prev) => (prev === "shift" ? "default" : "shift"))
     }
-  }, [activeInput?.value])
+  }, [])
+
+  // Khi input được đăng ký, đồng bộ giá trị và focus
+  React.useEffect(() => {
+    if (!activeInput?.ref.current) return
+    keyboardRef.current?.setInput(activeInput.value)
+    const el = activeInput.ref.current
+    requestAnimationFrame(() => {
+      el.focus({ preventScroll: true })
+      const len = el.value.length
+      el.setSelectionRange(len, len)
+    })
+  }, [activeInput])
 
   const display = activeInput ? "block" : "none"
-  const layoutName =
-    activeInput?.layout === "numeric" ? "numeric" : keyboardLayout === "shift" ? "shift" : "default"
+  const isTextarea = activeInput?.inputTag === "textarea"
+  const layoutName = activeInput?.layout === "numeric" ? "numeric" : keyboardLayout
 
-  // Khi input đang focus nằm trong modal → render bàn phím BÊN TRONG dialog content để click phím không bị coi là "outside" → modal không đóng
-  const portalContainer =
-    activeInput?.ref.current?.closest(DIALOG_CONTENT_SELECTOR) ?? null
+  const spaceRow = isTextarea
+    ? ", . - @ {space} {enter}"
+    : ", . - @ {space}"
 
   const keyboardMarkup = (
     <div
       ref={wrapperRef}
-      className={`virtual-keyboard-wrapper${portalContainer ? " virtual-keyboard-wrapper--in-dialog" : ""}`}
+      className="virtual-keyboard-wrapper"
       style={{ display }}
       onPointerDown={(e) => e.preventDefault()}
     >
@@ -140,27 +156,23 @@ export function VirtualKeyboardProvider({ children }: { children: React.ReactNod
             "q w e r t y u i o p",
             "a s d f g h j k l",
             "{shift} z x c v b n m {shift}",
-            "@ . {space}",
+            spaceRow,
           ],
           shift: [
             "1 2 3 4 5 6 7 8 9 0 {bksp}",
             "Q W E R T Y U I O P",
             "A S D F G H J K L",
             "{shift} Z X C V B N M {shift}",
-            "@ . {space}",
+            spaceRow,
           ],
-          numeric: [
-            "1 2 3",
-            "4 5 6",
-            "7 8 9",
-            ". 0 {bksp}",
-          ],
+          numeric: ["1 2 3", "4 5 6", "7 8 9", ". 0 {bksp}"],
         }}
         display={{
           "{bksp}": "⌫",
           "{shift}": "⇧",
           "{lock}": "⇧",
           "{space}": "Space",
+          "{enter}": "↵",
         }}
         theme="hg-theme-default"
         physicalKeyboardHighlight={false}
@@ -168,14 +180,19 @@ export function VirtualKeyboardProvider({ children }: { children: React.ReactNod
     </div>
   )
 
-  // Đẩy nội dung app lên khi bàn phím hiện (padding-bottom = chiều cao bàn phím) — chỉ khi bàn phím gắn dưới body
+  // Đẩy nội dung trang lên khi bàn phím hiện — bỏ qua khi input nằm trong dialog (tránh layout shift)
   React.useEffect(() => {
     if (!activeInput || !wrapperRef.current) {
       document.body.style.paddingBottom = ""
       return
     }
-    // Không đẩy body khi bàn phím nằm trong modal (tránh double scroll)
-    if (portalContainer) return
+    const isInDialog = Boolean(
+      activeInput.ref.current?.closest("[data-slot='dialog-content'],[data-slot='sheet-content']")
+    )
+    if (isInDialog) {
+      document.body.style.paddingBottom = ""
+      return
+    }
     const el = wrapperRef.current
     const ro = new ResizeObserver(() => {
       document.body.style.paddingBottom = `${el.offsetHeight}px`
@@ -186,14 +203,12 @@ export function VirtualKeyboardProvider({ children }: { children: React.ReactNod
       ro.disconnect()
       document.body.style.paddingBottom = ""
     }
-  }, [activeInput, portalContainer])
+  }, [activeInput])
 
   return (
     <VirtualKeyboardContext.Provider value={{ registerInput, unregisterInput }}>
       {children}
-      {portalContainer
-        ? createPortal(keyboardMarkup, portalContainer as HTMLElement)
-        : keyboardMarkup}
+      {keyboardMarkup}
     </VirtualKeyboardContext.Provider>
   )
 }
