@@ -6,6 +6,8 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { useMutation } from "@tanstack/react-query";
 import { askAi } from "@/apis/ai";
+import iconAI from "@/assets/icon_ai.png"
+import VoiceButton from "./voice-button";
 
 type Message = {
     id: number;
@@ -29,7 +31,7 @@ function ChatAI() {
 
     // --- Drag logic dùng useRef để tránh stale closure ---
     const containerRef = useRef<HTMLDivElement>(null);
-    const positionRef = useRef({ x: 0, y: 0 });
+    const positionRef = useRef({ x: 0, y: -130 });
     const dragRef = useRef<{
         active: boolean;
         startMouse: { x: number; y: number };
@@ -140,7 +142,7 @@ function ChatAI() {
         >
             {/* Cửa sổ chat */}
             {isOpen && (
-                <div className="w-100 rounded-2xl border border-border bg-white text-card-foreground shadow-2xl flex flex-col overflow-hidden">
+                <div className="w-120 rounded-2xl border border-border bg-white text-card-foreground shadow-2xl flex flex-col overflow-hidden">
                     {/* Header */}
                     <div
                         className="flex items-center justify-between gap-2 bg-primary px-4 py-3 select-none"
@@ -206,34 +208,43 @@ function ChatAI() {
                     >
                         <Input
                             ref={inputRef}
-                            className="h-9 rounded-full bg-muted border-0 focus-visible:ring-1"
+                            className="h-11 rounded-full bg-muted border-0 focus-visible:ring-1"
                             placeholder="Nhập câu hỏi của bạn..."
                             value={message}
                             onChange={e => setMessage(e.target.value)}
+                        />
+                        <VoiceButton
+                            isOpen={isOpen}
+                            onChangeText={(text) => {
+                                const newText = message + " " + text
+                                setMessage(newText)
+                            }}
                         />
                         <Button
                             isLoading={askAiMutation.isPending}
                             type="button"
                             size="icon"
-                            className="size-9 rounded-full shrink-0"
+                            className="size-11 rounded-full shrink-0"
                             onClick={onSend}
                         >
-                            {!askAiMutation.isPending && <Send className="size-4" />}
+                            {!askAiMutation.isPending && <Send className="size-5" />}
                         </Button>
                     </div>
                 </div>
             )}
 
             {/* Nút trôi nổi — kéo để di chuyển, nhấn để mở/đóng chat */}
-            <Button
-                size="icon"
-                className="size-18 rounded-full shadow-xl text-lg cursor-grab hover:opacity-100"
+
+            <button
                 onMouseDown={handleButtonMouseDown}
                 onClick={handleButtonClick}
-                title="Hỏi đáp AI"
             >
-                {isOpen ? <X className="size-10" /> : <Bot className="size-10" />}
-            </Button>
+                <img
+                    src={iconAI}
+                    className="h-24 w-24 pointer-events-none "
+                />
+            </button>
+
         </div>
     );
 }

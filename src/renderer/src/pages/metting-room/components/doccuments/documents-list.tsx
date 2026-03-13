@@ -9,6 +9,7 @@ import { useMeeting } from "../../providers/metting-provider"
 import { CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import downloadFile from "@/lib/download-file"
+import Empty from "@/components/ui/empty";
 
 interface IDocumentsList {
     type: number
@@ -57,6 +58,15 @@ function DocumentsList(props: IDocumentsList) {
 
                         </div>
                     ))
+                }
+
+                {
+                    !getDocsInMeetQuery.data?.data || getDocsInMeetQuery.data?.data.length === 0 &&
+                    <div className="mt-20">
+                        <Empty
+                            text="Không có tài liệu nào"
+                        />
+                    </div>
                 }
             </div>
         </CardContent>

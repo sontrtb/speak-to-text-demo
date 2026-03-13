@@ -70,15 +70,19 @@ function Documents() {
                     }
                 </Tabs>
             </div>
-            <div className={cn(isDocSelected ? "w-full" : "w-4xl", "mt-4")}>
+            <div className={cn(isDocSelected ? "w-full" : "w-4xl")}>
+                <DocumentContent
+                    type={EType.shared}
+                    selectDoc={onSelectDoc}
+                />
 
-                <Tabs defaultValue={EType.shared.toString()}>
-                    {/* <CardHeader className="flex justify-center">
+                {/* <Tabs defaultValue={EType.shared.toString()}>
+                    <CardHeader className="flex justify-center">
                             <TabsList >
                                 <TabsTrigger value={EType.shared.toString()}> Văn bản chung</TabsTrigger>
                                 <TabsTrigger value={EType.individual.toString()}>Văn bản cá nhân</TabsTrigger>
                             </TabsList>
-                        </CardHeader> */}
+                        </CardHeader>
 
                     <TabsContent value={EType.shared.toString()}>
                         <DocumentContent
@@ -92,7 +96,7 @@ function Documents() {
                             selectDoc={onSelectDoc}
                         />
                     </TabsContent>
-                </Tabs>
+                </Tabs> */}
             </div>
         </div >
     )

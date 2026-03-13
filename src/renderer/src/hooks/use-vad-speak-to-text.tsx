@@ -63,7 +63,8 @@ function useVadSpeakToText({defaultStart}: {defaultStart: boolean}) {
     return {
         text: text,
         start: vad.start,
-        pause: vad.pause
+        pause: vad.pause,
+        listening: vad.listening
     }
 }
 
