@@ -10,11 +10,14 @@ import FaceId from '@/pages/settings/face-id'
 import MettingRoom from '@/pages/metting-room'
 import AuthenticatedLayout from '@/layouts/authenticated-layout'
 import SidebarLayout from '@/layouts/sidebar-layout'
+import { VirtualKeyboardProvider } from '@/providers/virtual-keyboard-provider'
 
 import '@excalidraw/excalidraw/index.css'
+import 'react-simple-keyboard/build/css/index.css';
 
 export default function App() {
   return (
+    <VirtualKeyboardProvider>
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/sign-in" element={<SignIn />} />
@@ -33,5 +36,6 @@ export default function App() {
         <Route path="/meeting-room/:id" element={<MettingRoom />} />
       </Route>
     </Routes>
+    </VirtualKeyboardProvider>
   )
 }

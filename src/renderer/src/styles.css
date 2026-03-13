@@ -161,3 +161,20 @@
 }
 
 /*END custom whiteboard */
+
+/* Bàn phím ảo cho màn hình cảm ứng — z-index cao để luôn nổi trên panel (chat-ai, modal, ...) */
+.virtual-keyboard-wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 99999;
+  padding: 0.5rem;
+  background: var(--background);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.virtual-keyboard-wrapper .simple-keyboard {
+  max-width: 100%;
+}

@@ -24,7 +24,7 @@ const INITIAL_MESSAGES: Message[] = [
 function ChatAI() {
     const [isOpen, setIsOpen] = useState(false);
 
-    const [mesage, setMessage] = useState("")
+    const [message, setMessage] = useState("")
     const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
 
     // --- Drag logic dùng useRef để tránh stale closure ---
@@ -38,6 +38,7 @@ function ChatAI() {
     const hasDraggedRef = useRef(false);
     const [, forceUpdate] = useState(0);
     const bottomRef = useRef<HTMLDivElement>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
         function onMouseMove(e: MouseEvent) {
@@ -118,16 +119,17 @@ function ChatAI() {
         }
     })
     const onSend = () => {
+        const textToSend = (inputRef.current?.value ?? message).trim()
+        if (!textToSend) return
         const newMessage: Message = {
             id: new Date().getTime(),
             role: "user",
-            text: mesage
+            text: textToSend
         }
         setMessages(pre => [...pre, newMessage])
-        askAiMutation.mutate({
-            question: mesage
-        })
+        askAiMutation.mutate({ question: textToSend })
         setMessage("")
+        if (inputRef.current) inputRef.current.value = ""
     }
 
     return (
@@ -203,9 +205,10 @@ function ChatAI() {
                         className="flex items-center gap-2 p-3"
                     >
                         <Input
+                            ref={inputRef}
                             className="h-9 rounded-full bg-muted border-0 focus-visible:ring-1"
                             placeholder="Nhập câu hỏi của bạn..."
-                            value={mesage}
+                            value={message}
                             onChange={e => setMessage(e.target.value)}
                         />
                         <Button
