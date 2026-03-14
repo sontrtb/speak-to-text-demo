@@ -27,6 +27,8 @@ export function useVirtualKeyboard() {
   return React.useContext(VirtualKeyboardContext)
 }
 
+const isWebMode = import.meta.env.VITE_MODE === "web"
+
 export function VirtualKeyboardProvider({ children }: { children: React.ReactNode }) {
   const [activeInput, setActiveInput] = React.useState<ActiveInput | null>(null)
   const keyboardRef = React.useRef<{ setInput: (v: string) => void } | null>(null)
@@ -205,10 +207,12 @@ export function VirtualKeyboardProvider({ children }: { children: React.ReactNod
     }
   }, [activeInput])
 
+  const contextValue = isWebMode ? null : { registerInput, unregisterInput }
+
   return (
-    <VirtualKeyboardContext.Provider value={{ registerInput, unregisterInput }}>
+    <VirtualKeyboardContext.Provider value={contextValue}>
       {children}
-      {keyboardMarkup}
+      {!isWebMode && keyboardMarkup}
     </VirtualKeyboardContext.Provider>
   )
 }
