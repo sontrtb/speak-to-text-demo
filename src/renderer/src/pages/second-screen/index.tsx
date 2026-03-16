@@ -3,7 +3,7 @@ import logoBca from "@/assets/logo_bca.png";
 import { useState } from "react";
 
 function SecondScreenPage() {
-    const [name, setName] = useState("Nguyễn Văn A")
+    const [name] = useState("Nguyễn Văn A")
 
     return (
         <BackgroundAuth>

@@ -165,7 +165,7 @@ function MettingRoom() {
                         </div>
 
                         <div className="flex-1 h-[calc(100vh-110px)] my-4 mr-4">
-                            <Card className="h-full overflow-scroll p-0">
+                            <Card className="h-full overflow-scroll hide-scrollbar p-0">
                                 <div className="w-full h-full">
                                     <div
                                         className={cn(
