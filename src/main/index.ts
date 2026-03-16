@@ -97,9 +97,13 @@ function createSecondaryWindow(secondWindow: BrowserWindow): void {
   // HMR for renderer base on electron-vite cli.
   // Load the remote URL for development or the local html file for production.
   if (is.dev && process.env['ELECTRON_RENDERER_URL']) {
-    secondWindow.loadURL(`${process.env['ELECTRON_RENDERER_URL']}?isSecondScreen=true`)
+    // HashRouter expects query params after the hash fragment
+    secondWindow.loadURL(`${process.env['ELECTRON_RENDERER_URL']}#/?isSecondScreen=true`)
   } else {
-    secondWindow.loadFile(join(__dirname, '../renderer/index.html'), { query: { isSecondScreen: "true" } })
+    // In production, also pass the flag via the hash so HashRouter can read it
+    secondWindow.loadFile(join(__dirname, '../renderer/index.html'), {
+      hash: '/?isSecondScreen=true'
+    })
   }
 }
 

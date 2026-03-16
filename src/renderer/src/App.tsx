@@ -19,6 +19,9 @@ import SecondScreenPage from './pages/second-screen'
 
 export default function App() {
   const [searchParams] = useSearchParams();
+
+  console.log("searchParams", searchParams)
+
   const isSecondScreen = searchParams.get("isSecondScreen") === "true"
 
   useEffect(() => {
