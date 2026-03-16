@@ -14,7 +14,8 @@ export interface IMember extends IUserMeeting {
 
 type UserMeetingContextType = {
     members: IMember[];
-    isMainMember: boolean
+    isMainMember: boolean;
+    refetch: () => void;
 };
 
 const UserMeetingContext = createContext<UserMeetingContextType | undefined>(undefined);
@@ -34,6 +35,10 @@ export const UserMeetingProvider = ({ children }: { children: React.ReactNode })
         queryKey: [keyQuery.getPersonalMeeting, meeting.id]
     })
     const listPersonalMeeting = personalMeetingQuery.data?.data
+
+    const personalMeetingRefetch = () => {
+        personalMeetingQuery.refetch()
+    }
 
     useEffect(() => {
         const membersInit = listPersonalMeeting?.map(p => ({ ...p, micOn: false, cameraOn: false }))
@@ -82,7 +87,13 @@ export const UserMeetingProvider = ({ children }: { children: React.ReactNode })
     }, [subscribe])
 
     return (
-        <UserMeetingContext.Provider value={{ members: members, isMainMember: isMainMember }}>
+        <UserMeetingContext.Provider
+            value={{
+                members: members,
+                isMainMember: isMainMember,
+                refetch: personalMeetingRefetch
+            }}
+        >
             {children}
         </UserMeetingContext.Provider>
     );

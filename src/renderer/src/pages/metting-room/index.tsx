@@ -7,7 +7,7 @@ import { detailMeeting } from "@/apis/meeting";
 import Whiteboard from "./components/whiteboard";
 import Discussion from "./components/discussion";
 import MeetingMinutes from "./components/meeting-minutes";
-import VideoConference from "./components/video-conference";
+// import VideoConference from "./components/video-conference";
 import IotControl from "./components/iot-control";
 import { MeetingProvider } from "./providers/metting-provider";
 import keyQuery from "@/apis/keyQuery";
@@ -28,7 +28,7 @@ import {
     Palette,
     MessageCircleMore,
     ClipboardList,
-    RadioTower,
+    // RadioTower,
 } from "lucide-react";
 import type { IJitsiMeetExternalApi } from "@jitsi/react-sdk/lib/types";
 import MeetingToolBar from "./components/live/meeting-tool-bar";
@@ -114,11 +114,11 @@ function MettingRoom() {
             label: "Biên bản họp",
             icon: ClipboardList
         }] : []),
-        {
-            key: "video-conference",
-            label: "Cầu truyền hình",
-            icon: RadioTower
-        },
+        // {
+        //     key: "video-conference",
+        //     label: "Cầu truyền hình",
+        //     icon: RadioTower
+        // },
         // ...(meeting.status === 1 ? [{
         //     key: "live",
         //     label: "Trực tiếp",
@@ -220,13 +220,13 @@ function MettingRoom() {
                                         </div>
                                     )}
 
-                                    <div
+                                    {/* <div
                                         className={cn(
                                             tabSelected === "video-conference" ? "" : "hidden"
                                         )}
                                     >
                                         <VideoConference />
-                                    </div>
+                                    </div> */}
                                 </div>
                             </Card>
 

@@ -4,6 +4,7 @@ import { useMeeting } from "../../providers/metting-provider";
 import { useUserStore } from "@/stores/useUserStore";
 import MeetingCaption from "./meeting-caption";
 import { Fullscreen } from "lucide-react";
+import { useUserMeeting } from "../../providers/user-metting-provider";
 
 interface LiveMeetingProps {
     setJitsiApi: React.Dispatch<React.SetStateAction<IJitsiMeetExternalApi | null>>
@@ -14,6 +15,8 @@ function LiveMeeting(props: LiveMeetingProps) {
 
     const { meeting } = useMeeting()
     const { user } = useUserStore()
+
+    const { refetch } = useUserMeeting()
 
     return (
         <div className="relative w-full h-[calc(100vh-190px)] bg-black overflow-hidden rounded-lg">
@@ -41,6 +44,7 @@ function LiveMeeting(props: LiveMeetingProps) {
                 onApiReady={(externalApi) => {
                     setJitsiApi(externalApi)
 
+                    // share màn hình
                     if (window.electronAPI) {
                         externalApi.on('_requestDesktopSources', async (request, callback) => {
                             const { options } = request
@@ -54,6 +58,11 @@ function LiveMeeting(props: LiveMeetingProps) {
                                 })
                         })
                     }
+
+                    // Có người mới join
+                    externalApi.on("participantJoined", refetch);
+                    // Có người rời phòng
+                    externalApi.on("participantLeft", refetch);
                 }}
                 getIFrameRef={(iframeRef) => {
                     iframeRef.style.height = '100%';

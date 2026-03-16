@@ -171,7 +171,6 @@ const path = {
     kickParticipant: "/Meeting/KickParticipant",
     getListFilesCommon: "/Meeting/GetListFilesCommon/",
     saveVoiceToText: "/Meeting/SaveVoiceToText",
-    exportSummaryMeeting: "/File/ExportSummaryMeeting/"
 };
 
 const listMeeting = async (params: IListMeetingParams) => {
@@ -340,14 +339,6 @@ const saveVoiceToText = async (data: IFilesCommon) => {
     );
 };
 
-const exportSummaryMeeting = async (idMeeing: string) => {
-    return await rootApi<unknown>(
-        {
-            url: path.exportSummaryMeeting + idMeeing,
-            method: "get",
-        },
-    );
-};
 
 export {
     listMeeting,
@@ -367,6 +358,5 @@ export {
     kickParticipant,
     getListFilesCommon,
     saveVoiceToText,
-    exportSummaryMeeting
 };
 

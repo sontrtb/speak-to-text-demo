@@ -37,7 +37,8 @@ const loginFaceImage = async (File: File) => {
             data: formData
         },
         {
-            isFile: true
+            isFile: true,
+            withToastError: false
         }
     );
 };

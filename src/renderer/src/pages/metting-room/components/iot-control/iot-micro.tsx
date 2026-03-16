@@ -1,19 +1,35 @@
-import { parseVoiceCommand } from "@/apis/voice-command";
+import { parseVoiceCommand, type IVoiceCommand } from "@/apis/voice-command";
 import useVadSpeakToText from "@/hooks/use-vad-speak-to-text";
 import { useMutation } from "@tanstack/react-query";
 import { Mic } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useMeeting } from "../../providers/metting-provider";
 
-function IotMicro() {
+interface IotMicroProps {
+    onCommand: (commands: IVoiceCommand[]) => void
+}
+
+function IotMicro({ onCommand }: IotMicroProps) {
     const {text} = useVadSpeakToText({defaultStart: true})
 
     const { meeting } = useMeeting()
 
+    // Always call the latest onCommand even if useMutation caches a stale closure
+    const onCommandRef = useRef(onCommand)
+    useEffect(() => { onCommandRef.current = onCommand }, [onCommand])
+
     const parseVoiceCommandMutation = useMutation({
         mutationFn: parseVoiceCommand,
         onSuccess: (res) => {
-            console.log("res", res.data)
+            const commands = (res.data ?? [])
+                .filter((item) => item.command != null)
+                .map((item) => item.command!)
+
+            console.log('[IOT] commands from API:', commands)
+
+            if (commands.length > 0) {
+                onCommandRef.current(commands)
+            }
         }
     })
 

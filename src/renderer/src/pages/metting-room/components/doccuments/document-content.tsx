@@ -51,6 +51,7 @@ function DocumentContent(props: IDocumentContent) {
                     className="flex-1"
                     // variant="outline"
                     onClick={uploadFile}
+                    disabled={meeting.status === 2}
                 >
                     <Upload />
                     Upload

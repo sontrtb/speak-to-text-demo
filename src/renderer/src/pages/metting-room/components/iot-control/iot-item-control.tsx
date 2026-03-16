@@ -13,10 +13,12 @@ interface IIotItemControl {
     valueMax?: number;
     valueMin?: number;
     value?: number;
+    onStatusChange?: (status: boolean) => void;
+    onValueChange?: (value: number) => void;
 }
 
 function IotItemControl(props: IIotItemControl) {
-    const { name, status, unit, valueMax, valueMin, value, icon, unitText } = props
+    const { name, status, unit, valueMax, valueMin, value, icon, unitText, onStatusChange, onValueChange } = props
 
     return (
         <Card className="shadow-none mb-4">
@@ -32,15 +34,15 @@ function IotItemControl(props: IIotItemControl) {
                         </div>
                     </div>
 
-                    <Switch />
+                    <Switch checked={status} onCheckedChange={onStatusChange} />
                 </div>
 
                 {
                     unit && (
                         <div
                             className="touch-none"
-                            onPointerDownCapture={(e) => e.stopPropagation()}
-                            onPointerMoveCapture={(e) => e.stopPropagation()}
+                            onPointerDown={(e) => e.stopPropagation()}
+                            onPointerMove={(e) => e.stopPropagation()}
                         >
                             <Separator className="my-4" />
 
@@ -48,7 +50,13 @@ function IotItemControl(props: IIotItemControl) {
                                 <p className="text-sm text-gray-600">{unitText}</p>
                                 <p className="text-sm">{value}{unit}</p>
                             </div>
-                            <Slider defaultValue={[value ?? 0]} max={valueMax} min={valueMin} step={1} />
+                            <Slider
+                                value={[value ?? 0]}
+                                max={valueMax}
+                                min={valueMin}
+                                step={1}
+                                onValueChange={(vals) => onValueChange?.(vals[0])}
+                            />
                         </div>
                     )
                 }

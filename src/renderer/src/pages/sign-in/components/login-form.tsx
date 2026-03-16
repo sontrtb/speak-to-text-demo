@@ -10,7 +10,7 @@ import { useForm } from "react-hook-form"
 import { Separator } from "@/components/ui/separator"
 import { useMutation } from "@tanstack/react-query"
 import { login } from "@/apis/auth"
-import { successToast } from "@/lib/toast"
+import { errorToast, successToast } from "@/lib/toast"
 import { useUserStore  } from "@/stores/useUserStore"
 import type {IUserStore} from "@/stores/useUserStore";
 import { useNavigate, useSearchParams } from "react-router-dom"
@@ -30,13 +30,16 @@ import type { IListMeetingParams } from "@/apis/meeting";
 import moment from "moment";
 import type { IDataResponse } from "@/apis/root-api";
 
+const FACE_ID_MAX_RETRIES = 10
+
 function LoginForm() {
     const { setUser } = useUserStore()
     const navigate = useNavigate()
     const [searchParams] = useSearchParams()
     const redirect = searchParams.get("redirect") ?? undefined
 
-    const [openFaceId, setOpenFaceId] = useState(false)
+    const [openFaceId, setOpenFaceId] = useState(true)
+    const [faceIdErrorCount, setFaceIdErrorCount] = useState(0)
 
     const params: IListMeetingParams = {
         expectedStartTime: moment().format("YYYY-MM-DD")
@@ -88,6 +91,17 @@ function LoginForm() {
             setOpenFaceId(false)
             successToast("Đăng nhập Face ID thành công")
             onLoginSuccess(res)
+        },
+        onError: () => {
+            setFaceIdErrorCount((prev) => {
+                const next = prev + 1
+                if (next >= FACE_ID_MAX_RETRIES) {
+                    setOpenFaceId(false)
+                    errorToast("Đăng nhập Face ID không thành công. Vui lòng nhập tài khoản")
+                    return 0
+                }
+                return next
+            })
         }
     })
 
@@ -95,7 +109,6 @@ function LoginForm() {
         const imageFace = await faceDetectionRef.current?.getImageFace()
 
         if (imageFace && !registerFaceImageMutation.isPending) {
-            console.log("imageFace", URL.createObjectURL(imageFace))
             registerFaceImageMutation.mutate(imageFace)
         }
     }
@@ -129,11 +142,23 @@ function LoginForm() {
                 </Field>
             </FieldGroup>
 
-            <Dialog open={openFaceId} onOpenChange={setOpenFaceId}>
+            <Dialog
+                open={openFaceId}
+                onOpenChange={(open) => {
+                    setOpenFaceId(open)
+                    if (open) setFaceIdErrorCount(0)
+                }}
+            >
                 <DialogContent className="max-w-210!">
                     <DialogHeader className="w-200">
                         <DialogTitle>Đăng nhập bằng Face ID</DialogTitle>
                     </DialogHeader>
+
+                    {faceIdErrorCount > 0 && (
+                        <p className="text-sm text-muted-foreground text-center">
+                            Thử lại ({faceIdErrorCount}/{FACE_ID_MAX_RETRIES})
+                        </p>
+                    )}
 
                     <div className="w-full flex justify-center mt-4">
                         <FaceDetection

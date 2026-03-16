@@ -32,7 +32,7 @@ function MembersGrid() {
                 {members.map((member) => (
                     <div
                         key={member.id}
-                        className="aspect-square rounded-xl overflow-hidden"
+                        className="aspect-square rounded-xl overflow-hidden hide-scrollbar"
                     >
                         <div
                             className="relative w-full h-full bg-cover bg-center"
