@@ -58,7 +58,7 @@ function createMainWindow(): void {
     height: 670,
     show: false,
     autoHideMenuBar: true,
-    fullscreen: true,
+    fullscreen: false,
     ...(process.platform === 'linux' ? { icon } : {}),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
@@ -129,6 +129,7 @@ app.whenReady().then(() => {
 
   // màn hình phụ
   const displays = screen.getAllDisplays()
+
   const externalDisplay = displays?.find(d => d.bounds.x !== 0) || displays[1]
   if (externalDisplay) {
     const { x, y, width, height } = externalDisplay.bounds
