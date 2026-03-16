@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { HashRouter } from 'react-router-dom'
+import { BrowserRouter } from 'react-router-dom'
 import {
   QueryClient,
   QueryClientProvider,
@@ -16,13 +16,13 @@ const queryClient = new QueryClient()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <HashRouter>
+    <BrowserRouter>
       <TooltipProvider>
         <QueryClientProvider client={queryClient}>
           <App />
         </QueryClientProvider>
       </TooltipProvider>
       <ToastContainer autoClose={1000} />
-    </HashRouter>
+    </BrowserRouter>
   </StrictMode>,
 )

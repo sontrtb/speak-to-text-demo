@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useSearchParams } from 'react-router-dom'
 import HomePage from '@/pages/home'
 import { SignIn } from '@/pages/sign-in'
 import DashboardPage from '@/pages/dashboard'
@@ -15,16 +15,25 @@ import { VirtualKeyboardProvider } from '@/providers/virtual-keyboard-provider'
 import '@excalidraw/excalidraw/index.css'
 import 'react-simple-keyboard/build/css/index.css';
 import { useEffect } from 'react'
+import SecondScreenPage from './pages/second-screen'
 
 export default function App() {
+  const [searchParams] = useSearchParams();
+  const isSecondScreen = searchParams.get("isSecondScreen") === "true"
 
   useEffect(() => {
     const getDeviceId = async () => {
-      const id = await window.device.getId();
+      const id = await window.device?.getId();
       console.log("ididid", id);
     }
     getDeviceId()
   }, [])
+
+  if (isSecondScreen) {
+    return (
+      <SecondScreenPage />
+    )
+  }
 
   return (
     <VirtualKeyboardProvider>
@@ -49,3 +58,4 @@ export default function App() {
     </VirtualKeyboardProvider>
   )
 }
+

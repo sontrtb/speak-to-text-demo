@@ -1,4 +1,13 @@
-import { app, shell, BrowserWindow, ipcMain, desktopCapturer, systemPreferences, dialog } from 'electron'
+import {
+  app,
+  shell,
+  BrowserWindow,
+  ipcMain,
+  desktopCapturer,
+  systemPreferences,
+  dialog,
+  screen,
+} from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
@@ -42,13 +51,14 @@ ipcMain.handle('jitsi-screen-sharing-get-sources', async (_event, options) => {
   }))
 })
 
-function createWindow(): void {
+function createMainWindow(): void {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
     width: 900,
     height: 670,
     show: false,
     autoHideMenuBar: true,
+    fullscreen: true,
     ...(process.platform === 'linux' ? { icon } : {}),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
@@ -59,8 +69,6 @@ function createWindow(): void {
   mainWindow.on('ready-to-show', () => {
     mainWindow.show()
   })
-
-  
 
   mainWindow.webContents.setWindowOpenHandler((details) => {
     shell.openExternal(details.url)
@@ -76,10 +84,30 @@ function createWindow(): void {
   }
 }
 
+function createSecondaryWindow(secondWindow: BrowserWindow): void {
+  secondWindow.on('ready-to-show', () => {
+    secondWindow.show()
+  })
+
+  secondWindow.webContents.setWindowOpenHandler((details) => {
+    shell.openExternal(details.url)
+    return { action: 'deny' }
+  })
+
+  // HMR for renderer base on electron-vite cli.
+  // Load the remote URL for development or the local html file for production.
+  if (is.dev && process.env['ELECTRON_RENDERER_URL']) {
+    secondWindow.loadURL(`${process.env['ELECTRON_RENDERER_URL']}?isSecondScreen=true`)
+  } else {
+    secondWindow.loadFile(join(__dirname, '../renderer/index.html'), { query: { isSecondScreen: "true" } })
+  }
+}
+
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
+
   // Set app user model id for windows
   electronApp.setAppUserModelId('com.electron')
 
@@ -97,12 +125,29 @@ app.whenReady().then(() => {
     return machineIdSync()
   })
 
-  createWindow()
+  createMainWindow()
+
+  // màn hình phụ
+  const displays = screen.getAllDisplays()
+  const externalDisplay = displays?.find(d => d.bounds.x !== 0) || displays[1]
+  if (externalDisplay) {
+    const { x, y, width, height } = externalDisplay.bounds
+
+    const secondWindow = new BrowserWindow({
+      x,
+      y,
+      width,
+      height,
+      fullscreen: true,
+      frame: false
+    })
+    createSecondaryWindow(secondWindow)
+  }
 
   app.on('activate', function () {
     // On macOS it's common to re-create a window in the app when the
     // dock icon is clicked and there are no other windows open.
-    if (BrowserWindow.getAllWindows().length === 0) createWindow()
+    if (BrowserWindow.getAllWindows().length === 0) createMainWindow()
   })
 })
 
