@@ -13,6 +13,15 @@ function MembersGrid() {
     const { meeting } = useMeeting();
     const { members, isMainMember } = useUserMeeting();
 
+    const getGridColumns = (count: number) => {
+        if (count <= 0) return 1;
+        if (count === 1) return 1;
+        if (count === 2) return 2;
+        if (count === 3) return 3;
+        if (count === 4) return 4;
+        return 5;
+    };
+
     const controlParticipantStateMutation = useMutation({
         mutationFn: controlParticipantState,
     });
@@ -28,11 +37,16 @@ function MembersGrid() {
 
     return (
         <div className="overflow-y-auto hide-scrollbar h-[calc(100vh-180px)]">
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+            <div
+                className="grid gap-4 h-full"
+                style={{
+                    gridTemplateColumns: `repeat(${getGridColumns(members.length)}, minmax(0, 1fr))`,
+                }}
+            >
                 {members.map((member) => (
                     <div
                         key={member.id}
-                        className="aspect-square rounded-xl overflow-hidden hide-scrollbar"
+                        className={`${members.length === 1 ? "h-full" : "aspect-square"} rounded-xl overflow-hidden hide-scrollbar`}
                     >
                         <div
                             className="relative w-full h-full bg-cover bg-center"
