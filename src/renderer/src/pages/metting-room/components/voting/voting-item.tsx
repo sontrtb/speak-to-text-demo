@@ -99,16 +99,20 @@ function VotingItem(props: IVotingItem) {
             <div
                 className="rounded-lg border border-gray-200 p-4 mt-2"
             >
-                <div className="flex justify-between">
-                    <p className="font-semibold">{vote.name}</p>
+                <div className="flex items-center gap-4">
                     <Badge className={cn(renderStatus.color)} >
                         <Clock size={14} />
                         {renderStatus.text}
                     </Badge>
+                    <p className="text-gray-500 text-sm">ID: {vote.id}</p>
                 </div>
 
-                <div className="flex items-center justify-between">
-                    <p className="text-xs mt-2">Thời gian: {vote.time} phút</p>
+                <p className="font-semibold mt-2 text-2xl">{vote.name}</p>
+
+                <p>{vote.notes}</p>
+
+                <div className="flex items-center justify-between text-gray-600">
+                    <p className="text-sm mt-2">Thời gian: {vote.time} phút</p>
 
                     {
                         vote.status === EStatusVote.inProgress &&
@@ -123,21 +127,23 @@ function VotingItem(props: IVotingItem) {
                             }
                         </Badge>
                     }
-
                 </div>
 
-
-                <p className="text-xs mt-2">Văn bản đính kèm:</p>
-                <div>
-                    {
-                        vote.files?.map(file => (
-                            <FileUi
-                                key={file.id}
-                                file={file}
-                            />
-                        ))
-                    }
-                </div>
+                {
+                    vote.files && vote.files.length > 0 && <>
+                        <p className="text-sm mt-2">Văn bản đính kèm:</p>
+                        <div>
+                            {
+                                vote.files?.map(file => (
+                                    <FileUi
+                                        key={file.id}
+                                        file={file}
+                                    />
+                                ))
+                            }
+                        </div>
+                    </>
+                }
 
                 {
                     vote.status === EStatusVote.done &&
@@ -193,7 +199,6 @@ function VotingItem(props: IVotingItem) {
                                 Bắt đầu biểu quyết
                             </Button>
                         }
-
                         {
                             vote.status === EStatusVote.inProgress &&
                             <>

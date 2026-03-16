@@ -11,22 +11,27 @@ import {
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { useRightStore } from "@/stores/useRightStore"
-import { Link, useLocation } from "react-router-dom"
+import { Link, useLocation, useNavigate } from "react-router-dom"
 import {
     Settings,
     LogOut,
     House,
     Video,
 } from "lucide-react"
+import { useUserStore } from "@/stores/useUserStore"
 
 export function AppSidebar() {
     const { pathname } = useLocation()
 
     const { right } = useRightStore()
 
+    const { clearUser } = useUserStore()
+
+    const navigate = useNavigate()
+
     const onLogout = () => {
-        localStorage.clear()
-        window.location.href = "/sign-in"
+        clearUser()
+        navigate("/")
     }
 
     const sideBars = () => {
@@ -40,7 +45,6 @@ export function AppSidebar() {
         return [
             { name: "Trang\nchủ", icon: House, url: "/dashboard" },
         ]
-
     }
 
     return (
