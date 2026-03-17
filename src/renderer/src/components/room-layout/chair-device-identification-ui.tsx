@@ -1,7 +1,6 @@
 import type { IRoomItem } from "@/apis/room";
 import { n } from "./room-canvas";
 import { useChairSelectContext } from "@/providers/device-identification-provider";
-import { useMemo } from "react";
 import { warningToast } from "@/lib/toast";
 
 interface ChairFormUiProps {
@@ -16,7 +15,7 @@ function ChairDeviceIdentificationUi({ item, scale }: ChairFormUiProps) {
 
     const {chair, setChair} = useChairSelectContext()
 
-    const renderColor = useMemo(() => {
+    const renderColor = () => {
         if(chair?.id === item.id) {
             return "#fcc168"
         }
@@ -24,7 +23,7 @@ function ChairDeviceIdentificationUi({ item, scale }: ChairFormUiProps) {
             return "#595959"
         }
         return "radial-gradient(circle at 35% 35%, #e8e0d8, #b0a89e)"
-    }, [])
+    }
 
     return (
         <div
@@ -42,7 +41,7 @@ function ChairDeviceIdentificationUi({ item, scale }: ChairFormUiProps) {
                 width: size,
                 height: size,
                 borderRadius: "50%",
-                background: renderColor,
+                background: renderColor(),
                 border: "1.5px solid #7a6e66",
                 boxShadow: "0 3px 8px rgba(0,0,0,0.2)",
                 boxSizing: "border-box",
