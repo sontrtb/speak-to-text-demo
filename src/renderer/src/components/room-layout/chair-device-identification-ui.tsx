@@ -30,7 +30,6 @@ function ChairDeviceIdentificationUi({ item, scale }: ChairFormUiProps) {
             onClick={() => {
                 if(item.deviceId) {
                     warningToast("Vị trí đã được định danh")
-                    return;
                 };
                 setChair?.(item)
             }}
