@@ -7,6 +7,7 @@ import { useMemo, useRef, useState } from "react"
 import { useMeeting } from "../providers/metting-provider"
 import { useUserStore } from "@/stores/useUserStore"
 import throttle from "lodash.throttle"
+
 type Tool = "freedraw" | "eraser"
 
 export default function Whiteboard() {
@@ -17,6 +18,7 @@ export default function Whiteboard() {
     const { user } = useUserStore()
 
     const [activeTool, setActiveTool] = useState<Tool>("freedraw")
+    const [isAppMenuVisible, setIsAppMenuVisible] = useState(false)
 
 
     const throttledBroadcastTranscription = useMemo(() => {
@@ -51,7 +53,8 @@ export default function Whiteboard() {
     return (
         <div className={cn(
             "relative ",
-            meeting.status === 1 ? "h-[calc(100vh-57px)]" : "h-[calc(100vh-100px)]"
+            meeting.status === 1 ? "h-[calc(100vh-57px)]" : "h-[calc(100vh-100px)]",
+            isAppMenuVisible && "show-left-app-menu"
         )}
         >
             <div className="absolute top-1 left-4 z-10">
@@ -63,9 +66,23 @@ export default function Whiteboard() {
                             : "bg-gray-100 hover:bg-gray-200"
                     )}
                     onClick={() => {
-                        setActiveTool("freedraw")
-                        excalidrawAPI.current?.setActiveTool({
-                            type: "freedraw",
+                        setIsAppMenuVisible((prevVisible) => {
+                            // prevVisible === false:
+                            //   - nếu đang không ở chế độ freedraw -> bật freedraw, vẫn ẩn menu
+                            //   - nếu đã ở freedraw -> lần nhấn thứ 2 sẽ mở menu
+                            if (!prevVisible) {
+                                if (activeTool !== "freedraw") {
+                                    setActiveTool("freedraw")
+                                    excalidrawAPI.current?.setActiveTool({
+                                        type: "freedraw",
+                                    })
+                                    return false
+                                }
+                                return true
+                            }
+
+                            // prevVisible === true: lần nhấn thứ 3 -> ẩn menu
+                            return false
                         })
                     }}
                 >

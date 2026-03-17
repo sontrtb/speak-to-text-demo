@@ -12,8 +12,8 @@ import FileUi from "@/components/file-ui"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { EAnswer, getDetailVote, meetingAnswerVote  } from "@/apis/vote";
-import type {IMeetingVote} from "@/apis/vote";
+import { EAnswer, getDetailVote, meetingAnswerVote } from "@/apis/vote";
+import type { IMeetingVote } from "@/apis/vote";
 import { useMeeting } from "../providers/metting-provider"
 import keyQuery from "@/apis/keyQuery"
 import { useUserStore } from "@/stores/useUserStore"
@@ -23,7 +23,7 @@ function ModalVotting() {
 
     const { meeting } = useMeeting()
 
-    const {user} = useUserStore()
+    const { user } = useUserStore()
 
     const [open, setOpen] = useState<{
         isOpen: boolean,
@@ -79,7 +79,7 @@ function ModalVotting() {
         }
     })
     const handleMeetingAnswerVoteMutation = (answer: EAnswer) => {
-        if(!open.vote || !user?.accountInfo.userName) return;
+        if (!open.vote || !user?.accountInfo.userName) return;
 
         meetingAnswerVoteMutation.mutate({
             voteId: open.vote.id,
@@ -95,43 +95,50 @@ function ModalVotting() {
                     <DialogTitle>Lấy ý kiến biểu quyết</DialogTitle>
                 </DialogHeader>
 
-
                 <div
                     className="rounded-lg border border-gray-200 p-4 mt-2 hover:bg-gray-100"
                 >
-                    <div className="flex justify-between">
-                        <p className="font-semibold">{open.vote?.name}</p>
-                        <Badge className="bg-orange-600" >
-                            <Clock size={14} />
-                            Đang biểu quyết
-                        </Badge>
-                    </div>
+                    <p className="text-gray-500 text-sm mb-2">ID: {open.vote?.id}</p>
+                    <Badge className="bg-orange-600" >
+                        <Clock size={14} />
+                        Đang biểu quyết
+                    </Badge>
 
-                    <div className="flex items-center justify-between">
-                        <p className="text-xs mt-2">Thời gian: {open.vote?.time} phút</p>
+                    <p className="font-semibold mt-2 text-2xl">{open.vote?.name}</p>
+
+                    <p>{open.vote?.notes}</p>
+
+                    <div className="flex items-center justify-between text-gray-600">
+                        <p className="text-sm mt-2">Thời gian: {open.vote?.time} phút</p>
+
+
                         <Badge className="mt-2">
                             {
                                 open.vote?.updateDate &&
                                 <CountdownTimer
-                                    startDate={open.vote.updateDate}
-                                    durationMinutes={open.vote.time}
+                                    startDate={open.vote?.updateDate}
+                                    durationMinutes={open.vote?.time}
                                 />
                             }
                         </Badge>
+
                     </div>
 
-
-                    <p className="text-xs mt-2">Văn bản đính kèm:</p>
-                    <div>
-                        {
-                            open.vote?.files?.map(file => (
-                                <FileUi
-                                    key={file.id}
-                                    file={file}
-                                />
-                            ))
-                        }
-                    </div>
+                    {
+                        open.vote?.files && open.vote?.files.length > 0 && <>
+                            <p className="text-sm mt-2">Văn bản đính kèm:</p>
+                            <div>
+                                {
+                                    open.vote?.files?.map(file => (
+                                        <FileUi
+                                            key={file.id}
+                                            file={file}
+                                        />
+                                    ))
+                                }
+                            </div>
+                        </>
+                    }
 
 
                     <div className="mt-4 flex gap-2">

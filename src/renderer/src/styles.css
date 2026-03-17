@@ -160,6 +160,15 @@
     display: none !important;
 }
 
+/* Ẩn mặc định menu trái (Island App-menu__left) và chỉ hiện khi whiteboard có class show-left-app-menu */
+.excalidraw .Island.App-menu__left {
+    display: none !important;
+}
+
+.show-left-app-menu .excalidraw .Island.App-menu__left {
+    display: flex !important;
+}
+
 /*END custom whiteboard */
 
 /* Bàn phím ảo cho màn hình cảm ứng — z-index cao để luôn nổi trên panel (chat-ai, modal, ...) */

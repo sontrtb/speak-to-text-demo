@@ -2,9 +2,10 @@ import { JitsiMeeting } from "@jitsi/react-sdk";
 import type { IJitsiMeetExternalApi } from "@jitsi/react-sdk/lib/types";
 import { useMeeting } from "../../providers/metting-provider";
 import { useUserStore } from "@/stores/useUserStore";
-import MeetingCaption from "./meeting-caption";
 import { Fullscreen } from "lucide-react";
 import { useUserMeeting } from "../../providers/user-metting-provider";
+import { useMutation } from "@tanstack/react-query";
+import { startRecording } from "@/apis/meeting";
 
 interface LiveMeetingProps {
     setJitsiApi: React.Dispatch<React.SetStateAction<IJitsiMeetExternalApi | null>>
@@ -17,6 +18,10 @@ function LiveMeeting(props: LiveMeetingProps) {
     const { user } = useUserStore()
 
     const { refetch } = useUserMeeting()
+
+    const startRecordingMutation = useMutation({
+        mutationFn: startRecording
+    })
 
     return (
         <div className="relative w-full h-[calc(100vh-190px)] bg-black overflow-hidden rounded-lg">
@@ -63,14 +68,25 @@ function LiveMeeting(props: LiveMeetingProps) {
                     externalApi.on("participantJoined", refetch);
                     // Có người rời phòng
                     externalApi.on("participantLeft", refetch);
+
+                    // bắt đầu ghi hình luôn
+                    externalApi.addListener("videoConferenceJoined", () => {
+                        externalApi.executeCommand('startRecording', {
+                            mode: 'file',
+                            shouldShare: false,
+                            transcription: false,
+                            extraMetadata: {
+                                title: `${meeting.id}+ServerURL:${import.meta.env.VITE_API_URL.replace('/api', '')}`,
+                            },
+                        });
+                        startRecordingMutation.mutate(meeting.id)
+                    });
                 }}
                 getIFrameRef={(iframeRef) => {
                     iframeRef.style.height = '100%';
                     iframeRef.style.width = '100%';
                 }}
             />
-
-            <MeetingCaption />
 
             <button className="absolute z-60 top-2 right-2 bg-white p-1 rounded-lg cursor-pointer">
                 <Fullscreen size={32} />

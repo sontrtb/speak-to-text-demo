@@ -14,7 +14,7 @@ import RaiseHandToast from "./raise-hand-toast"
 import ModalListUser from "./modal-list-user"
 import { inforToast } from "@/lib/toast"
 import { useUserMeeting } from "../../providers/user-metting-provider"
-import useVadSpeakToText from "@/hooks/use-vad-speak-to-text"
+import useVadSpeakTranslate from "@/hooks/use-vad-speak-translate"
 import { Button } from "@/components/ui/button"
 import keyQuery from "@/apis/keyQuery";
 
@@ -34,7 +34,7 @@ function MeetingToolBar(props: MeetingToolBarProps) {
 
 
     // speakk to text
-    const { start, pause, text } = useVadSpeakToText({ defaultStart: false })
+    const { start, pause, text } = useVadSpeakTranslate({ defaultStart: false })
 
     const broadcastTranscriptionMutation = useMutation({
         mutationFn: broadcastTranscription
@@ -179,7 +179,7 @@ function MeetingToolBar(props: MeetingToolBarProps) {
             icon: Disc,
             iconOff: Disc,
             onClick: toggleStartRecording,
-            isHidden: false
+            isHidden: !isMainMember
         },
         {
             isOn: isCaption,

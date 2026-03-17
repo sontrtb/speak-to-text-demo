@@ -48,7 +48,7 @@ function MeetingCaption() {
     if (text) {
         return (
             <div
-                className="absolute inset-0 pointer-events-none flex items-end justify-center z-50 mb-4"
+                className="absolute inset-0 pointer-events-none flex items-end justify-center z-50 bottom-24"
                 aria-live="polite"
                 aria-atomic="true"
             >

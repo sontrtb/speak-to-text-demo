@@ -97,7 +97,7 @@ function VotingItem(props: IVotingItem) {
     return (
         <>
             <div
-                className="rounded-lg border border-gray-200 p-4 mt-2"
+                className="rounded-lg border border-gray-200 p-4 mt-2 bg-white"
             >
                 <div className="flex items-center gap-4">
                     <Badge className={cn(renderStatus.color)} >

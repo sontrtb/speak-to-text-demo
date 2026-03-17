@@ -65,7 +65,7 @@ function Voting() {
 
                     <div className={cn(
                         "mt-6  overflow-scroll hide-scrollbar",
-                        meeting.status === 1 ? "h-[calc(100vh-337px)]" : "h-[calc(100vh-380px)]"
+                        "h-[calc(100vh-300px)]"
                     )}>
                         {
                             meetingVoteList?.map((vote, index) => (

@@ -33,6 +33,7 @@ import {
 import type { IJitsiMeetExternalApi } from "@jitsi/react-sdk/lib/types";
 import MeetingToolBar from "./components/live/meeting-tool-bar";
 import ChatAI from "./components/chat-ai";
+import MeetingCaption from "./components/live/meeting-caption";
 
 function MettingRoom() {
     const { id } = useParams() as { id: string };
@@ -230,6 +231,7 @@ function MettingRoom() {
                                 </div>
                             </Card>
 
+                            <MeetingCaption />
                             <MeetingToolBar
                                 jitsiApi={jitsiApi}
                             />
