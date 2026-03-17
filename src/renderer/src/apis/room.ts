@@ -25,7 +25,8 @@ export interface IRoomItem {
     width: number;
     x: number;
     y: number;
-    roomItemId: string
+    roomItemId: string,
+    deviceId?: string
   }
 
 export interface IRoomDetail extends IRoom {

@@ -45,7 +45,7 @@ function MeetingCaption() {
         }
     }, [text])
 
-    if (text) {
+    if (text?.text && text.text.length > 0) {
         return (
             <div
                 className="absolute inset-0 pointer-events-none flex items-end justify-center z-50 bottom-24"

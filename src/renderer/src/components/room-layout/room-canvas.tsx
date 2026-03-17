@@ -2,14 +2,19 @@ import type { ILayoutUser, IRoomDetail, IRoomItem, TableType } from "@/apis/room
 import { useRef, useEffect, useState, Fragment } from "react";
 import ChairFormUi from "./chair-form-ui";
 import ChairViewUi from "./chair-view-ui";
+import ChairDeviceIdentificationUi from "./chair-device-identification-ui";
 
 interface RoomLayoutProps {
     room: IRoomDetail | undefined;
-    isView?: boolean;
+    type: "create-room" | "view-user" | "device-identification";
     layoutUser?: ILayoutUser[];
 }
 
 export const n = (v: number | string): number => Number(v);
+
+const ZOOM_MIN = 0.25;
+const ZOOM_MAX = 3;
+const ZOOM_STEP = 0.2;
 
 function resolveTableType(style: string, roomTableType: TableType): TableType {
     if (style === "round" || style === "rectangle" || style === "ellipse") {
@@ -134,49 +139,120 @@ function drawRoom(
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function RoomLayout(props: RoomLayoutProps) {
-    const { room, isView, layoutUser } = props
+    const { room, type, layoutUser } = props
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const [scale, setScale] = useState<number>(1);
+    const [containerWidth, setContainerWidth] = useState<number>(0);
+
+    // Giới hạn scale: không vượt quá kích thước cha (fit width) và nằm trong [ZOOM_MIN, ZOOM_MAX]
+    const scaleMax = room && containerWidth > 0
+        ? Math.min(ZOOM_MAX, containerWidth / n(room.width))
+        : ZOOM_MAX;
+    const scaleClamped = Math.max(ZOOM_MIN, Math.min(scaleMax, scale));
 
     useEffect(() => {
         const container = containerRef.current;
-        if (!container || !room) return;
+        if (!container) return;
         const obs = new ResizeObserver((entries) => {
-            const w = entries[0].contentRect.width;
-            setScale(Math.min(1, w / n(room.width)));
+            setContainerWidth(entries[0].contentRect.width);
         });
         obs.observe(container);
         return () => obs.disconnect();
-    }, [room]);
+    }, []);
+
+    // Đồng bộ scale khi room hoặc container thay đổi (fit width lần đầu)
+    useEffect(() => {
+        if (!room || containerWidth <= 0) return;
+        const fitScale = containerWidth / n(room.width);
+        setScale((prev) => {
+            if (prev === 1) return Math.min(1, fitScale);
+            return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.min(prev, fitScale)));
+        });
+    }, [room?.width, containerWidth]);
+
+    const handleZoom = (delta: number) => {
+        setScale((prev) => Math.max(ZOOM_MIN, Math.min(scaleMax, prev + delta)));
+    };
+
+    const handleWheel = (e: React.WheelEvent) => {
+        if (!e.ctrlKey && !e.metaKey) return;
+        e.preventDefault();
+        const delta = e.deltaY > 0 ? -ZOOM_STEP : ZOOM_STEP;
+        handleZoom(delta);
+    };
 
     useEffect(() => {
         const canvas = canvasRef.current;
         if (!canvas || !room) return;
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
-        canvas.width = n(room.width) * scale;
-        canvas.height = n(room.height) * scale;
+        canvas.width = n(room.width) * scaleClamped;
+        canvas.height = n(room.height) * scaleClamped;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        drawRoom(ctx, room, scale);
-    }, [room, scale]);
+        drawRoom(ctx, room, scaleClamped);
+    }, [room, scaleClamped]);
 
     const chairs = room?.items?.filter(i => i.type === "chair") ?? [];
-    const canvasWidth = room ? n(room.width) * scale : 0;
-    const canvasHeight = room ? n(room.height) * scale : 0;
+    const canvasWidth = room ? n(room.width) * scaleClamped : 0;
+    const canvasHeight = room ? n(room.height) * scaleClamped : 0;
+
+    const renderChair = (chair: IRoomItem) => {
+        if (type === "create-room") {
+            return <ChairFormUi item={chair} scale={scaleClamped} />
+        } else if (type === "view-user") {
+            return <ChairViewUi
+                item={chair}
+                scale={scaleClamped}
+                layoutUser={layoutUser ?? []}
+            />
+        } else if (type === "device-identification") {
+            return <ChairDeviceIdentificationUi item={chair} scale={scaleClamped} />
+        }
+
+        return null
+    }
 
     return (
-        <div ref={containerRef} className="bg-white">
-            {/* Wrapper giữ canvas + div ghế cùng tọa độ */}
+        <div ref={containerRef} className="bg-white relative flex flex-col min-h-0 h-full w-full">
+            {/* Thanh zoom: giới hạn bởi kích thước cha */}
+            <div className="flex items-center gap-1 shrink-0 py-1 px-1 border-b border-slate-200/80">
+                <button
+                    type="button"
+                    onClick={() => handleZoom(-ZOOM_STEP)}
+                    disabled={scaleClamped <= ZOOM_MIN}
+                    className="size-8 rounded border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none inline-flex items-center justify-center font-medium"
+                    aria-label="Thu nhỏ"
+                >
+                    −
+                </button>
+                <span className="text-xs text-slate-500 min-w-[4rem] text-center tabular-nums">
+                    {Math.round(scaleClamped * 100)}%
+                </span>
+                <button
+                    type="button"
+                    onClick={() => handleZoom(ZOOM_STEP)}
+                    disabled={scaleClamped >= scaleMax}
+                    className="size-8 rounded border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none inline-flex items-center justify-center font-medium"
+                    aria-label="Phóng to"
+                >
+                    +
+                </button>
+            </div>
+            {/* Viewport giới hạn bằng kích thước cha, scroll khi zoom lớn */}
             <div
-                style={{
-                    position: "relative",
-                    width: canvasWidth,
-                    height: canvasHeight,
-                    maxWidth: "100%",
-                }}
+                className="overflow-auto flex-1 min-h-[240px] w-full"
+                onWheel={handleWheel}
             >
+                <div
+                    style={{
+                        position: "relative",
+                        width: canvasWidth,
+                        height: canvasHeight,
+                        minWidth: "min-content",
+                    }}
+                >
                 <canvas
                     ref={canvasRef}
                     style={{ display: "block", maxWidth: "100%" }}
@@ -195,17 +271,12 @@ export default function RoomLayout(props: RoomLayoutProps) {
                     {chairs.map((chair) => (
                         <Fragment key={chair.id} >
                             {
-                                isView ?
-                                    <ChairViewUi
-                                        item={chair}
-                                        scale={scale}
-                                        layoutUser={layoutUser ?? []}
-                                    /> :
-                                    <ChairFormUi item={chair} scale={scale} />
+                                renderChair(chair)
                             }
                         </Fragment>
                     ))}
                 </div>
+            </div>
             </div>
         </div>
     );

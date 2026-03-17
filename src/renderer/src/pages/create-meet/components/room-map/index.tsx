@@ -5,7 +5,7 @@ import { useWatch } from "react-hook-form"
 import keyQuery from "@/apis/keyQuery"
 import { useQuery } from "@tanstack/react-query"
 import { roomDetail } from "@/apis/room"
-import RoomLayout from "../../../../components/room-layout/room-canvas "
+import RoomLayout from "../../../../components/room-layout/room-canvas"
 import { Separator } from "@/components/ui/separator"
 import MemberDrag from "./member-drag"
 import { DragDropProvider } from "@dnd-kit/react"
@@ -88,10 +88,13 @@ function RoomMap({ form }: { form: UseFormReturn<ICreateRoomForm> }) {
 
                         {(!personal || personal.length === 0) && <Empty text="Chưa chọn người tham gia"/>}
                     </div>
-                    <div className="col-span-2">
+                    <div className="col-span-2 flex flex-col min-h-0">
                         {
                             roomSelected ?
-                            <RoomLayout room={roomSelected} /> :
+                            <RoomLayout
+                                room={roomSelected}
+                                type="create-room"
+                            /> :
                              <Empty text="Chưa chọn phòng họp"/>
                         }
                     </div>

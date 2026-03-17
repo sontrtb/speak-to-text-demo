@@ -1,6 +1,6 @@
 import type { IRoomItem } from "@/apis/room";
 import { useDroppable } from "@dnd-kit/react";
-import { n } from "./room-canvas ";
+import { n } from "./room-canvas";
 import { useFormContext, useWatch } from "react-hook-form";
 import { useMemo } from "react";
 import type { ICreateRoomForm } from "../../pages/create-meet/validaton";

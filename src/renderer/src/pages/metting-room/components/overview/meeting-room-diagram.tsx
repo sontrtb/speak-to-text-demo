@@ -1,5 +1,5 @@
 import { layoutUser, roomDetail } from "@/apis/room"
-import RoomLayout from "@/components/room-layout/room-canvas "
+import RoomLayout from "@/components/room-layout/room-canvas"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useMeeting } from "../../providers/metting-provider"
 import keyQuery from "@/apis/keyQuery"
@@ -37,7 +37,7 @@ function MeetingRoomDiagram() {
         <div className="flex items-center w-full h-full justify-center">
             <RoomLayout
                 room={roomData}
-                isView
+                type="view-user"
                 layoutUser={layoutUserDataConvert}
             />
         </div>

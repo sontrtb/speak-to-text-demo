@@ -1,6 +1,6 @@
 import type React from "react";
 import type { ILayoutUser, IRoomItem } from "@/apis/room";
-import { n } from "./room-canvas ";
+import { n } from "./room-canvas";
 import {
     Tooltip,
     TooltipContent,

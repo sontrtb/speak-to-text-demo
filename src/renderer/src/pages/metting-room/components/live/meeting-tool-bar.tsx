@@ -311,8 +311,13 @@ function MeetingToolBar(props: MeetingToolBarProps) {
 
             {/* Center */}
             {
-                (isMainMember && meeting.status === 0) ?
-                    <Button onClick={startMeet} className="bg-green-600" size="lg">
+                (meeting.status === 0) ?
+                    <Button
+                        onClick={startMeet}
+                        className="bg-green-600"
+                        size="lg"
+                        disabled={!isMainMember}
+                    >
                         <PhoneCall />
                         Bắt đầu cuộc họp
                     </Button>

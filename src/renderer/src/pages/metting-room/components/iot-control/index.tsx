@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
-import { Lightbulb, Mic, Power, Projector, Settings, Speaker, Thermometer, Wifi, Wind } from "lucide-react"
+import { Lightbulb, Power, Projector, Settings, Speaker, Thermometer, Wifi, Wind } from "lucide-react"
 import {
     Drawer,
     DrawerContent,
@@ -47,7 +47,7 @@ const INITIAL_IOT_CONTROLS: IotControlItem[] = [
         name: "Điều hòa",
         status: true,
         unitText: "Nhiệt độ",
-        unit: "C",
+        unit: "°C",
         valueMax: 30,
         valueMin: 16,
         value: 28,
@@ -68,11 +68,11 @@ const INITIAL_IOT_CONTROLS: IotControlItem[] = [
         value: 30,
         icon: <Speaker size={22} className="text-green-500" />
     },
-    {
-        name: "Hệ thống micro",
-        status: true,
-        icon: <Mic size={22} className="text-red-500" />
-    }
+    // {
+    //     name: "Hệ thống micro",
+    //     status: true,
+    //     icon: <Mic size={22} className="text-red-500" />
+    // }
 ]
 
 function IotControl() {
@@ -83,7 +83,7 @@ function IotControl() {
     const infor = [
         {
             name: "Nhiệt độ",
-            value: "24C",
+            value: `${iotControls[1].value}°C`,
             icon: Thermometer,
             color: "text-blue-600",
             border: "border-blue-200"
@@ -97,7 +97,7 @@ function IotControl() {
         },
         {
             name: "Thiết bị",
-            value: "4/5",
+            value: "4/4",
             icon: Power,
             color: "text-violet-600",
             border: "border-violet-200"
@@ -188,9 +188,9 @@ function IotControl() {
                                         <div key={index} className={cn("bg-white rounded-lg p-3 border flex-1", e.border)}>
                                             <div className="flex items-center gap-2 mb-1">
                                                 <e.icon size={14} className={e.color} />
-                                                <span className="text-xs text-gray-600">Nhiệt độ</span>
+                                                <span className="text-xs text-gray-600">{e.name}</span>
                                             </div>
-                                            <div className={cn("text-xl font-bold", e.color)}>24°C</div>
+                                            <div className={cn("text-xl font-bold", e.color)}>{e.value}</div>
                                         </div>
                                     ))
                                 }
