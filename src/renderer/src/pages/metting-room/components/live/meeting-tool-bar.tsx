@@ -17,7 +17,16 @@ import { useUserMeeting } from "../../providers/user-metting-provider"
 import useVadSpeakTranslate from "@/hooks/use-vad-speak-translate"
 import { Button } from "@/components/ui/button"
 import keyQuery from "@/apis/keyQuery";
-
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 
 interface MeetingToolBarProps {
     jitsiApi: IJitsiMeetExternalApi | null
@@ -31,7 +40,6 @@ function MeetingToolBar(props: MeetingToolBarProps) {
     const { user } = useUserStore()
 
     const { members, isMainMember } = useUserMeeting()
-
 
     // speakk to text
     const { start, pause, text } = useVadSpeakTranslate({ defaultStart: false })
@@ -58,6 +66,8 @@ function MeetingToolBar(props: MeetingToolBarProps) {
     const [isCaption, setIsCaption] = useState(false)
 
     const [openModalListUser, setOpenModalListUser] = useState(false)
+
+    const [openConfirmEnd, setOpenConfirmEnd] = useState(false)
 
     const backToHome = () => {
         natvigate("/dashboard")
@@ -134,13 +144,13 @@ function MeetingToolBar(props: MeetingToolBarProps) {
             stopRecordingMutation.mutate(meeting.id)
         } else {
             jitsiApi?.executeCommand('startRecording', {
-                        mode: 'file',
-                        shouldShare: false,
-                        transcription: false,
-                        extraMetadata: {
-                            title: `${meeting.id}+ServerURL:${import.meta.env.VITE_API_URL.replace('/api', '')}`,
-                        },
-                    });
+                mode: 'file',
+                shouldShare: false,
+                transcription: false,
+                extraMetadata: {
+                    title: `${meeting.id}+ServerURL:${import.meta.env.VITE_API_URL.replace('/api', '')}`,
+                },
+            });
             startRecordingMutation.mutate(meeting.id)
         }
     }
@@ -192,7 +202,7 @@ function MeetingToolBar(props: MeetingToolBarProps) {
             isOn: true,
             icon: Phone,
             iconOff: Phone,
-            onClick: endMeet,
+            onClick: () => setOpenConfirmEnd(true),
             isHidden: !isMainMember
         }
     ]
@@ -296,7 +306,6 @@ function MeetingToolBar(props: MeetingToolBarProps) {
         startMeetingMutation.mutate(meeting.id)
     }
 
-
     return (
         <div
             className="flex items-center w-full mt-4 h-16 bg-card px-4 rounded-full"
@@ -339,6 +348,28 @@ function MeetingToolBar(props: MeetingToolBarProps) {
             </div>
 
             <ModalListUser open={openModalListUser} setOpen={setOpenModalListUser} />
+
+            <AlertDialog open={openConfirmEnd} onOpenChange={setOpenConfirmEnd}>
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>Bạn có chắc chắn kết thúc cuộc họp?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            Cuộc họp sẽ kết thúc khi nhấn "Xác nhận".
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel>Huỷ</AlertDialogCancel>
+                        <AlertDialogAction
+                            onClick={() => {
+                                setOpenConfirmEnd(false)
+                                endMeet()
+                            }}
+                        >
+                            Xác nhận
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
         </div>
     )
 }

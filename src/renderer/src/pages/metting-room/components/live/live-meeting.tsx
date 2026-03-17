@@ -17,7 +17,7 @@ function LiveMeeting(props: LiveMeetingProps) {
     const { meeting } = useMeeting()
     const { user } = useUserStore()
 
-    const { refetch } = useUserMeeting()
+    const { refetch, isMainMember } = useUserMeeting()
 
     const startRecordingMutation = useMutation({
         mutationFn: startRecording
@@ -69,17 +69,19 @@ function LiveMeeting(props: LiveMeetingProps) {
                     // Có người rời phòng
                     externalApi.on("participantLeft", refetch);
 
-                    // bắt đầu ghi hình luôn
+                    // bắt đầu ghi hình luôn khi là chủ
                     externalApi.addListener("videoConferenceJoined", () => {
-                        externalApi.executeCommand('startRecording', {
-                            mode: 'file',
-                            shouldShare: false,
-                            transcription: false,
-                            extraMetadata: {
-                                title: `${meeting.id}+ServerURL:${import.meta.env.VITE_API_URL.replace('/api', '')}`,
-                            },
-                        });
-                        startRecordingMutation.mutate(meeting.id)
+                        if(isMainMember) {
+                            externalApi.executeCommand('startRecording', {
+                                mode: 'file',
+                                shouldShare: false,
+                                transcription: false,
+                                extraMetadata: {
+                                    title: `${meeting.id}+ServerURL:${import.meta.env.VITE_API_URL.replace('/api', '')}`,
+                                },
+                            });
+                            startRecordingMutation.mutate(meeting.id)
+                        }
                     });
                 }}
                 getIFrameRef={(iframeRef) => {
