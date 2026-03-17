@@ -20,7 +20,7 @@ function ChairDeviceIdentificationUi({ item, scale }: ChairFormUiProps) {
         if(chair?.id === item.id) {
             return "#fcc168"
         }
-        if(chair?.deviceId) {
+        if(item?.deviceId) {
             return "#595959"
         }
         return "radial-gradient(circle at 35% 35%, #e8e0d8, #b0a89e)"
