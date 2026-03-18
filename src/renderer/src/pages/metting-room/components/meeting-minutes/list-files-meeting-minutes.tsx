@@ -5,6 +5,7 @@ import { FileText, Bell, ClipboardList, FileSignature } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { useMeeting } from "../../providers/metting-provider";
 import { exportSummaryMeeting, generateBienBanLamViec, generatePhieuGiaoViec, thongBaoKetLuan } from "@/apis/meeting-minutes";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface IListFilesMeetingMinutes {
     setFileSelected: React.Dispatch<React.SetStateAction<IFilesCommon | undefined>>
@@ -84,15 +85,17 @@ function ListFilesMeetingMinutes(props: IListFilesMeetingMinutes) {
                 </Button>
             </div>
 
-            {
-                listFilesCommon.map(f => (
-                    <FileItemMeetingMinutes
-                        file={f}
-                        key={f.id}
-                        setFileSelected={setFileSelected}
-                    />
-                ))
-            }
+            <ScrollArea className="h-[calc(100vh-260px)]">
+                {
+                    listFilesCommon.map(f => (
+                        <FileItemMeetingMinutes
+                            file={f}
+                            key={f.id}
+                            setFileSelected={setFileSelected}
+                        />
+                    ))
+                }
+            </ScrollArea>
         </div>
     )
 }

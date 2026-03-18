@@ -39,7 +39,7 @@ function ViewFileMeetingMinutes(props: IViewFileMeetingMinutes) {
                     Your browser does not support the audio element.
                 </audio>
                 <Textarea
-                    className={meeting.status === 1 ? "h-[calc(100vh-447px)]" : "h-[calc(100vh-500px)]"}
+                    className="h-[calc(100vh-290px)]"
                     value={voiceToText}
                     onChange={e => setVoiceToText(e.target.value)}
                 />
