@@ -1,5 +1,6 @@
 import type { IDocument } from "@/apis/document";
 import { DocumentEditor } from "@onlyoffice/document-editor-react";
+import logoD2S from "@/assets/d2s_logo.png"
 
 interface IModalDocument {
     data?: IDocument;
@@ -75,7 +76,14 @@ function ViewDocument(props: IModalDocument) {
     }
 
     return (
-        <div className="h-full">
+        <div
+            className="h-full relative"
+            key={props.data?.id}
+        >
+            <img
+                src={logoD2S}
+                className="absolute top-0 left-0 bg-white h-8 w-26 p-2"
+            />
             <DocumentEditor
                 id="docxEditor"
                 documentServerUrl={import.meta.env.VITE_API_ONLY_OFFICE_URL}
@@ -107,10 +115,6 @@ function ViewDocument(props: IModalDocument) {
                             zoom: 80,
                             hideRightMenu: true,
                             uiTheme: "classic",
-                            logo: {
-                                image: "",
-                                url: "",
-                            }
                         },
                     },
                 }}

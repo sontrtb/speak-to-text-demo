@@ -29,6 +29,7 @@ import { listMeeting } from "@/apis/meeting";
 import type { IListMeetingParams } from "@/apis/meeting";
 import moment from "moment";
 import type { IDataResponse } from "@/apis/root-api";
+import { InputPassword } from "@/components/ui/input-password";
 
 const FACE_ID_MAX_RETRIES = 10
 
@@ -55,7 +56,10 @@ function LoginForm() {
             listMeetingQuery.mutate(params, {
                 onSuccess: (listMeet) => {
                     const liveMeeting = listMeet.data?.data?.find(m => m.status === 1 || m.status === 0)
-                    if (liveMeeting) {
+
+                    const isThamGia = liveMeeting?.personal.find(p => p.userName === res.data?.accountInfo.userName)
+
+                    if (isThamGia && liveMeeting?.id) {
                         navigate(`/meeting-room/${liveMeeting.id}`)
                     } else {
                         navigate(redirect ?? "/dashboard")
@@ -119,14 +123,18 @@ function LoginForm() {
                 <Field>
                     <FieldLabel>Tên đăng nhập</FieldLabel>
                     <Input
-                        placeholder="abc123"
+                        placeholder="Nhập tên đăng nhập"
                         {...register("username")}
                     />
                 </Field>
 
                 <Field>
                     <FieldLabel>Mật khẩu</FieldLabel>
-                    <Input type="password" {...register("password")} />
+                    <InputPassword
+                        type="password"
+                        {...register("password")}
+                        placeholder="Nhập mật khẩu"    
+                    />
                 </Field>
 
                 <Field>

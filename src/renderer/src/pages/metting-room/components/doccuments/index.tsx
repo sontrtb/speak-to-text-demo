@@ -59,8 +59,6 @@ function Documents() {
                             <TabsContent
                                 value={doc.id}
                                 key={doc.id}
-                                forceMount
-                                className="data-[state=inactive]:hidden"
                             >
                                 <ViewDocument
                                     data={doc}

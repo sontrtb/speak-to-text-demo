@@ -2,9 +2,10 @@ import type { IFile } from "@/apis/file"
 import formatBytes from "@/lib/format-bytes"
 import { getFileIcon } from "@/lib/file-icon"
 import { Button } from "./ui/button"
-import { Eye } from "lucide-react"
+import { CircleX, Eye } from "lucide-react"
 import {
     Dialog,
+    DialogClose,
     DialogContent,
     DialogTrigger,
 } from "@/components/ui/dialog"
@@ -35,7 +36,16 @@ function FileUi({ file }: { file: IFile }) {
                     </Button>
                 </DialogTrigger>
 
-                <DialogContent className="max-w-[90vw]! w-[90vw] h-[90vh]">
+                <DialogContent className="max-w-[95vw]! w-[95vw] h-[95vh] relative" showCloseButton={false}>
+                    <DialogClose asChild>
+                        <button
+                            type="button"
+                            className="bg-white rounded-full cursor-pointer absolute z-50 right-1 top-1"
+                        >
+                            <CircleX />
+                        </button>
+                    </DialogClose>
+
                     <ViewDocument data={file as IDocument} />
                 </DialogContent>
             </Dialog>
