@@ -87,6 +87,7 @@ function TreeNodeComponent({ node, selections, onToggle, onSingleSelect, depth =
       >
         {/* Expand/Collapse */}
         <button
+          type="button"
           onClick={() => hasChildren && setExpanded((v) => !v)}
           className={`w-5 h-5 flex items-center justify-center rounded shrink-0 transition-colors
             ${hasChildren ? "text-slate-400 hover:text-slate-700 hover:bg-slate-200" : "opacity-0 cursor-default"}`}
