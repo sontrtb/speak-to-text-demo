@@ -58,7 +58,7 @@ function ListUserControl() {
     }
 
     return (
-        <div className="overflow-y-auto hide-scrollbar h-[calc(60vh-164px)]">
+        <div className="overflow-y-auto hide-scrollbar h-[calc(35vh)]">
             {
                 isMainMember && meeting.status === 1 &&
                 <div className="flex gap-2 pb-3">
@@ -84,8 +84,8 @@ function ListUserControl() {
                     <div
                         key={member.id}
                         className={cn(
-                            "flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-muted/50 transition-colors border",
-                            userSelectRoomLayout?.userId === member.id ? "bg-blue-50 border-blue-400 border" : "border-transparent"
+                            "flex items-center gap-3 px-2 py-2 rounded-lg transition-colors border",
+                            userSelectRoomLayout?.userId === member.id ? "bg-card border-primary/30 border" : "border-transparent"
                         )}
                         onClick={() => setUserSelectRoomLayout({userId: member.id, userName: member.userName})}
                     >

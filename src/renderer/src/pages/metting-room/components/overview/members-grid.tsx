@@ -7,7 +7,7 @@ import type { IMember } from "../../providers/user-metting-provider";
 import { Badge } from "@/components/ui/badge";
 import ButtonTool from "../button-tool";
 
-const AVATAR_PLACEHOLDER = "https://cellphones.com.vn/sforum/wp-content/uploads/2023/12/anh-dai-dien-zalo-30.jpg";
+const AVATAR_PLACEHOLDER = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/User_icon_2.svg/250px-User_icon_2.svg.png";
 
 function MembersGrid() {
     const { meeting } = useMeeting();
@@ -36,7 +36,7 @@ function MembersGrid() {
     };
 
     return (
-        <div className="overflow-y-auto hide-scrollbar h-[calc(100vh-180px)]">
+        <div className="overflow-y-auto hide-scrollbar h-[calc(100vh-190px)]">
             <div
                 className="grid gap-4 h-full"
                 style={{
@@ -78,12 +78,12 @@ function MembersGrid() {
                                                 iconOff={Mic}
                                                 onClick={() => toggleControlParticipantState(member, ESyncParticipantStateAction.audio)}
                                             />
-                                            <ButtonTool
+                                            {/* <ButtonTool
                                                 isOn={!member.cameraOn}
                                                 icon={VideoOff}
                                                 iconOff={Video}
                                                 onClick={() => toggleControlParticipantState(member, ESyncParticipantStateAction.video)}
-                                            />
+                                            /> */}
                                         </div>
                                     )}
                                 </div>

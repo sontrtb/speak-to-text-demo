@@ -1,14 +1,15 @@
-import { Button } from "@/components/ui/button";
 import { useMeeting } from "../../providers/metting-provider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import MeetingRoomDiagram from "./meeting-room-diagram";
 import PanoramicCamera from "./panoramic-camera";
 import ListUserControl from "../live/list-user-control";
 import Discussion from "../discussion";
-import { SquareArrowOutUpRight } from "lucide-react";
+import { SquareArrowOutUpRight, UsersRound } from "lucide-react";
 import LiveMeeting from "../live/live-meeting";
 import type { IJitsiMeetExternalApi } from "@jitsi/react-sdk/lib/types";
 import MembersGrid from "./members-grid";
+import { useState } from "react";
+import ModalListUser from "../live/modal-list-user";
 
 interface IOverview {
     setTabSelected: React.Dispatch<React.SetStateAction<string>>
@@ -20,7 +21,10 @@ function Overview(props: IOverview) {
 
     const { meeting } = useMeeting()
 
-    const linkExportPersonal = `${import.meta.env.VITE_API_URL}/Meeting/ExportPersonal/${meeting.id}`
+     const [openModalListUser, setOpenModalListUser] = useState(false)
+    
+
+    // const linkExportPersonal = `${import.meta.env.VITE_API_URL}/Meeting/ExportPersonal/${meeting.id}`
 
     return (
         <div className="flex justify-center w-full">
@@ -70,13 +74,20 @@ function Overview(props: IOverview) {
 
                     </div>
 
-                    <div className="col-span-2 pl-2 bg-white/30 p-4">
+                    <div className="col-span-2 bg-white/10 px-4">
+                        <div className="flex items-center gap-3 my-2 justify-between">
+                            <h3 className="font-semibold text-white">Thành viên</h3>
+                            <button onClick={() => setOpenModalListUser(true)}>
+                                <UsersRound size={20} className="text-white" />
+                            </button>
+                        </div>
+
                         <ListUserControl />
 
-                        <div className="flex items-center gap-3 mt-2">
+                        <div className="flex items-center gap-3 my-2 justify-between">
                             <h3 className="font-semibold text-white">Trò chuyện nhanh</h3>
                             <button onClick={() => setTabSelected("discussion")}>
-                                <SquareArrowOutUpRight size={18} className="text-white"/>
+                                <SquareArrowOutUpRight size={20} className="text-white" />
                             </button>
                         </div>
 
@@ -86,7 +97,7 @@ function Overview(props: IOverview) {
             </div >
 
 
-
+            <ModalListUser open={openModalListUser} setOpen={setOpenModalListUser} />
         </div >
     )
 }

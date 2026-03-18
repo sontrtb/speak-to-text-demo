@@ -32,6 +32,8 @@ function ModalVotting() {
         isOpen: false,
     })
 
+    const [selectedAnswer, setSelectedAnswer] = useState<EAnswer | undefined>(undefined)
+
     const queryClient = useQueryClient()
     const onRefetch = () => {
         queryClient.refetchQueries({
@@ -47,6 +49,7 @@ function ModalVotting() {
                     isOpen: true,
                     vote: res.data
                 })
+                setSelectedAnswer(undefined)
             }
 
         }
@@ -63,6 +66,7 @@ function ModalVotting() {
                 isOpen: false,
                 vote: undefined
             })
+            setSelectedAnswer(undefined)
             onRefetch()
         })
 
@@ -76,6 +80,7 @@ function ModalVotting() {
         mutationFn: meetingAnswerVote,
         onSuccess: () => {
             setOpen({ isOpen: false })
+            setSelectedAnswer(undefined)
         }
     })
     const handleMeetingAnswerVoteMutation = (answer: EAnswer) => {
@@ -96,7 +101,7 @@ function ModalVotting() {
                 </DialogHeader>
 
                 <div
-                    className="rounded-lg border border-gray-200 p-4 mt-2 hover:bg-gray-100"
+                    className=""
                 >
                     <p className="text-gray-500 text-sm mb-2">ID: {open.vote?.id}</p>
                     <Badge className="bg-orange-600" >
@@ -141,24 +146,87 @@ function ModalVotting() {
                     }
 
 
-                    <div className="mt-4 flex gap-2">
-                        <Button
-                            className="flex-1 bg-green-600 hover:bg-green-700"
-                            onClick={() => handleMeetingAnswerVoteMutation(EAnswer.approved)}
+                    <div className="mt-4 flex flex-col gap-2">
+                        <button
+                            type="button"
+                            className={`w-full rounded-full border px-6 py-4 flex items-center justify-between text-gray-700 transition-colors ${
+                                selectedAnswer === EAnswer.approved
+                                    ? "border-primary bg-primary/10"
+                                    : "border-gray-300 bg-white hover:bg-gray-50"
+                            }`}
+                            onClick={() => setSelectedAnswer(EAnswer.approved)}
                         >
-                            Tán thành
-                        </Button>
-                        <Button
-                            className="flex-1 bg-orange-600 hover:bg-orange-700"
-                            onClick={() => handleMeetingAnswerVoteMutation(EAnswer.not_approved)}
+                            <span>Tán thành</span>
+                            <span
+                                className={`h-5 w-5 rounded-full border flex items-center justify-center ${
+                                    selectedAnswer === EAnswer.approved
+                                        ? "border-primary"
+                                        : "border-gray-400"
+                                }`}
+                            >
+                                {selectedAnswer === EAnswer.approved && (
+                                    <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+                                )}
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            className={`w-full rounded-full border px-6 py-4 flex items-center justify-between text-gray-700 transition-colors ${
+                                selectedAnswer === EAnswer.not_approved
+                                    ? "border-blue-500 bg-blue-50"
+                                    : "border-gray-300 bg-white hover:bg-gray-50"
+                            }`}
+                            onClick={() => setSelectedAnswer(EAnswer.not_approved)}
                         >
-                            Không tán thành
-                        </Button>
-                        <Button
-                            className="flex-1"
-                            onClick={() => handleMeetingAnswerVoteMutation(EAnswer.voiceless)}
+                            <span>Không tán thành</span>
+                            <span
+                                className={`h-5 w-5 rounded-full border flex items-center justify-center ${
+                                    selectedAnswer === EAnswer.not_approved
+                                        ? "border-blue-500"
+                                        : "border-gray-400"
+                                }`}
+                            >
+                                {selectedAnswer === EAnswer.not_approved && (
+                                    <span className="h-2.5 w-2.5 rounded-full bg-blue-500" />
+                                )}
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            className={`w-full rounded-full border px-6 py-4 flex items-center justify-between text-gray-700 transition-colors ${
+                                selectedAnswer === EAnswer.voiceless
+                                    ? "border-blue-500 bg-blue-50"
+                                    : "border-gray-300 bg-white hover:bg-gray-50"
+                            }`}
+                            onClick={() => setSelectedAnswer(EAnswer.voiceless)}
                         >
-                            Không biểu quyết
+                            <span>Không biểu quyết</span>
+                            <span
+                                className={`h-5 w-5 rounded-full border flex items-center justify-center ${
+                                    selectedAnswer === EAnswer.voiceless
+                                        ? "border-blue-500"
+                                        : "border-gray-400"
+                                }`}
+                            >
+                                {selectedAnswer === EAnswer.voiceless && (
+                                    <span className="h-2.5 w-2.5 rounded-full bg-blue-500" />
+                                )}
+                            </span>
+                        </button>
+                    </div>
+
+                    <div className="mt-4 flex justify-center">
+                        <Button
+                            className="w-56 rounded-full"
+                            disabled={!selectedAnswer || meetingAnswerVoteMutation.isPending}
+                            onClick={() => {
+                                if (!selectedAnswer) return;
+                                handleMeetingAnswerVoteMutation(selectedAnswer)
+                            }}
+                        >
+                            Xác nhận
                         </Button>
                     </div>
                 </div>

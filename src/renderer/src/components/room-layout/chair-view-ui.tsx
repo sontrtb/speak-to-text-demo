@@ -144,12 +144,12 @@ function ChairViewUi(props: ChairViewProps) {
                                     iconOff={Mic}
                                     onClick={() => handleToggleMedia(ESyncParticipantStateAction.audio)}
                                 />
-                                <ButtonTool
+                                {/* <ButtonTool
                                     isOn={!memberMediaStatus?.cameraOn}
                                     icon={VideoOff}
                                     iconOff={Video}
                                     onClick={() => handleToggleMedia(ESyncParticipantStateAction.video)}
-                                />
+                                /> */}
                             </div>
                         }
 

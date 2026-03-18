@@ -11,7 +11,7 @@ import MettingRoom from '@/pages/metting-room'
 import AuthenticatedLayout from '@/layouts/authenticated-layout'
 import SidebarLayout from '@/layouts/sidebar-layout'
 import { VirtualKeyboardProvider } from '@/providers/virtual-keyboard-provider'
-import bgMeetingRoom from '@/assets/img/bg_second_screen.png'
+import bgMeetingRoom from '@/assets/img/bg_meeting_room_3.jpg'
 
 import '@excalidraw/excalidraw/index.css'
 import 'react-simple-keyboard/build/css/index.css';
@@ -24,7 +24,8 @@ export default function App() {
   const isSecondScreen = searchParams.get("isSecondScreen") === "true"
 
   const appBackgroundStyle: React.CSSProperties = {
-    backgroundImage: `url(${bgMeetingRoom})`,
+    // backgroundImage: `url(${bgMeetingRoom})`,
+    backgroundImage: `url(${"https://kamnex.com/wp-content/uploads/2025/09/Bo-thiet-bi-phong-hop-truc-tuyen-hien-dai-day-du-gom-camera-micro-loa-man-hinh-va-MCU.jpg"})`,
     backgroundSize: '100% 100%',
   }
 
@@ -39,7 +40,7 @@ export default function App() {
       className="relative min-h-screen w-screen bg-center bg-no-repeat"
       style={appBackgroundStyle}
     >
-      <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px]" />
+      {/* <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px]" /> */}
       <DeviceIdentificationProvider>
         <VirtualKeyboardProvider>
           <div className="relative z-10">

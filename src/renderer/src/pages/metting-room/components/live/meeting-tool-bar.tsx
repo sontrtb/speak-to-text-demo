@@ -334,7 +334,7 @@ function MeetingToolBar(props: MeetingToolBarProps) {
                         {tools.map((tool, index) => (
                             <ButtonTool key={index} {...tool} />
                         ))}
-                    </div> : <p className="font-semibold">Cuộc họp đã kết thúc</p>)
+                    </div> : <p className="font-semibold text-text">Cuộc họp đã kết thúc</p>)
             }
 
 

@@ -140,7 +140,7 @@ function DialogContent({
       style={{ content: {}, overlay: {} }}
       overlayClassName="fixed inset-0 z-50 bg-black/50 flex items-center justify-center"
       className={cn(
-        "bg-background relative grid w-full max-w-[calc(100%-2rem)] gap-4 rounded-lg border p-6 shadow-lg outline-none sm:max-w-lg focus:outline-none",
+        "bg-white relative grid w-full max-w-[calc(100%-2rem)] gap-4 rounded-lg border p-6 shadow-lg outline-none sm:max-w-lg focus:outline-none",
         className,
       )}
     >

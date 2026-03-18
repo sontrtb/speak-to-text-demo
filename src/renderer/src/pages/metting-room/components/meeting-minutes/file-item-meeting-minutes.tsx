@@ -12,7 +12,7 @@ function FileItemMeetingMinutes(props: IFileItemMeetingMinutes) {
 
     return (
         <div
-            className="border rounded-md mt-2 flex justify-between items-center cursor-pointer gap-4 p-2"
+            className="border rounded-md mt-2 flex justify-between items-center cursor-pointer gap-4 p-2 bg-white"
             onClick={() => setFileSelected(file)}
         >
             <img

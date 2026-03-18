@@ -30,26 +30,27 @@ function DashboardPage() {
     return (
         <DateProvider>
             <div className="p-4 flex gap-4">
-                <div className="flex-1">
-                    <div className="flex justify-between items-center">
-                        <Title>Trang chủ</Title>
+                <Card className="flex-1 p-0">
+                    <CardContent>
+                        <div className="flex justify-between items-center mt-2">
+                            <Title>Trang chủ</Title>
 
-                        {
-                            right.includes(EManagerMeeting.CREATE_MEETING) &&
-                            <LinkRouter to="/create-meet">
-                                <Button>
-                                    + Tạo cuộc họp
-                                </Button>
-                            </LinkRouter>
-                        }
-                    </div>
+                            {
+                                right.includes(EManagerMeeting.CREATE_MEETING) &&
+                                <LinkRouter to="/create-meet">
+                                    <Button>
+                                        + Tạo cuộc họp
+                                    </Button>
+                                </LinkRouter>
+                            }
+                        </div>
 
-                    <Input
-                        className="my-4"
-                        placeholder="Tìm kiếm cuộc họp..."
-                    />
+                        <Input
+                            className="my-4"
+                            placeholder="Tìm kiếm cuộc họp..."
+                        />
 
-                    {/* <div className="flex mt-4 gap-4">
+                        {/* <div className="flex mt-4 gap-4">
                         <Card
                             className="flex-1 py-6 bg-linear-to-br from-[#003d82] to-[#00509e]"
                             onClick={createRoom}
@@ -81,8 +82,9 @@ function DashboardPage() {
                         </Card>
                     </div> */}
 
-                    <MyMeeting />
-                </div>
+                        <MyMeeting />
+                    </CardContent>
+                </Card>
 
                 <div className="col-span-2 w-75">
                     <CalendarMeeting />

@@ -2,35 +2,46 @@ import BackgroundAuth from "@/components/background-auth";
 import logoBca from "@/assets/logo_bca.png";
 import { Button } from "@/components/ui/button";
 import { useUserStore } from "@/stores/useUserStore";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Shield, Video, Calendar, Users } from "lucide-react";
 
 function HomePage() {
     const { user } = useUserStore()
     const isLogin = !!user?.accessToken
 
-    return (
-        <BackgroundAuth>
-            <div className="max-w-5xl w-full relative z-10">
-                <div className="text-center mb-12">
-                    <div className="flex justify-center mb-6">
-                        <div className="w-32 h-32 flex items-center justify-center">
-                            <img
-                                src={logoBca}
-                                alt="Logo C06 Bộ Công an"
-                                className="w-full h-full object-contain"
-                            />
-                        </div>
-                    </div>
-                    <h1 className="text-5xl font-bold text-white mb-4 tracking-tight">
-                        HỆ THỐNG PHÒNG HỌP THÔNG MINH
-                    </h1>
-                    <p className="text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed">
-                        Giải pháp quản lý và điều hành phòng họp hiện đại, bảo mật cao dành cho cơ quan C06
-                    </p>
-                </div>
+    const navigate = useNavigate()
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+    const onClick = () => {
+        if (isLogin) {
+            navigate("/dashboard")
+        } else {
+            navigate("/sign-in")
+        }
+    }
+
+    return (
+        <div onClick={onClick}>
+            <BackgroundAuth>
+                <div className="max-w-5xl w-full relative z-10">
+                    <div className="text-center mb-12">
+                        <div className="flex justify-center mb-16">
+                            <div className="w-40 h-40 flex items-center justify-center">
+                                <img
+                                    src={logoBca}
+                                    alt="Logo C06 Bộ Công an"
+                                    className="w-full h-full object-contain"
+                                />
+                            </div>
+                        </div>
+                        <h1 className="text-5xl font-bold text-white mb-4 tracking-tight">
+                            HỆ THỐNG PHÒNG HỌP THÔNG MINH
+                        </h1>
+                        {/* <p className="text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed">
+                        Giải pháp quản lý và điều hành phòng họp hiện đại, bảo mật cao dành cho cơ quan C06
+                    </p> */}
+                    </div>
+
+                    {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
                     <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20 hover:bg-white/15 transition-colors duration-300">
                         <div className="text-blue-300 mb-3">
                             <Shield className="w-8 h-8" />
@@ -62,9 +73,9 @@ function HomePage() {
                         <h3 className="text-white font-semibold mb-2">Quản lý văn bản</h3>
                         <p className="text-blue-200 text-sm">Tổ chức tài liệu và biểu quyết</p>
                     </div>
-                </div>
+                </div> */}
 
-                <div className="flex justify-center">
+                    {/* <div className="flex justify-center">
                     {
                         isLogin ?
                             <Link to="/dashboard">
@@ -81,13 +92,14 @@ function HomePage() {
                                 </Button>
                             </Link>
                     }
-                </div>
+                </div> */}
 
-                <div className="text-center mt-12 text-blue-200 text-sm">
+                    {/* <div className="text-center mt-12 text-blue-200 text-sm">
                     <p>© 2026 Cục C06 - Bộ Công an. Bảo mật và An toàn thông tin</p>
+                </div> */}
                 </div>
-            </div>
-        </BackgroundAuth>
+            </BackgroundAuth>
+        </div>
     );
 }
 
