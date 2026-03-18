@@ -116,6 +116,7 @@ function InforMeet({ form }: { form: UseFormReturn<ICreateRoomForm> }) {
                             control={control}
                             render={({ field }) => (
                                 <InputFile
+                                    isPreview={false}
                                     onChange={field.onChange}
                                 />
                             )}

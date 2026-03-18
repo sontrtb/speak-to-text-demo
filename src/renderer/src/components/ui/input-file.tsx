@@ -15,6 +15,7 @@ interface IInputFile {
     placeholder?: string;
     onChange?: (file: IFile[]) => void;
     disabled?: boolean;
+    isPreview?: boolean
 }
 
 function InputFile({
@@ -23,6 +24,7 @@ function InputFile({
     onChange,
     disabled,
     typeFile = ["pdf", "doc", "docx", "xls", "xlsx", "png", "jpg"],
+    isPreview = true
 }: IInputFile) {
     const [files, setFiles] = React.useState(defaultValue ?? []);
     const inputRef = React.useRef<HTMLInputElement>(null);
@@ -63,7 +65,7 @@ function InputFile({
     return (
         <div>
             {
-                files.map((file) => (
+                isPreview && files.map((file) => (
                     <div key={file.id} className="flex gap-4 p-2 items-center border rounded-md mb-2">
                         <img
                             src={getFileIcon(file.icon)}
