@@ -53,7 +53,7 @@ function MyMeetingList(props: IMyMeetingList) {
 
 
     return (
-        <div className="h-[calc(100vh-380px)] overflow-y-auto hide-scrollbar">
+        <div className="h-[calc(100vh-240px)] overflow-y-auto hide-scrollbar">
             {
                 data.length === 0 &&
                 <Empty text="Không có cuộc họp nào" />
@@ -64,7 +64,7 @@ function MyMeetingList(props: IMyMeetingList) {
 
                     const { color, text, colorButton, textButton } = renderStatusUi(meet.status)
                     return (
-                        <Card className="mb-4" key={meet.id}>
+                        <Card className="mb-4 text-white" key={meet.id}>
                             <CardContent className="flex gap-2 flex-col">
                                 <div className="flex justify-between items-center">
                                     <p className="font-semibold text-lg">{meet.name}</p>

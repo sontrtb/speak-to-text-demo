@@ -34,12 +34,11 @@ function CalendarMeeting() {
                 components={{
                     DayButton: ({ children, modifiers, day, ...props }) => {
                         const isMeet = listMeetingQuery.data?.data?.dates.find(d => d === moment(day.date).format("YYYY-MM-DD"))
-                            day.date.getDay() === 0 || day.date.getDay() === 6
                         return (
                             <CalendarDayButton day={day} modifiers={modifiers} {...props}>
                                 {children}
                                 {isMeet && (
-                                    <div className="h-1 w-1 rounded-full bg-red-600"/>
+                                    <div className="h-1 w-1 rounded-full bg-yellow-500"/>
                                 )}
                             </CalendarDayButton>
                         )
@@ -55,12 +54,12 @@ function CalendarMeeting() {
                         <Card key={index} className="mb-2">
                             <CardContent className="flex gap-4 items-center">
                                 <div className="text-center">
-                                    <p className="text-primary text-2xl font-bold">{moment(meet.startDate ?? undefined).format("DD")}</p>
-                                    <p className="text-xs">T{moment(meet.startDate ?? undefined).format("M")}</p>
+                                    <p className="text-white text-2xl font-bold">{moment(meet.startDate ?? undefined).format("DD")}</p>
+                                    <p className="text-xs text-white/60">T{moment(meet.startDate ?? undefined).format("M")}</p>
                                 </div>
                                 <div>
-                                    <p className="font-semibold">{meet.name}</p>
-                                    <p className="text-xs">{moment(meet.startDate).format("HH:mm")}</p>
+                                    <p className="font-semibold text-white">{meet.name}</p>
+                                    <p className="text-xs text-white/60">{moment(meet.startDate).format("HH:mm")}</p>
                                 </div>
                             </CardContent>
                         </Card>

@@ -242,10 +242,11 @@ function ChatAI() {
             <button
                 onMouseDown={handleButtonMouseDown}
                 onClick={handleButtonClick}
+                className="shadow-2xl bg-white rounded-full"
             >
                 <img
                     src={iconAI}
-                    className="h-24 w-24 pointer-events-none "
+                    className="h-20 w-20 pointer-events-none"
                 />
             </button>
 

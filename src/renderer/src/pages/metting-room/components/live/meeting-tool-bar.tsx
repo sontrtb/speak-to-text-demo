@@ -308,14 +308,14 @@ function MeetingToolBar(props: MeetingToolBarProps) {
 
     return (
         <div
-            className="flex items-center w-full mt-4 h-16 bg-card px-4 rounded-full"
+            className="flex items-center w-full mt-4 h-16 bg-card px-4 rounded-full backdrop-blur-[5px]"
         >
             {/* Left */}
             <div className="flex-1 flex items-center gap-2">
                 <button className="cursor-pointer" onClick={backToHome}>
-                    <CircleArrowLeft className="text-gray-800" />
+                    <CircleArrowLeft className="text-white" />
                 </button>
-                <p className="text-sm font-semibold text-gray-800">Cuộc họp: {meeting.name}</p>
+                <p className="text-sm font-semibold text-white">Cuộc họp: {meeting.name}</p>
             </div>
 
             {/* Center */}

@@ -1,4 +1,3 @@
-import bgMeetingRoom from "@/assets/img/bg_second_screen.png"
 import Documents from "./components/doccuments"
 import Voting from "./components/voting"
 import { useNavigate, useParams } from "react-router-dom";
@@ -131,15 +130,9 @@ function MettingRoom() {
         <MeetingProvider meeting={meeting}>
             <UserMeetingProvider>
                 <div
-                    className="relative flex flex-col min-h-screen bg-center bg-no-repeat"
-                    style={{
-                        backgroundImage: `url(${bgMeetingRoom})`,
-                        backgroundSize: "100% 100%",
-                    }}
+                    className="relative flex flex-col min-h-screen"
                 >
-                    <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
-
-                    <div className="relative z-10 flex flex-1">
+                    <div className="flex flex-1">
                         {/* Sidebar */}
                         <div className="my-auto">
                             <Card className="flex flex-col justify-center gap-3 mx-4 bg-card p-2 rounded-full">

@@ -1,14 +1,12 @@
 import logoBca from "@/assets/logo_bca.png";
 import { useState } from "react";
-import bgSecondScreen from "@/assets/img/bg_second_screen.png";
 
 function SecondScreenPage() {
     const [name] = useState("Đại úy: Nguyễn Văn A")
 
     return (
         <div
-            className="min-h-screen w-screen flex justify-center flex-col items-center bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: `url(${bgSecondScreen})` }}
+            className="min-h-screen w-screen flex justify-center flex-col items-center"
         >
             <img
                 src={logoBca}

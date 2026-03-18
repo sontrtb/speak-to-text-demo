@@ -23,7 +23,7 @@ function ButtonTool(props: IButtonTool) {
             className={
                 cn(
                     "w-12 h-12 rounded-full flex items-center justify-center transition-colors text-white",
-                    isOn ? "bg-red-600 hover:bg-red-400" : "bg-gray-800 hover:bg-gray-700",
+                    isOn ? "bg-primary hover:bg-red-400" : "bg-white/30 hover:bg-gray-700",
                     isHidden && "hidden"
                 )
             }>
@@ -40,7 +40,7 @@ function ButtonToolMini(props: IButtonToolMini) {
             onClick={onClick}
             className={
                 cn(
-                    "w-12 h-12 rounded-full flex items-center justify-center transition-colors text-gray-800",
+                    "w-12 h-12 rounded-full flex items-center justify-center transition-colors text-white",
                 )
             }>
             <Icon size={18}/>

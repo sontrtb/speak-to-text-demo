@@ -41,14 +41,14 @@ function MessageList(props: IMessageList) {
                   isMe ? "justify-end" : "justify-start"
                 }`}
               >
-                <span className="font-medium">{msg.user?.fullName}</span>
+                <span className="font-medium text-white">{msg.user?.fullName}</span>
                 <span className="text-gray-300">
                   {moment(msg.createDate).format("HH:mm:ss")}
                 </span>
               </div>
 
               <div
-                className={`px-3 py-2 rounded-2xl text-sm leading-relaxed w-fit ${
+                className={`px-3 py-2 rounded-2xl text-sm leading-relaxed w-fit  ${
                   isMe ? "bg-blue-500 text-white ml-auto" : "bg-gray-200 text-gray-800"
                 }`}
               >

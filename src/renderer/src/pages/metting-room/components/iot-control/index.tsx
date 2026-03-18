@@ -161,7 +161,7 @@ function IotControl() {
             {
                 isMainMember &&
                 <DrawerTrigger>
-                    <div className="fixed z-30 bottom-30 left-0 bg-white rounded-r-xl border">
+                    <div className="fixed z-30 bottom-30 left-0 bg-card rounded-r-xl border">
                         <button className="p-2">
                             <Settings />
                         </button>

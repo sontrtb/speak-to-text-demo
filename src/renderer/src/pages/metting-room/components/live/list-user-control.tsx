@@ -58,7 +58,7 @@ function ListUserControl() {
     }
 
     return (
-        <div className="overflow-y-auto hide-scrollbar h-[calc(60vh-200px)]">
+        <div className="overflow-y-auto hide-scrollbar h-[calc(60vh-164px)]">
             {
                 isMainMember && meeting.status === 1 &&
                 <div className="flex gap-2 pb-3">
@@ -94,7 +94,7 @@ function ListUserControl() {
                         </div>
 
                         <div className="flex-1 min-w-0">
-                            <p className="font-medium truncate">{member.fullName}</p>
+                            <p className="font-medium truncate text-white">{member.fullName}</p>
                             {
                                 member.isChuTri &&
                                 <Badge className=" pr-3">Chủ trì</Badge>
@@ -109,7 +109,6 @@ function ListUserControl() {
                             isMainMember && meeting.status === 1 &&
                             <div className="flex items-center gap-1.5 shrink-0">
                                 <ButtonTool
-                                    
                                     isOn={!member.micOn}
                                     icon={MicOff}
                                     iconOff={Mic}

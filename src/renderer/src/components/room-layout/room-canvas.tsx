@@ -3,6 +3,8 @@ import { useRef, useEffect, useState, Fragment } from "react";
 import ChairFormUi from "./chair-form-ui";
 import ChairViewUi from "./chair-view-ui";
 import ChairDeviceIdentificationUi from "./chair-device-identification-ui";
+import { Button } from "../ui/button";
+import Empty from "../ui/empty";
 
 interface RoomLayoutProps {
     room: IRoomDetail | undefined;
@@ -21,20 +23,6 @@ function resolveTableType(style: string, roomTableType: TableType): TableType {
         return style as TableType;
     }
     return roomTableType;
-}
-
-function drawGrid(ctx: CanvasRenderingContext2D, w: number, h: number): void {
-    ctx.save();
-    ctx.strokeStyle = "rgba(148,163,184,0.13)";
-    ctx.lineWidth = 1;
-    const step = 40;
-    for (let x = 0; x <= w; x += step) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-    }
-    for (let y = 0; y <= h; y += step) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-    }
-    ctx.restore();
 }
 
 function drawTable(
@@ -58,9 +46,10 @@ function drawTable(
     ctx.shadowBlur = 18;
     ctx.shadowOffsetY = 6;
 
-    ctx.fillStyle = "#9e8475";
-    ctx.strokeStyle = "#7a6e66";
-    ctx.lineWidth = 2.5;
+    // Màu bàn (tông nâu)
+    ctx.fillStyle = "#8b5e3c";
+    ctx.strokeStyle = "#5e3b23";
+    ctx.lineWidth = 1;
 
     if (tableType === "round") {
         const r = Math.min(width, height) / 2;
@@ -152,14 +141,10 @@ function drawRoom(
     room: IRoomDetail,
     scale: number
 ): void {
-    const width = n(room.width);
-    const height = n(room.height);
     const items = room.items ?? [];
 
     ctx.save();
     ctx.scale(scale, scale);
-
-    drawGrid(ctx, width, height);
 
     // Chỉ vẽ bàn trên canvas, ghế sẽ được render bằng div
     items
@@ -251,34 +236,34 @@ export default function RoomLayout(props: RoomLayoutProps) {
     }
 
     return (
-        <div ref={containerRef} className="bg-white relative flex flex-col min-h-0 h-full w-full">
+        <div ref={containerRef} className="relative flex flex-col min-h-0 h-full w-full rounded-lg">
             {/* Thanh zoom: giới hạn bởi kích thước cha */}
-            <div className="flex items-center gap-1 shrink-0 py-1 px-1 border-b border-slate-200/80">
-                <button
-                    type="button"
+            <div className="flex items-center gap-1 shrink-0 p-2">
+                <Button
                     onClick={() => handleZoom(-ZOOM_STEP)}
                     disabled={scaleClamped <= ZOOM_MIN}
-                    className="size-8 rounded border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none inline-flex items-center justify-center font-medium"
-                    aria-label="Thu nhỏ"
+                    type="button"
+                    variant="outline"
+                    size="sm"
                 >
-                    −
-                </button>
-                <span className="text-xs text-slate-500 min-w-[4rem] text-center tabular-nums">
+                    -
+                </Button>
+                <span className="text-xs text-white min-w-16 text-center tabular-nums">
                     {Math.round(scaleClamped * 100)}%
                 </span>
-                <button
+                <Button
                     type="button"
                     onClick={() => handleZoom(ZOOM_STEP)}
                     disabled={scaleClamped >= scaleMax}
-                    className="size-8 rounded border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none inline-flex items-center justify-center font-medium"
-                    aria-label="Phóng to"
+                    variant="outline"
+                    size="sm"
                 >
                     +
-                </button>
+                </Button>
             </div>
             {/* Viewport giới hạn bằng kích thước cha, scroll khi zoom lớn */}
             <div
-                className="overflow-auto flex-1 min-h-[240px] w-full"
+                className="overflow-auto flex-1 min-h-60 w-full"
                 onWheel={handleWheel}
             >
                 <div
@@ -289,30 +274,37 @@ export default function RoomLayout(props: RoomLayoutProps) {
                         minWidth: "min-content",
                     }}
                 >
-                <canvas
-                    ref={canvasRef}
-                    style={{ display: "block", maxWidth: "100%" }}
-                />
+                    <canvas
+                        ref={canvasRef}
+                        style={{ display: "block", maxWidth: "100%" }}
+                    />
 
-                {/* Overlay chứa tất cả ghế dưới dạng div */}
-                <div
-                    style={{
-                        position: "absolute",
-                        top: 0,
-                        left: 0,
-                        width: canvasWidth,
-                        height: canvasHeight,
-                    }}
-                >
-                    {chairs.map((chair) => (
-                        <Fragment key={chair.id} >
-                            {
-                                renderChair(chair)
-                            }
-                        </Fragment>
-                    ))}
+                    {/* Overlay chứa tất cả ghế dưới dạng div */}
+                    <div
+                        style={{
+                            position: "absolute",
+                            top: 0,
+                            left: 0,
+                            width: canvasWidth,
+                            height: canvasHeight,
+                        }}
+                    >
+                        {chairs.map((chair) => (
+                            <Fragment key={chair.id} >
+                                {
+                                    renderChair(chair)
+                                }
+                            </Fragment>
+                        ))}
+                    </div>
                 </div>
-            </div>
+
+                {
+                    chairs.length === 0 &&
+                    <Empty
+                        text="Sơ đồ phòng hợp trống"
+                    />
+                }
             </div>
         </div>
     );

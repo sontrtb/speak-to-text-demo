@@ -40,13 +40,13 @@ function Overview(props: IOverview) {
 
                                 </TabsList>
 
-                                <div className="flex items-center gap-4 text-sm">
+                                {/* <div className="flex items-center gap-4 text-sm">
                                     <a href={linkExportPersonal}>
                                         <Button variant="link">
                                             Xuất danh sách họp
                                         </Button>
                                     </a>
-                                </div>
+                                </div> */}
                             </div>
 
                             <TabsContent value="meetingRoomDiagram">
@@ -74,7 +74,7 @@ function Overview(props: IOverview) {
                         <ListUserControl />
 
                         <div className="flex items-center gap-3 mt-2">
-                            <h3 className="font-semibold">Trò chuyện nhanh</h3>
+                            <h3 className="font-semibold text-white">Trò chuyện nhanh</h3>
                             <button onClick={() => setTabSelected("discussion")}>
                                 <SquareArrowOutUpRight size={18} className="text-white"/>
                             </button>

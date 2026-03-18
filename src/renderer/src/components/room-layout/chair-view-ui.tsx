@@ -13,7 +13,7 @@ import { useMutation } from "@tanstack/react-query";
 import { controlParticipantState, ESyncParticipantStateAction } from "@/apis/meeting";
 import { useMeeting } from "@/pages/metting-room/providers/metting-provider";
 import { useUserMeeting } from "@/pages/metting-room/providers/user-metting-provider";
-import getInitials from "@/lib/get-initials";
+// import getInitials from "@/lib/get-initials";
 import chairIcon from "@/assets/img/chair-icon.png";
 
 interface ChairViewProps {
@@ -126,7 +126,7 @@ function ChairViewUi(props: ChairViewProps) {
                             draggable={false}
                         />
 
-                        <p className="text-sm font-semibold text-white">{getInitials(userActive.fullName ?? userActive.userName)}</p>
+                        {/* <p className="text-sm font-semibold text-white">{getInitials(userActive.fullName ?? userActive.userName)}</p> */}
                     </div>
                 </TooltipTrigger>
                 <TooltipContent className="p-3">
