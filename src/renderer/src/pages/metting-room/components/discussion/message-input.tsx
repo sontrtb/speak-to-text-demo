@@ -1,7 +1,6 @@
 import { sendMessage } from "@/apis/message";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
 import { useMutation } from "@tanstack/react-query";
 import { Send } from "lucide-react";
 import { useState } from "react";
@@ -76,7 +75,6 @@ function MessageInput({ isMini }: { isMini?: boolean }) {
             {
                 !isMini &&
                 <>
-                    <Separator className="mb-4" />
                     <div className="flex gap-2 w-full">
                         <Input
                             className="w-full flex-1"

@@ -58,24 +58,24 @@ function ListUserControl() {
     }
 
     return (
-        <div className="overflow-y-auto hide-scrollbar h-[calc(60vh-295px)]">
+        <div className="overflow-y-auto hide-scrollbar h-[calc(60vh-200px)]">
             {
                 isMainMember && meeting.status === 1 &&
-                <div className="flex gap-2 pb-3 border-b">
+                <div className="flex gap-2 pb-3">
                     <Button
-                        variant="outline"
+                        // variant="outline"
                         onClick={() => handleToggleAllMedia(ESyncParticipantStateAction.audio)}
                         className="flex-1"
                     >
                         {anyMicOn ? <><MicOff /> Tắt mic tất cả</> : <><Mic /> Bật mic tất cả</>}
                     </Button>
-                    <Button
+                    {/* <Button
                         onClick={() => handleToggleAllMedia(ESyncParticipantStateAction.video)}
                         variant="outline"
                         className="flex-1"
                     >
                         {anyCameraOn ? <><VideoOff /> Tắt cam tất cả</> : <><Video /> Bật cam tất cả</>}
-                    </Button>
+                    </Button> */}
                 </div>
             }
 
@@ -89,7 +89,7 @@ function ListUserControl() {
                         )}
                         onClick={() => setUserSelectRoomLayout({userId: member.id, userName: member.userName})}
                     >
-                        <div className="w-10 h-10 bg-linear-to-br from-lime-400 to-green-500 rounded-full flex items-center justify-center text-white font-bold shadow-md">
+                        <div className="w-10 h-10 bg-primary/90 rounded-full flex items-center justify-center text-white font-bold shadow-md">
                             {getInitials(member.fullName ?? member.userName)}
                         </div>
 
@@ -97,11 +97,11 @@ function ListUserControl() {
                             <p className="font-medium truncate">{member.fullName}</p>
                             {
                                 member.isChuTri &&
-                                <Badge className="bg-green-500 pr-3">⭐ Chủ trì</Badge>
+                                <Badge className=" pr-3">Chủ trì</Badge>
                             }
                             {
                                 member.isThuKy &&
-                                <Badge className="bg-orange-500 pr-3">Thư ký</Badge>
+                                <Badge className="pr-3">Thư ký</Badge>
                             }
                         </div>
 

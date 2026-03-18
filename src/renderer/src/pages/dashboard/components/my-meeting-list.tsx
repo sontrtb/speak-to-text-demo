@@ -31,13 +31,13 @@ function MyMeetingList(props: IMyMeetingList) {
             case 1:
                 text = "Đang diễn ra"
                 color = "bg-green-600"
-                colorButton = "bg-green-600"
+                // colorButton = "bg-green-600"
                 textButton = "Vào phòng họp"
                 break
             case 2:
                 text = "Kết thúc"
                 color = "bg-gray-600"
-                colorButton = "bg-gray-600"
+                // colorButton = "bg-gray-600"
                 textButton = "Xem lại"
                 break
         }

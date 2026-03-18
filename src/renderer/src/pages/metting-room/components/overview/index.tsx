@@ -4,7 +4,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import MeetingRoomDiagram from "./meeting-room-diagram";
 import PanoramicCamera from "./panoramic-camera";
 import ListUserControl from "../live/list-user-control";
-import { Separator } from "@/components/ui/separator";
 import Discussion from "../discussion";
 import { SquareArrowOutUpRight } from "lucide-react";
 import LiveMeeting from "../live/live-meeting";
@@ -24,10 +23,10 @@ function Overview(props: IOverview) {
     const linkExportPersonal = `${import.meta.env.VITE_API_URL}/Meeting/ExportPersonal/${meeting.id}`
 
     return (
-        <div className="mt-4 flex justify-center w-full">
-            <div className="w-full px-4">
+        <div className="flex justify-center w-full">
+            <div className="w-full">
                 <div className="grid grid-cols-9 gap-2">
-                    <div className="col-span-7">
+                    <div className="col-span-7 p-4">
                         <Tabs defaultValue="meetingRoomDiagram">
                             <div className="flex items-center justify-between">
                                 <TabsList>
@@ -71,13 +70,13 @@ function Overview(props: IOverview) {
 
                     </div>
 
-                    <div className="col-span-2 pl-2 border-l">
+                    <div className="col-span-2 pl-2 bg-white/30 p-4">
                         <ListUserControl />
-                        <Separator />
+
                         <div className="flex items-center gap-3 mt-2">
                             <h3 className="font-semibold">Trò chuyện nhanh</h3>
                             <button onClick={() => setTabSelected("discussion")}>
-                                <SquareArrowOutUpRight size={18} />
+                                <SquareArrowOutUpRight size={18} className="text-white"/>
                             </button>
                         </div>
 

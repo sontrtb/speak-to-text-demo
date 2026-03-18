@@ -1,4 +1,4 @@
-import bgMeetingRoom from "@/assets/img/bg_meeting-room.png"
+import bgMeetingRoom from "@/assets/img/bg_second_screen.png"
 import Documents from "./components/doccuments"
 import Voting from "./components/voting"
 import { useNavigate, useParams } from "react-router-dom";
@@ -137,7 +137,7 @@ function MettingRoom() {
                         backgroundSize: "100% 100%",
                     }}
                 >
-                    <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px]" />
+                    <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
 
                     <div className="relative z-10 flex flex-1">
                         {/* Sidebar */}
@@ -152,10 +152,8 @@ function MettingRoom() {
                                             key={tab.key}
                                             onClick={() => setTabSelected(tab.key)}
                                             className={cn(
-                                                "w-11 h-11 rounded-full flex items-center justify-center transition-all duration-150 text-xs font-medium",
-                                                isActive
-                                                    ? "bg-primary text-primary-foreground"
-                                                    : ""
+                                                "text-primary-foreground w-11 h-11 rounded-full flex items-center justify-center transition-all duration-150 text-xs font-medium",
+                                                isActive && "bg-primary"
                                             )}
                                         >
                                             <Icon className="w-5 h-5" />

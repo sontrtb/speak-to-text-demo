@@ -4,6 +4,7 @@ import { n } from "./room-canvas";
 import { useFormContext, useWatch } from "react-hook-form";
 import { useMemo } from "react";
 import type { ICreateRoomForm } from "../../pages/create-meet/validaton";
+import chairIcon from "@/assets/img/chair-icon.png";
 import {
     Tooltip,
     TooltipContent,
@@ -13,9 +14,10 @@ import {
 interface ChairFormUiProps {
     item: IRoomItem;
     scale: number;
+    rotationDeg?: number;
 }
 
-function ChairFormUi({ item, scale }: ChairFormUiProps) {
+function ChairFormUi({ item, scale, rotationDeg = 0 }: ChairFormUiProps) {
     const size = n(item.width) * scale;
     const left = n(item.x) * scale;
     const top = n(item.y) * scale;
@@ -36,6 +38,8 @@ function ChairFormUi({ item, scale }: ChairFormUiProps) {
         return getValues("personal")?.find(p => p.id === chairActive?.userId)
     }, [chairActive])
 
+    const isGray = !!chairActive || isDropTarget;
+
     if (chairActive) {
         return (
             <Tooltip>
@@ -47,24 +51,24 @@ function ChairFormUi({ item, scale }: ChairFormUiProps) {
                             top,
                             width: size,
                             height: size,
-                            borderRadius: "50%",
-                            background: "#a06b37",
-                            border: "1.5px solid #7a6e66",
-                            boxShadow: "0 3px 8px rgba(0,0,0,0.2)",
                             boxSizing: "border-box",
                         }}
                     >
-                        <div
+                        <img
+                            src={chairIcon}
+                            alt="chair"
                             style={{
-                                position: "absolute",
-                                top: "15%",
-                                left: "15%",
-                                width: "45%",
-                                height: "45%",
-                                borderRadius: "50%",
-                                background: "rgba(255,255,255,0.18)",
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "contain",
+                                filter: isGray ? "grayscale(1)" : "none",
+                                transform: `rotate(${rotationDeg}deg)`,
+                                transformOrigin: "50% 50%",
                                 pointerEvents: "none",
+                                userSelect: "none",
+                                display: "block",
                             }}
+                            draggable={false}
                         />
                     </div>
                 </TooltipTrigger>
@@ -86,25 +90,26 @@ function ChairFormUi({ item, scale }: ChairFormUiProps) {
                 top,
                 width: size,
                 height: size,
-                borderRadius: "50%",
-                background: isDropTarget ? "#fcc168" : "radial-gradient(circle at 35% 35%, #e8e0d8, #b0a89e)",
-                border: "1.5px solid #7a6e66",
-                boxShadow: "0 3px 8px rgba(0,0,0,0.2)",
                 pointerEvents: "none",
                 boxSizing: "border-box",
             }}
         >
-            <div
+            <img
+                src={chairIcon}
+                alt="chair"
                 style={{
-                    position: "absolute",
-                    top: "15%",
-                    left: "15%",
-                    width: "45%",
-                    height: "45%",
-                    borderRadius: "50%",
-                    background: "rgba(255,255,255,0.18)",
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "contain",
+                    opacity: isDropTarget ? 0.7 : 1,
+                    filter: isGray ? "grayscale(1)" : "none",
+                    transform: `rotate(${rotationDeg}deg)`,
+                    transformOrigin: "50% 50%",
                     pointerEvents: "none",
+                    userSelect: "none",
+                    display: "block",
                 }}
+                draggable={false}
             />
         </div>
     );

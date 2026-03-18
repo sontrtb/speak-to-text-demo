@@ -7,17 +7,20 @@ import {
     TooltipTrigger,
 } from "@/components/ui/tooltip"
 import useUserSelectRoomLayout from "@/stores/use-user-select-room-layout";
+
 import { Mic, MicOff, Video, VideoOff } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { controlParticipantState, ESyncParticipantStateAction } from "@/apis/meeting";
 import { useMeeting } from "@/pages/metting-room/providers/metting-provider";
 import { useUserMeeting } from "@/pages/metting-room/providers/user-metting-provider";
 import getInitials from "@/lib/get-initials";
+import chairIcon from "@/assets/img/chair-icon.png";
 
 interface ChairViewProps {
     item: IRoomItem;
     scale: number;
     layoutUser: ILayoutUser[];
+    rotationDeg?: number;
 }
 
 interface IButtonTool {
@@ -47,9 +50,10 @@ function ButtonTool({ isOn, icon: Icon, iconOff: IconOff, onClick, isHidden }: I
 }
 
 function ChairViewUi(props: ChairViewProps) {
-    const { item, scale, layoutUser } = props;
-
+    const { item, scale, layoutUser, rotationDeg = 0 } = props;
+    
     const { userSelectRoomLayout, setUserSelectRoomLayout, clearUserSelectRoomLayout } = useUserSelectRoomLayout()
+
 
     const { meeting } = useMeeting()
     const { members } = useUserMeeting()
@@ -63,6 +67,7 @@ function ChairViewUi(props: ChairViewProps) {
     const top = n(item.y) * scale;
 
     const userActive = layoutUser.find(user => user.roomItemId === item.id)
+    const isGray = !!userActive;
 
     const isShowDetail = userSelectRoomLayout?.userName === userActive?.userName
 
@@ -98,25 +103,27 @@ function ChairViewUi(props: ChairViewProps) {
                             top,
                             width: size,
                             height: size,
-                            borderRadius: "50%",
-                            background: "#a06b37",
-                            border: "1.5px solid #7a6e66",
-                            boxShadow: "0 3px 8px rgba(0,0,0,0.2)",
                             boxSizing: "border-box",
                         }}
                         className="flex items-center justify-center"
                     >
-                        <div
+                        <img
+                            src={chairIcon}
+                            alt="chair"
                             style={{
                                 position: "absolute",
-                                top: "15%",
-                                left: "15%",
-                                width: "45%",
-                                height: "45%",
-                                borderRadius: "50%",
-                                background: "rgba(255,255,255,0.18)",
+                                inset: 0,
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "contain",
+                                filter: isGray ? "grayscale(1)" : "none",
+                                transform: `rotate(${rotationDeg}deg)`,
+                                transformOrigin: "50% 50%",
                                 pointerEvents: "none",
+                                userSelect: "none",
+                                display: "block",
                             }}
+                            draggable={false}
                         />
 
                         <p className="text-sm font-semibold text-white">{getInitials(userActive.fullName ?? userActive.userName)}</p>
@@ -160,25 +167,25 @@ function ChairViewUi(props: ChairViewProps) {
                 top,
                 width: size,
                 height: size,
-                borderRadius: "50%",
-                background: "radial-gradient(circle at 35% 35%, #e8e0d8, #b0a89e)",
-                border: "1.5px solid #7a6e66",
-                boxShadow: "0 3px 8px rgba(0,0,0,0.2)",
                 pointerEvents: "none",
                 boxSizing: "border-box",
             }}
         >
-            <div
+            <img
+                src={chairIcon}
+                alt="chair"
                 style={{
-                    position: "absolute",
-                    top: "15%",
-                    left: "15%",
-                    width: "45%",
-                    height: "45%",
-                    borderRadius: "50%",
-                    background: "rgba(255,255,255,0.18)",
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "contain",
+                    filter: isGray ? "grayscale(1)" : "none",
+                    transform: `rotate(${rotationDeg}deg)`,
+                    transformOrigin: "50% 50%",
                     pointerEvents: "none",
+                    userSelect: "none",
+                    display: "block",
                 }}
+                draggable={false}
             />
         </div>
     );

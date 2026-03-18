@@ -23,7 +23,7 @@ function MessageList(props: IMessageList) {
   return (
     <div className={cn(
       "w-full overflow-scroll hide-scrollbar",
-      isMini ? "h-[calc(40vh)] space-y-3" : "h-[calc(100vh-300px)] space-y-6"
+      isMini ? "h-[calc(30vh)] space-y-3" : "h-[calc(100vh-270px)] space-y-6"
     )}>
       {messages.map((msg) => {
         const isMe = msg.user?.userName === user?.accountInfo.userName
@@ -33,7 +33,7 @@ function MessageList(props: IMessageList) {
             key={msg.id}
             className={`flex gap-3 ${isMe ? "justify-end" : "justify-start"}`}
           >
-            {!isMe && !isMini && <CircleUser className="text-gray-500" size={32} />}
+            {!isMe && !isMini && <CircleUser className="text-gray-300" size={32} />}
 
             <div className={`max-w-[70%] ${isMe ? "text-right" : ""}`}>
               <div
@@ -42,7 +42,7 @@ function MessageList(props: IMessageList) {
                 }`}
               >
                 <span className="font-medium">{msg.user?.fullName}</span>
-                <span className="text-gray-400">
+                <span className="text-gray-300">
                   {moment(msg.createDate).format("HH:mm:ss")}
                 </span>
               </div>
@@ -56,7 +56,7 @@ function MessageList(props: IMessageList) {
               </div>
             </div>
 
-            {isMe && !isMini && <CircleUserRound className="text-gray-500" size={32} />}
+            {isMe && !isMini && <CircleUserRound className="text-gray-300" size={32} />}
           </div>
         )
       })}

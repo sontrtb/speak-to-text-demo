@@ -24,18 +24,18 @@ function MemberDrag(props: IMemberDrag) {
                 isDragging && "opacity-50"
             )}
         >
-            <div className="w-12 h-12 bg-linear-to-br from-lime-400 to-green-500 rounded-full flex items-center justify-center text-white font-bold shadow-md">
+            <div className="w-12 h-12 bg-primary/90 rounded-full flex items-center justify-center text-white font-bold shadow-md">
                 {getInitials(member.fullName ?? '')}
             </div>
             <div className="flex-1">
                 <h4 className="font-semibold text-gray-900 truncate">{member.fullName}</h4>
                 {
                     member.isChuTri &&
-                    <Badge className="bg-green-500 pb-1 pr-3">⭐ Chủ trì</Badge>
+                    <Badge className=" pb-1 pr-3">Chủ trì</Badge>
                 }
                 {
                     member.isThuKy &&
-                    <Badge className="bg-orange-500 pb-1 pr-3">Thư ký</Badge>
+                    <Badge className="pb-1 pr-3">Thư ký</Badge>
                 }
             </div>
         </div>

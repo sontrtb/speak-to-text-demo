@@ -59,10 +59,10 @@ function MembersGrid() {
                             <div className="absolute inset-0 flex flex-col justify-between p-2">
                                 <div className="flex flex-wrap gap-1">
                                     {member.isChuTri && (
-                                        <Badge className="bg-green-500/90 text-xs">⭐ Chủ trì</Badge>
+                                        <Badge className="text-xs">Chủ trì</Badge>
                                     )}
                                     {member.isThuKy && (
-                                        <Badge className="bg-orange-500/90 text-xs">Thư ký</Badge>
+                                        <Badge className="text-xs">Thư ký</Badge>
                                     )}
                                 </div>
 

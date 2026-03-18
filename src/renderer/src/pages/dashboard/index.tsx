@@ -45,11 +45,11 @@ function DashboardPage() {
                     </div>
 
                     <Input
-                        className="mt-4"
+                        className="my-4"
                         placeholder="Tìm kiếm cuộc họp..."
                     />
 
-                    <div className="flex mt-4 gap-4">
+                    {/* <div className="flex mt-4 gap-4">
                         <Card
                             className="flex-1 py-6 bg-linear-to-br from-[#003d82] to-[#00509e]"
                             onClick={createRoom}
@@ -79,7 +79,7 @@ function DashboardPage() {
                             </CardContent>
 
                         </Card>
-                    </div>
+                    </div> */}
 
                     <MyMeeting />
                 </div>
