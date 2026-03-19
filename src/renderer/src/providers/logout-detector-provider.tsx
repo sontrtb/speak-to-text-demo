@@ -9,7 +9,7 @@ interface LogoutDetectorProps {
   children: ReactElement;
 }
 
-function LogoutDetectorProvider({ timeout = 120000, children }: LogoutDetectorProps) {
+function LogoutDetectorProvider({ timeout = 600000, children }: LogoutDetectorProps) {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isIdleRef = useRef(false);
 

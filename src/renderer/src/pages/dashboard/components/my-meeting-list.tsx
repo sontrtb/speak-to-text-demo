@@ -7,6 +7,7 @@ import moment from "moment";
 import { useNavigate } from "react-router-dom";
 import type { IMeeting } from "@/apis/meeting";
 import Empty from "@/components/ui/empty";
+import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/components/ui/avatar";
 
 interface IMyMeetingList {
     data: IMeeting[]
@@ -64,7 +65,7 @@ function MyMeetingList(props: IMyMeetingList) {
 
                     const { color, text, colorButton, textButton } = renderStatusUi(meet.status)
                     return (
-                        <Card className="mb-4 text-white" key={meet.id}>
+                        <Card className="mb-4 text-white bg-transparent" key={meet.id}>
                             <CardContent className="flex gap-2 flex-col">
                                 <div className="flex justify-between items-center">
                                     <p className="font-semibold text-lg">{meet.name}</p>
@@ -94,14 +95,32 @@ function MyMeetingList(props: IMyMeetingList) {
                                     </p>
                                 </div>
 
-                                <div className="flex gap-2 items-center">
+                                {/* <div className="flex gap-2 items-center">
                                     <Users size={18} />
                                     <p>{meet.personal.length} người tham gia</p>
-                                </div>
+                                </div> */}
                             </CardContent>
-                            <CardFooter>
+                            <CardFooter className="justify-between">
+                                <AvatarGroup>
+                                    <Avatar>
+                                        <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+                                        <AvatarFallback>CN</AvatarFallback>
+                                    </Avatar>
+                                    <Avatar>
+                                        <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
+                                        <AvatarFallback>LR</AvatarFallback>
+                                    </Avatar>
+                                    <Avatar>
+                                        <AvatarImage
+                                            src="https://github.com/evilrabbit.png"
+                                            alt="@evilrabbit"
+                                        />
+                                        <AvatarFallback>ER</AvatarFallback>
+                                    </Avatar>
+                                    <AvatarGroupCount>+3</AvatarGroupCount>
+                                </AvatarGroup>
                                 <Button
-                                    className={cn("flex-1", colorButton)}
+                                    className={cn("", colorButton)}
                                     onClick={() => onClickBtnMeet(meet)}
                                 >
                                     <Video />
