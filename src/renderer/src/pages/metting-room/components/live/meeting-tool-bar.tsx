@@ -1,4 +1,4 @@
-import { AudioLines, Hand, Mic, MicOff, Phone, ScreenShare, UsersRound, Video, VideoOff, Clipboard, CircleArrowLeft, Disc, PhoneCall } from "lucide-react"
+import { AudioLines, Hand, Mic, MicOff, Phone, ScreenShare, UsersRound, Video, VideoOff, CircleArrowLeft, Disc, PhoneCall } from "lucide-react"
 import { ButtonToolMini, ButtonTool } from "./metting-tool-button"
 import type { IJitsiMeetExternalApi } from "@jitsi/react-sdk/lib/types"
 import { useEffect, useState } from "react"

@@ -82,7 +82,7 @@ function TreeNodeComponent({ node, selections, onToggle, onSingleSelect, depth =
   return (
     <div className="select-none">
       <div
-        className="flex items-center gap-1 py-1.5 rounded-lg transition-colors hover:bg-slate-50"
+        className="flex items-center gap-1 py-1.5 rounded-lg transition-colors hover:bg-white/30"
         style={{ paddingLeft: `${depth * 20 + 8}px` }}
       >
         {/* Expand/Collapse */}
@@ -90,7 +90,7 @@ function TreeNodeComponent({ node, selections, onToggle, onSingleSelect, depth =
           type="button"
           onClick={() => hasChildren && setExpanded((v) => !v)}
           className={`w-5 h-5 flex items-center justify-center rounded shrink-0 transition-colors
-            ${hasChildren ? "text-slate-400 hover:text-slate-700 hover:bg-slate-200" : "opacity-0 cursor-default"}`}
+            ${hasChildren ? "text-slate-400 hover:text-slate-700 hover:bg-white/30" : "opacity-0 cursor-default"}`}
         >
           {hasChildren && (expanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />)}
         </button>

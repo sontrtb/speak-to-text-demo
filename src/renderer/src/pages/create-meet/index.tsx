@@ -29,8 +29,6 @@ function CreateMeet() {
         },
     })
 
-    console.log("form", form.formState.errors)
-
     const createRoomMutation = useMutation({
         mutationFn: createRoom,
         onSuccess: () => {
@@ -109,7 +107,11 @@ function CreateMeet() {
                             </TabsContent>
                         </Tabs>
 
-                        <Button className="mt-2 float-right" type="submit">
+                        <Button
+                            className="mt-2 float-right"
+                            type="submit"
+                            isLoading={createRoomMutation.isPending}
+                        >
                             + Tạo cuộc họp
                         </Button>
                     </form>
