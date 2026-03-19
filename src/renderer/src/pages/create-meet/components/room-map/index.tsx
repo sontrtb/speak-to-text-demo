@@ -75,7 +75,7 @@ function RoomMap({ form }: { form: UseFormReturn<ICreateRoomForm> }) {
             <Card className="h-[calc(100vh-216px)]">
                 <CardContent className="grid grid-cols-3 gap-8">
                     <div className="col-span-1">
-                        <h3 className="font-semibold">Danh sách người tham dự</h3>
+                        <h3 className="font-semibold text-text">Danh sách người tham dự</h3>
                         <Separator className="my-4" />
                         {
                             personal?.map(p => (

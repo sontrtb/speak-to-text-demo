@@ -25,7 +25,7 @@ export default function App() {
 
   const appBackgroundStyle: React.CSSProperties = {
     // backgroundImage: `url(${bgMeetingRoom})`,
-    backgroundImage: `url(${"https://kamnex.com/wp-content/uploads/2025/09/Bo-thiet-bi-phong-hop-truc-tuyen-hien-dai-day-du-gom-camera-micro-loa-man-hinh-va-MCU.jpg"})`,
+    backgroundImage: `url(${"https://i.pinimg.com/1200x/49/36/d5/4936d5fb85480d6f5e7082aadbffe051.jpg"})`,
     backgroundSize: '100% 100%',
   }
 

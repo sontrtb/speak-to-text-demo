@@ -27,13 +27,13 @@ function FaceIDIntrol({ setIsSetup }: { setIsSetup: React.Dispatch<React.SetStat
           <div className="w-10 h-10 bg-blue-500 rounded-2xl flex items-center justify-center">
             <Scan size={20} color="white" strokeWidth={2} />
           </div>
-          <span className="text-gray-900 text-2xl font-bold tracking-tight">Face ID</span>
+          <span className="text-text text-2xl font-bold tracking-tight">Face ID</span>
         </div>
 
-        <p className="text-gray-600 text-center mb-10 leading-relaxed">
+        <p className="text-white/80 text-center mb-10 leading-relaxed">
           Giúp bạn đăng nhập{" "}
-          <span className="text-blue-500 font-medium">nhanh chóng</span> và{" "}
-          <span className="text-blue-500 font-medium">an toàn</span> hơn
+          <span className="text-primary font-medium">nhanh chóng</span> và{" "}
+          <span className="text-primary font-medium">an toàn</span> hơn
         </p>
 
         {/* Notes */}
@@ -61,7 +61,7 @@ function FaceIDIntrol({ setIsSetup }: { setIsSetup: React.Dispatch<React.SetStat
           user?.accountInfo.faceId ?
             <div className="flex flex-col gap-4 justify-center">
               <Separator className="w-full"/>
-              <p>Tài khoản đã thiết lập Face ID</p>
+              <p className="text-text">Tài khoản đã thiết lập Face ID</p>
               <Button size="lg" onClick={resetSetting} isLoading={deleteFaceImageMutation.isPending}>
                 Thiết lập lại
               </Button>

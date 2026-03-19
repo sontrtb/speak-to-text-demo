@@ -6,7 +6,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { useMutation } from "@tanstack/react-query";
 import { askAi } from "@/apis/ai";
-import iconAI from "@/assets/icon_ai.png"
+import iconAI from "@/assets/gif/chat_bot.gif"
 import VoiceButton from "./voice-button";
 import { markdown } from "markdown"
 
@@ -212,7 +212,7 @@ function ChatAI() {
                     >
                         <Input
                             ref={inputRef}
-                            className="h-11 rounded-full bg-muted border-0 focus-visible:ring-1"
+                            className="h-11 rounded-full bg-muted border-0 focus-visible:ring-1 text-black"
                             placeholder="Nhập câu hỏi của bạn..."
                             value={message}
                             onChange={e => setMessage(e.target.value)}
@@ -242,11 +242,11 @@ function ChatAI() {
             <button
                 onMouseDown={handleButtonMouseDown}
                 onClick={handleButtonClick}
-                className="shadow-2xl bg-white rounded-full"
+                className=""
             >
                 <img
                     src={iconAI}
-                    className="h-20 w-20 pointer-events-none"
+                    className="h-32 w-32 pointer-events-none"
                 />
             </button>
 

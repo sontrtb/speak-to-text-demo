@@ -30,6 +30,7 @@ function FaceDetection(props: IFaceDetection) {
     const animationRef = useRef<number | null>(null);
 
     const [blinked, setBlinked] = useState<boolean>(false);
+    const [isCameraReady, setIsCameraReady] = useState<boolean>(false);
 
     useEffect(() => {
         onChecked?.(blinked);
@@ -91,8 +92,14 @@ function FaceDetection(props: IFaceDetection) {
 
         const video = webcamRef.current.video;
         if (video.readyState !== 4) {
+            if (isCameraReady) {
+                setIsCameraReady(false);
+            }
             animationRef.current = requestAnimationFrame(detectFrame);
             return;
+        }
+        if (!isCameraReady) {
+            setIsCameraReady(true);
         }
 
         const videoWidth = video.videoWidth;
@@ -120,7 +127,7 @@ function FaceDetection(props: IFaceDetection) {
         }
 
         animationRef.current = requestAnimationFrame(detectFrame);
-    }, []);
+    }, [isCameraReady]);
 
     // Khởi tạo và dọn dẹp
     useEffect(() => {
@@ -156,9 +163,15 @@ function FaceDetection(props: IFaceDetection) {
                 className='absolute z-10 left-0 top-0'
             />
 
+            {!isCameraReady && (
+                <div className='absolute inset-0 z-20 flex items-center justify-center bg-black/50'>
+                    <p className='text-sm font-medium text-white'>Đang tải camera...</p>
+                </div>
+            )}
+
             <div className='absolute z-10 bottom-2 w-full flex justify-center'>
                 <div className='bg-card/70 p-2 rounded-lg mx-auto'>
-                    <p className='font-semibold text-primary'>
+                    <p className='font-semibold text-text'>
                         {
                             !blinked && <span>Vui lòng chớp mắt</span>
                         }

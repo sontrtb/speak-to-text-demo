@@ -8,7 +8,7 @@ export default function SidebarLayout() {
         <LogoutDetectorProvider>
             <SidebarProvider>
                 <AppSidebar />
-                <main className="flex flex-col flex-1 min-w-0">
+                <main className="flex flex-col flex-1 min-w-0 pl-4">
                     <Outlet />
                 </main>
             </SidebarProvider>

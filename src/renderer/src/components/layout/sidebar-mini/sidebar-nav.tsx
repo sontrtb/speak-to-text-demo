@@ -31,8 +31,8 @@ export default function SidebarNav({
             className={cn(
               'group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200',
               isActive
-                ? 'bg-primary/10 text-primary'
-                : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
+                ? 'bg-primary/10 text-text'
+                : 'text-muted-foreground'
             )}
           >
             {/* Active indicator bar */}
@@ -47,7 +47,7 @@ export default function SidebarNav({
             <span
               className={cn(
                 'flex h-5 w-5 shrink-0 items-center justify-center transition-transform duration-200',
-                isActive ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground group-hover:scale-110'
+                'text-muted-foreground group-hover:scale-110'
               )}
             >
               {item.icon}

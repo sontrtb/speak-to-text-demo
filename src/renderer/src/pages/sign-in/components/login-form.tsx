@@ -124,6 +124,7 @@ function LoginForm() {
                     <FieldLabel className="text-black">Tên đăng nhập</FieldLabel>
                     <Input
                         placeholder="Nhập tên đăng nhập"
+                        className="text-black"
                         {...register("username")}
                     />
                 </Field>
@@ -132,6 +133,7 @@ function LoginForm() {
                     <FieldLabel className="text-black">Mật khẩu</FieldLabel>
                     <InputPassword
                         type="password"
+                        className="text-black"
                         {...register("password")}
                         placeholder="Nhập mật khẩu"    
                     />
@@ -140,7 +142,7 @@ function LoginForm() {
                 <Field>
                     <Button
                         type="submit"
-                        isLoading={listMeetingQuery.isPending}
+                        isLoading={listMeetingQuery.isPending || listMeetingQuery.isPending}
                     >Đăng nhập</Button>
                     <Separator className="my-4" />
 

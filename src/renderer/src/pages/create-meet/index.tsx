@@ -68,7 +68,7 @@ function CreateMeet() {
 
     return (
         <FormProvider {...form}>
-            <Card>
+            <Card className="m-4 py-0 pb-3">
                 <CardContent>
                     <form className="p-4" onSubmit={form.handleSubmit(onSubmit)}>
                         <Title>Tạo cuộc họp mới</Title>
@@ -109,7 +109,7 @@ function CreateMeet() {
                             </TabsContent>
                         </Tabs>
 
-                        <Button className="mt-4 float-right" type="submit">
+                        <Button className="mt-2 float-right" type="submit">
                             + Tạo cuộc họp
                         </Button>
                     </form>

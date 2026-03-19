@@ -22,11 +22,8 @@ import { useUserStore } from "@/stores/useUserStore"
 
 export function AppSidebar() {
     const { pathname } = useLocation()
-
     const { right } = useRightStore()
-
     const { clearUser } = useUserStore()
-
     const navigate = useNavigate()
 
     const onLogout = () => {
@@ -41,14 +38,16 @@ export function AppSidebar() {
                 { name: "Cuộc họp", icon: Video, url: "/create-meet" },
             ]
         }
-
         return [
             { name: "Trang\nchủ", icon: House, url: "/dashboard" },
         ]
     }
 
     return (
-        <Sidebar collapsible="icon">
+        <Sidebar
+            collapsible="icon"
+            className="m-4 h-[calc(100svh-2rem)] rounded-xl overflow-hidden shadow-lg backdrop-blur-xl"
+        >
             <SidebarHeader>
                 <img
                     src={logoBca}

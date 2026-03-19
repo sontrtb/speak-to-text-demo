@@ -36,7 +36,7 @@ function DatePicker(props: IDatePicker) {
   return (
     <div
       className={cn(
-        "relative h-9 w-52 rounded-md border border-input bg-card text-base transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-primary disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
+        "relative h-10 w-52 text-text rounded-md border border-input bg-input text-base transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-primary disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
         enableTime && "w-64",
         className,
       )}
@@ -51,7 +51,7 @@ function DatePicker(props: IDatePicker) {
           time_24hr: true,
           allowInput: false,
         }}
-        className="h-9 w-full rounded-md border border-input pr-2 pl-8 placeholder:text-black text-sm"
+        className="h-10 w-full rounded-md  pr-2 pl-8 placeholder:text-black text-sm"
         defaultValue={
           defaultValue
             ? moment(defaultValue).format(

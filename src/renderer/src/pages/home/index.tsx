@@ -25,7 +25,7 @@ function HomePage() {
                 <div className="max-w-5xl w-full relative z-10">
                     <div className="text-center mb-12">
                         <div className="flex justify-center mb-16">
-                            <div className="w-40 h-40 flex items-center justify-center">
+                            <div className="w-52 h-52 flex items-center justify-center">
                                 <img
                                     src={logoBca}
                                     alt="Logo C06 Bộ Công an"
@@ -33,7 +33,7 @@ function HomePage() {
                                 />
                             </div>
                         </div>
-                        <h1 className="text-5xl font-bold text-white mb-4 tracking-tight">
+                        <h1 className="text-5xl font-bold text-text mb-4 tracking-tight">
                             HỆ THỐNG PHÒNG HỌP THÔNG MINH
                         </h1>
                         {/* <p className="text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed">

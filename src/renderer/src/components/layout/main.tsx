@@ -11,7 +11,7 @@ export const Main = ({ fixed, ...props }: MainProps) => {
     <main
       className={cn(
         'peer-[.header-fixed]/header:mt-10',
-        'px-4 py-6',
+        'p-4',
         fixed && 'fixed-main flex grow flex-col overflow-hidden'
       )}
       {...props}

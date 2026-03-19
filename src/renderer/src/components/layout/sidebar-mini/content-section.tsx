@@ -13,13 +13,13 @@ export default function ContentSection({
   children,
 }: ContentSectionProps) {
   return (
-    <Card className='flex flex-1 flex-col pb-0'>
+    <Card className='flex flex-1 flex-col pb-0 bg-transparent'>
       <CardHeader>
-        <CardTitle>{title}</CardTitle>
+        <CardTitle className='text-text'>{title}</CardTitle>
         <CardDescription>{desc}</CardDescription>
       </CardHeader>
       <Separator />
-      <CardContent className='h-[calc(100vh-230px)] overflow-scroll hide-scrollbar pb-0'>
+      <CardContent className='h-[calc(100vh-200px)] overflow-scroll hide-scrollbar pb-0'>
         {children}
       </CardContent>
     </Card>

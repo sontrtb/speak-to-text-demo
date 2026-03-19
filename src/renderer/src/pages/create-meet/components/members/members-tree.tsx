@@ -96,13 +96,13 @@ function TreeNodeComponent({ node, selections, onToggle, onSingleSelect, depth =
         </button>
 
         {/* Icon */}
-        <span className={`shrink-0 ${isUser ? "text-primary" : "text-slate-400"}`}>
+        <span className={`shrink-0 ${isUser ? "text-text/70" : "text-slate-400"}`}>
           {isUser ? <User size={14} /> : hasChildren ? <Building2 size={14} /> : <Users size={14} />}
         </span>
 
         {/* Name */}
         <span className={`flex-1 text-sm min-w-0 truncate ml-1
-          ${isUser ? "text-primary font-medium" : depth <= 1 ? "text-slate-800 font-semibold" : "text-slate-700"}`}>
+          ${isUser ? "text-text/70 font-medium" : depth <= 1 ? "text-text font-semibold" : "text-text/80"}`}>
           {node.fullName || node.id}
         </span>
 

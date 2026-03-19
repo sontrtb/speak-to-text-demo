@@ -1,10 +1,10 @@
 import type { IFilesCommon } from "@/apis/meeting";
 import FileItemMeetingMinutes from "./file-item-meeting-minutes";
 import { Button } from "@/components/ui/button";
-import { FileText, Bell, ClipboardList, FileSignature } from "lucide-react";
+import { Bell, ClipboardList, FileSignature } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { useMeeting } from "../../providers/metting-provider";
-import { exportSummaryMeeting, generateBienBanLamViec, generatePhieuGiaoViec, thongBaoKetLuan } from "@/apis/meeting-minutes";
+import { generateBienBanLamViec, generatePhieuGiaoViec, thongBaoKetLuan } from "@/apis/meeting-minutes";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface IListFilesMeetingMinutes {
@@ -17,11 +17,6 @@ function ListFilesMeetingMinutes(props: IListFilesMeetingMinutes) {
     const { setFileSelected, listFilesCommon, onRefech } = props
 
     const { meeting } = useMeeting()
-
-    const exportSummaryMeetingMutation = useMutation({
-        mutationFn: exportSummaryMeeting,
-        onSuccess: onRefech
-    })
 
     const thongBaoKetLuanMutation = useMutation({
         mutationFn: thongBaoKetLuan,
@@ -41,16 +36,6 @@ function ListFilesMeetingMinutes(props: IListFilesMeetingMinutes) {
     return (
         <div>
             <div className="flex gap-4 mb-4">
-                <Button
-                    className="flex-1"
-                    onClick={() => {
-                        exportSummaryMeetingMutation.mutate(meeting.id)
-                    }}
-                    isLoading={exportSummaryMeetingMutation.isPending}
-                >
-                    <FileText />
-                    Xuất biên bản cuộc họp
-                </Button>
                 <Button
                     className="flex-1"
                     onClick={() => {

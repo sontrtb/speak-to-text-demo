@@ -97,43 +97,8 @@ function drawTable(
     ctx.restore();
 }
 
-function getNearestTableRotationDeg(chair: IRoomItem, tables: IRoomItem[]): number {
-    if (tables.length === 0) return n(chair.rotation ?? 0);
-
-    const cw = n(chair.width);
-    const ch = n((chair as unknown as { height?: number | string }).height ?? chair.width);
-    const cx = n(chair.x) + cw / 2;
-    const cy = n(chair.y) + ch / 2;
-
-    let nearest = tables[0];
-    let bestDist = Number.POSITIVE_INFINITY;
-
-    for (const t of tables) {
-        const tw = n(t.width);
-        const th = n(t.height);
-        const tx = n(t.x) + tw / 2;
-        const ty = n(t.y) + th / 2;
-
-        const dx = tx - cx;
-        const dy = ty - cy;
-        const d2 = dx * dx + dy * dy;
-        if (d2 < bestDist) {
-            bestDist = d2;
-            nearest = t;
-        }
-    }
-
-    const tw = n(nearest.width);
-    const th = n(nearest.height);
-    const tx = n(nearest.x) + tw / 2;
-    const ty = n(nearest.y) + th / 2;
-
-    const dx = tx - cx;
-    const dy = ty - cy;
-    const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
-
-    // Icon ghế hiện tại đang hướng "lên trên" (trục -Y). Cần xoay để hướng vào vector tới bàn.
-    return angleDeg + 90;
+function getChairRotationDeg(chair: IRoomItem): number {
+    return n(chair.rotation ?? 0);
 }
 
 function drawRoom(
@@ -213,12 +178,11 @@ export default function RoomLayout(props: RoomLayoutProps) {
     }, [room, scaleClamped]);
 
     const chairs = room?.items?.filter(i => i.type === "chair") ?? [];
-    const tables = room?.items?.filter(i => i.type === "table") ?? [];
     const canvasWidth = room ? n(room.width) * scaleClamped : 0;
     const canvasHeight = room ? n(room.height) * scaleClamped : 0;
 
     const renderChair = (chair: IRoomItem) => {
-        const rotationDeg = getNearestTableRotationDeg(chair, tables);
+        const rotationDeg = getChairRotationDeg(chair);
         if (type === "create-room") {
             return <ChairFormUi item={chair} scale={scaleClamped} rotationDeg={rotationDeg} />
         } else if (type === "view-user") {

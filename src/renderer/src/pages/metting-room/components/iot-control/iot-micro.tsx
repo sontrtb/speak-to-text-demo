@@ -3,6 +3,7 @@ import useVadSpeakToText from "@/hooks/use-vad-speak-to-text";
 import { useMutation } from "@tanstack/react-query";
 import { Mic } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { useMeeting } from "../../providers/metting-provider";
 
 interface IotMicroProps {
@@ -40,18 +41,22 @@ function IotMicro({ onCommand }: IotMicroProps) {
         })
     }, [text])
 
-    return (
-        <div className="fixed z-60 bottom-10 right-10 flex flex-col items-center gap-1">
+    const microUI = (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center pointer-events-none">
             <div className="relative flex items-center justify-center">
-                <span className="absolute inline-flex h-20 w-20 rounded-full bg-red-400/40 animate-ping" style={{ animationDuration: "1.5s" }} />
-                <span className="absolute inline-flex h-20 w-20 rounded-full bg-red-500/30 animate-ping" style={{ animationDuration: "1.5s", animationDelay: "0.5s" }} />
-                <span className="absolute inline-flex h-20 w-20 rounded-full bg-red-400/20 animate-ping" style={{ animationDuration: "1.5s", animationDelay: "1s" }} />
-                <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-xl border-2 border-red-200 ring-4 ring-red-100/50">
-                    <Mic size={44} className="text-red-500 drop-shadow-sm" />
+                <span className="absolute inline-flex h-52 w-52 rounded-full bg-red-400/40 animate-ping" style={{ animationDuration: "1.7s" }} />
+                <span className="absolute inline-flex h-52 w-52 rounded-full bg-red-500/30 animate-ping" style={{ animationDuration: "1.7s", animationDelay: "0.55s" }} />
+                <span className="absolute inline-flex h-52 w-52 rounded-full bg-red-400/20 animate-ping" style={{ animationDuration: "1.7s", animationDelay: "1.1s" }} />
+                <div className="relative flex h-44 w-44 items-center justify-center rounded-full bg-card shadow-xl border-2 border-red-200 ring-6 ring-red-100/60">
+                    <Mic size={96} className="text-red-500 drop-shadow-sm" />
                 </div>
             </div>
         </div>
     )
+
+    if (typeof document === "undefined") return null
+
+    return createPortal(microUI, document.body)
 }
 
 export default IotMicro

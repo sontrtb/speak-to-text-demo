@@ -208,10 +208,10 @@ function MeetingToolBar(props: MeetingToolBarProps) {
     ]
 
     const actions = [
-        {
-            icon: Clipboard,
-            onClick: () => { }
-        },
+        // {
+        //     icon: Clipboard,
+        //     onClick: () => { }
+        // },
         {
             icon: UsersRound,
             isHidden: !isMainMember,

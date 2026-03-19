@@ -157,65 +157,67 @@ function IotControl() {
     }
 
     return (
-        <Drawer direction="left" open={drawerOpen} onOpenChange={setDrawerOpen}>
-            {
-                isMainMember &&
-                <DrawerTrigger>
-                    <div className="fixed z-30 bottom-30 left-0 bg-card rounded-r-xl border">
-                        <button className="p-2">
-                            <Settings className="text-white"/>
-                        </button>
-                    </div>
-                </DrawerTrigger>
-            }
+        <>
+            <Drawer direction="left" open={drawerOpen} onOpenChange={setDrawerOpen}>
+                {
+                    isMainMember &&
+                    <DrawerTrigger>
+                        <div className="fixed z-30 bottom-30 left-0 bg-card rounded-r-xl border">
+                            <button className="p-2">
+                                <Settings className="text-white" />
+                            </button>
+                        </div>
+                    </DrawerTrigger>
+                }
 
-            {drawerOpen && (
-                <IotMicro onCommand={handleVoiceCommand} />
-            )}
+                <DrawerContent>
+                    <div className="mt-4 flex justify-center">
+                        <Card className="bg-white">
+                            <CardHeader>
+                                <p className="font-semibold text-xl">Điều khiển thiết bị IOT</p>
+                                <p>Quản lý thiết bị trong phòng họp</p>
+                            </CardHeader>
 
-            <DrawerContent>
-                <div className="mt-4 flex justify-center">
-                    <Card className="bg-white">
-                        <CardHeader>
-                            <p className="font-semibold text-xl">Điều khiển thiết bị IOT</p>
-                            <p>Quản lý thiết bị trong phòng họp</p>
-                        </CardHeader>
-
-                        <CardContent className="p-0">
-                            <div className="p-4 bg-linear-to-br from-blue-50 to-indigo-50 border-b border-gray-200 flex gap-4">
-                                {
-                                    infor.map((e, index) => (
-                                        <div key={index} className={cn("bg-white rounded-lg p-3 border w-[140px]", e.border)}>
-                                            <div className="flex items-center gap-2 mb-1">
-                                                <e.icon size={14} className={e.color} />
-                                                <span className="text-xs text-gray-600">{e.name}</span>
+                            <CardContent className="p-0">
+                                <div className="p-4 bg-linear-to-br from-blue-50 to-indigo-50 border-b border-gray-200 flex gap-4">
+                                    {
+                                        infor.map((e, index) => (
+                                            <div key={index} className={cn("bg-white rounded-lg p-3 border w-[140px]", e.border)}>
+                                                <div className="flex items-center gap-2 mb-1">
+                                                    <e.icon size={14} className={e.color} />
+                                                    <span className="text-xs text-gray-600">{e.name}</span>
+                                                </div>
+                                                <div className={cn("text-xl font-bold", e.color)}>{e.value}</div>
                                             </div>
-                                            <div className={cn("text-xl font-bold", e.color)}>{e.value}</div>
-                                        </div>
-                                    ))
-                                }
-                            </div>
+                                        ))
+                                    }
+                                </div>
 
-                            <div className="m-4 h-[calc(100vh-280px)] overflow-scroll hide-scrollbar">
-                                {
-                                    iotControls.map((item, index) => (
-                                        <IotItemControl
-                                            key={index}
-                                            {...item}
-                                            onStatusChange={(status) => updateItemStatus(index, status)}
-                                            onValueChange={(value) => updateItemValue(index, value)}
-                                        />
-                                    ))
-                                }
-                            </div>
+                                <div className="m-4 h-[calc(100vh-280px)] overflow-scroll hide-scrollbar">
+                                    {
+                                        iotControls.map((item, index) => (
+                                            <IotItemControl
+                                                key={index}
+                                                {...item}
+                                                onStatusChange={(status) => updateItemStatus(index, status)}
+                                                onValueChange={(value) => updateItemValue(index, value)}
+                                            />
+                                        ))
+                                    }
+                                </div>
 
-                        </CardContent>
-                    </Card>
-                </div>
-            </DrawerContent>
-        </Drawer>
+                            </CardContent>
+                        </Card>
+                    </div>
+                </DrawerContent>
+            </Drawer>
 
-
+            {
+                drawerOpen && (
+                    <IotMicro onCommand={handleVoiceCommand} />
+                )
+            }
+        </>
     )
 }
 
