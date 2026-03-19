@@ -1,9 +1,9 @@
 import BackgroundAuth from "@/components/background-auth";
 import logoBca from "@/assets/logo_bca.png";
-import { Button } from "@/components/ui/button";
+// import { Button } from "@/components/ui/button";
 import { useUserStore } from "@/stores/useUserStore";
-import { Link, useNavigate } from "react-router-dom";
-import { Shield, Video, Calendar, Users } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+// import { Shield, Video, Calendar, Users } from "lucide-react";
 
 function HomePage() {
     const { user } = useUserStore()

@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
-import { Lightbulb, Power, Projector, Settings, Speaker, Thermometer, Wifi, Wind } from "lucide-react"
+import { Lightbulb, Power, Projector, Settings, Speaker, Thermometer, Wind } from "lucide-react"
 import {
     Drawer,
     DrawerContent,

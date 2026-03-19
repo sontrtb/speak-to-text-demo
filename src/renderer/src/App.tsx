@@ -11,7 +11,7 @@ import MettingRoom from '@/pages/metting-room'
 import AuthenticatedLayout from '@/layouts/authenticated-layout'
 import SidebarLayout from '@/layouts/sidebar-layout'
 import { VirtualKeyboardProvider } from '@/providers/virtual-keyboard-provider'
-import bgMeetingRoom from '@/assets/img/bg_meeting_room_3.jpg'
+// import bgMeetingRoom from '@/assets/img/bg_meeting_room_3.jpg'
 
 import '@excalidraw/excalidraw/index.css'
 import 'react-simple-keyboard/build/css/index.css';

@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import Title from "@/components/ui/title"
-import { Link, Video } from "lucide-react"
+// import { Link, Video } from "lucide-react"
 import MyMeeting from "./components/my-meeting"
 import CalendarMeeting from "./components/calendar-meeting"
 import { DateProvider } from "./providers/date-select-provider"
@@ -19,13 +19,13 @@ function DashboardPage() {
     const [openCreateMeet, setOpenCreateMeet] = useState(false)
     const [openJoinMeet, setOpenJoinMeet] = useState(false)
 
-    const createRoom = () => {
-        setOpenCreateMeet(true)
-    }
+    // const createRoom = () => {
+    //     setOpenCreateMeet(true)
+    // }
 
-    const joinRoom = () => {
-        setOpenJoinMeet(true)
-    }
+    // const joinRoom = () => {
+    //     setOpenJoinMeet(true)
+    // }
 
     return (
         <DateProvider>

@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/tooltip"
 import useUserSelectRoomLayout from "@/stores/use-user-select-room-layout";
 
-import { Mic, MicOff, Video, VideoOff } from "lucide-react";
+import { Mic, MicOff } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { controlParticipantState, ESyncParticipantStateAction } from "@/apis/meeting";
 import { useMeeting } from "@/pages/metting-room/providers/metting-provider";

@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 // import { FileText } from "lucide-react"
-import { useMeeting } from "../../providers/metting-provider"
+// import { useMeeting } from "../../providers/metting-provider"
 import { ETypeFilesCommon, saveVoiceToText } from "@/apis/meeting"
 import type { IFilesCommon } from "@/apis/meeting";
 import { useState } from "react"
@@ -18,7 +18,7 @@ interface IViewFileMeetingMinutes {
 function ViewFileMeetingMinutes(props: IViewFileMeetingMinutes) {
     const { fileSelected, reload } = props
 
-    const { meeting } = useMeeting()
+    // const { meeting } = useMeeting()
 
     const [voiceToText, setVoiceToText] = useState<string>(fileSelected?.voiceToText ?? "")
 

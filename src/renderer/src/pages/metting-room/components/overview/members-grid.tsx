@@ -1,4 +1,4 @@
-import { Mic, MicOff, Video, VideoOff } from "lucide-react";
+import { Mic, MicOff } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { controlParticipantState, ESyncParticipantStateAction } from "@/apis/meeting";
 import { useMeeting } from "../../providers/metting-provider";
