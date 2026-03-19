@@ -85,22 +85,22 @@ function IotControl() {
             name: "Nhiệt độ",
             value: `${iotControls[1].value}°C`,
             icon: Thermometer,
-            color: "text-blue-600",
+            color: "text-primary",
             border: "border-blue-200"
         },
-        {
-            name: "Kết nối",
-            value: "Tốt",
-            icon: Wifi,
-            color: "text-green-600",
-            border: "border-green-200"
-        },
+        // {
+        //     name: "Kết nối",
+        //     value: "Tốt",
+        //     icon: Wifi,
+        //     color: "text-primary",
+        //     border: "border-blue-200"
+        // },
         {
             name: "Thiết bị",
             value: "4/4",
             icon: Power,
-            color: "text-violet-600",
-            border: "border-violet-200"
+            color: "text-primary",
+            border: "border-blue-200"
         }
     ]
 
@@ -163,7 +163,7 @@ function IotControl() {
                 <DrawerTrigger>
                     <div className="fixed z-30 bottom-30 left-0 bg-card rounded-r-xl border">
                         <button className="p-2">
-                            <Settings />
+                            <Settings className="text-white"/>
                         </button>
                     </div>
                 </DrawerTrigger>
@@ -175,7 +175,7 @@ function IotControl() {
 
             <DrawerContent>
                 <div className="mt-4 flex justify-center">
-                    <Card>
+                    <Card className="bg-white">
                         <CardHeader>
                             <p className="font-semibold text-xl">Điều khiển thiết bị IOT</p>
                             <p>Quản lý thiết bị trong phòng họp</p>
@@ -185,7 +185,7 @@ function IotControl() {
                             <div className="p-4 bg-linear-to-br from-blue-50 to-indigo-50 border-b border-gray-200 flex gap-4">
                                 {
                                     infor.map((e, index) => (
-                                        <div key={index} className={cn("bg-white rounded-lg p-3 border flex-1", e.border)}>
+                                        <div key={index} className={cn("bg-white rounded-lg p-3 border w-[140px]", e.border)}>
                                             <div className="flex items-center gap-2 mb-1">
                                                 <e.icon size={14} className={e.color} />
                                                 <span className="text-xs text-gray-600">{e.name}</span>

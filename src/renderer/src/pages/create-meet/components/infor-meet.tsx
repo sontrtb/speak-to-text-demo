@@ -30,7 +30,7 @@ function InforMeet({ form }: { form: UseFormReturn<ICreateRoomForm> }) {
     })
 
     return (
-        <Card className="h-[calc(100vh-200px)]">
+        <Card className="h-[calc(100vh-216px)]">
             <CardContent className="grid grid-cols-2 gap-8">
                 <FieldGroup>
                     <Field>

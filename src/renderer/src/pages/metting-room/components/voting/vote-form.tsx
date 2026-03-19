@@ -52,15 +52,15 @@ function VoteForm(props: IVoteForm) {
             </DialogHeader>
             <FieldGroup className="mt-4">
                 <Field>
-                    <Label>Tiêu đề biểu quyết</Label>
+                    <Label className="text-black">Tiêu đề biểu quyết</Label>
                     <Input {...register("name")} />
                 </Field>
                 <Field>
-                    <Label>Mô tả chi tiết</Label>
+                    <Label className="text-black">Mô tả chi tiết</Label>
                     <Textarea  {...register("notes")} />
                 </Field>
                 <Field>
-                    <Label>Thời gian biểu quyết (phút)</Label>
+                    <Label className="text-black">Thời gian biểu quyết (phút)</Label>
                     <Input type="number" {...register("time")} />
                 </Field>
 
@@ -69,7 +69,7 @@ function VoteForm(props: IVoteForm) {
                     control={control}
                     render={({ field }) => (
                         <Field>
-                            <Label>File</Label>
+                            <Label className="text-black">File</Label>
                             <InputFile
                                 defaultValue={field.value as IFile[]}
                                 disabled={field.disabled}

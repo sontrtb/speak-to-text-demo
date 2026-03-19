@@ -21,7 +21,7 @@ function IotItemControl(props: IIotItemControl) {
     const { name, status, unit, valueMax, valueMin, value, icon, unitText, onStatusChange, onValueChange } = props
 
     return (
-        <Card className="shadow-none mb-4">
+        <Card className="shadow-none mb-4 bg-white">
             <CardContent>
                 <div className="flex items-center justify-between">
                     <div className="flex gap-4 items-center">

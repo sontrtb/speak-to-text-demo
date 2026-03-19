@@ -23,7 +23,7 @@ function ButtonTool(props: IButtonTool) {
             className={
                 cn(
                     "w-12 h-12 rounded-full flex items-center justify-center transition-colors text-white",
-                    isOn ? "bg-primary hover:bg-red-400" : "bg-white/30 hover:bg-gray-700",
+                    "bg-white/30 hover:bg-gray-700",
                     isHidden && "hidden"
                 )
             }>

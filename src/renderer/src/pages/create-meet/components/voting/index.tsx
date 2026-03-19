@@ -24,7 +24,7 @@ function Voting() {
     }
 
     return (
-        <Card className="h-[calc(100vh-200px)]">
+        <Card className="h-[calc(100vh-216px)]">
             <CardHeader className="flex justify-end">
                 <Button
                     type="button"

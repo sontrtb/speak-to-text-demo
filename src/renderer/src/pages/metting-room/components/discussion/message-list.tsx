@@ -23,7 +23,7 @@ function MessageList(props: IMessageList) {
   return (
     <div className={cn(
       "w-full overflow-scroll hide-scrollbar",
-      isMini ? "h-[calc(75vh-380px)] space-y-3" : "h-[calc(100vh-270px)] space-y-6"
+      isMini ? "h-[calc(65vh-320px)] space-y-3" : "h-[calc(100vh-270px)] space-y-6"
     )}>
       {messages.map((msg) => {
         const isMe = msg.user?.userName === user?.accountInfo.userName

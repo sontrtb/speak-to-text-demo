@@ -43,7 +43,7 @@ function MyMeeting() {
     
     return (
         <div className="mt-4">
-            <p className="font-semibold pb-2">Cuộc họp của tôi</p>
+            <p className="font-semibold pb-2 text-text">Cuộc họp của tôi</p>
 
             <Tabs defaultValue="live">
                 <TabsList>

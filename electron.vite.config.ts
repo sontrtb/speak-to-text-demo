@@ -26,11 +26,13 @@ export default defineConfig({
     ],
 
     server: {
-      allowedHosts: ["smr.candycrushsaga.io"]
+      host: true,
+      allowedHosts: ["all"]
     },
 
     preview: {
-      allowedHosts: ["smr.candycrushsaga.io"]
+      host: true,
+      allowedHosts: ["all"]
     }
   }
 })

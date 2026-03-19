@@ -49,7 +49,7 @@ function MembersGrid() {
                         className={`${members.length === 1 ? "h-full" : "aspect-square"} rounded-xl overflow-hidden hide-scrollbar`}
                     >
                         <div
-                            className="relative w-full h-full bg-cover bg-center"
+                            className="relative w-full h-full bg-contain bg-center bg-no-repeat bg-gray-200"
                             style={{
                                 backgroundImage: `url(${AVATAR_PLACEHOLDER})`,
                             }}

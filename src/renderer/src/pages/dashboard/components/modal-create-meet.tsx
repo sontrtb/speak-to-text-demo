@@ -58,7 +58,7 @@ function ModalCreateMeet(props: IModalCreateMeet) {
                 <form onSubmit={handleSubmit(onSubmit)}>
                     <FieldGroup>
                         <Field>
-                            <FieldLabel htmlFor="name">Tên cuộc họp</FieldLabel>
+                            <FieldLabel htmlFor="name" className="text-black">Tên cuộc họp</FieldLabel>
                             <Input
                                 placeholder="Tên cuộc họp"
                                 {...register("name")}

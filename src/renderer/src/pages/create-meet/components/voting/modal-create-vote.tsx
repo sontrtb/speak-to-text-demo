@@ -55,7 +55,7 @@ function ModalCreateVote(props: IModalCreateVote) {
                 </DialogHeader>
                 <FieldGroup className="mt-4">
                     <Field>
-                        <Label>Tiêu đề biểu quyết</Label>
+                        <Label className="text-black">Tiêu đề biểu quyết</Label>
                         <Input {...register("name")} />
                     </Field>
                     <Field>
@@ -63,11 +63,11 @@ function ModalCreateVote(props: IModalCreateVote) {
                         <Textarea {...register("notes")} />
                     </Field>
                     <Field>
-                        <Label>Thời gian biểu quyết (phút)</Label>
+                        <Label className="text-black">Thời gian biểu quyết (phút)</Label>
                         <Input type="number" {...register("time")} />
                     </Field>
                     <Field>
-                        <Label>File</Label>
+                        <Label className="text-black">File</Label>
                         <Controller
                             name="files"
                             control={control}

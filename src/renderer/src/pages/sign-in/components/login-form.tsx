@@ -121,7 +121,7 @@ function LoginForm() {
         <form onSubmit={handleSubmit(onSubmit)} className="w-md mt-4 pb-8">
             <FieldGroup>
                 <Field>
-                    <FieldLabel>Tên đăng nhập</FieldLabel>
+                    <FieldLabel className="text-black">Tên đăng nhập</FieldLabel>
                     <Input
                         placeholder="Nhập tên đăng nhập"
                         {...register("username")}
@@ -129,7 +129,7 @@ function LoginForm() {
                 </Field>
 
                 <Field>
-                    <FieldLabel>Mật khẩu</FieldLabel>
+                    <FieldLabel className="text-black">Mật khẩu</FieldLabel>
                     <InputPassword
                         type="password"
                         {...register("password")}

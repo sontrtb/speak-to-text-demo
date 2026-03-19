@@ -16,6 +16,7 @@ import { errorToast, successToast } from "@/lib/toast"
 import { useMutation } from "@tanstack/react-query"
 import { createRoom } from "@/apis/room"
 import { useNavigate } from "react-router-dom"
+import { Card, CardContent } from "@/components/ui/card"
 
 function CreateMeet() {
     const navigate = useNavigate()
@@ -40,19 +41,19 @@ function CreateMeet() {
 
     const validationData = (data: ICreateRoomForm) => {
         const isChuTri = data.personal?.find(d => d.isChuTri)
-        if(!isChuTri) {
+        if (!isChuTri) {
             errorToast("Vui lòng chọn người chủ trì")
             return false
         }
 
         const isRoom = data.roomId
-        if(!isRoom) {
+        if (!isRoom) {
             errorToast("Vui lòng chọn phòng")
             return false
         }
 
         const isName = data.name && data.name.length > 0
-        if(!isName) {
+        if (!isName) {
             errorToast("Vui lòng nhập tên cuộc họp")
             return false
         }
@@ -61,55 +62,59 @@ function CreateMeet() {
     }
 
     const onSubmit: SubmitHandler<ICreateRoomForm> = (data) => {
-        if(!validationData(data)) return;    
+        if (!validationData(data)) return;
         createRoomMutation.mutate(data)
     }
 
     return (
         <FormProvider {...form}>
-            <form className="p-4" onSubmit={form.handleSubmit(onSubmit)}>
-                <Title>Tạo cuộc họp mới</Title>
+            <Card>
+                <CardContent>
+                    <form className="p-4" onSubmit={form.handleSubmit(onSubmit)}>
+                        <Title>Tạo cuộc họp mới</Title>
 
-                <Separator className="my-4" />
+                        <Separator className="my-4" />
 
-                <Tabs defaultValue="infor">
-                    <TabsList>
-                        <TabsTrigger value="infor">
-                            <Info />
-                            Thông tin cuộc họp
-                        </TabsTrigger>
-                        <TabsTrigger value="members">
-                            <Users />
-                            Thành viên
-                        </TabsTrigger>
-                        <TabsTrigger value="voting">
-                            <Vote />
-                            Biểu quyết
-                        </TabsTrigger>
-                        <TabsTrigger value="room-map">
-                            <LayoutDashboard />
-                            Sơ đồ phòng họp
-                        </TabsTrigger>
-                    </TabsList>
+                        <Tabs defaultValue="infor">
+                            <TabsList>
+                                <TabsTrigger value="infor">
+                                    <Info />
+                                    Thông tin cuộc họp
+                                </TabsTrigger>
+                                <TabsTrigger value="members">
+                                    <Users />
+                                    Thành viên
+                                </TabsTrigger>
+                                <TabsTrigger value="voting">
+                                    <Vote />
+                                    Biểu quyết
+                                </TabsTrigger>
+                                <TabsTrigger value="room-map">
+                                    <LayoutDashboard />
+                                    Sơ đồ phòng họp
+                                </TabsTrigger>
+                            </TabsList>
 
-                    <TabsContent value="infor" forceMount className="data-[state=inactive]:hidden">
-                        <InforMeet form={form as any} />
-                    </TabsContent>
-                    <TabsContent value="members" forceMount className="data-[state=inactive]:hidden">
-                        <Members form={form as any} />
-                    </TabsContent>
-                    <TabsContent value="voting" forceMount className="data-[state=inactive]:hidden">
-                        <Voting />
-                    </TabsContent>
-                    <TabsContent value="room-map" forceMount className="data-[state=inactive]:hidden">
-                        <RoomMap form={form as any} />
-                    </TabsContent>
-                </Tabs>
+                            <TabsContent value="infor" forceMount className="data-[state=inactive]:hidden">
+                                <InforMeet form={form as any} />
+                            </TabsContent>
+                            <TabsContent value="members" forceMount className="data-[state=inactive]:hidden">
+                                <Members form={form as any} />
+                            </TabsContent>
+                            <TabsContent value="voting" forceMount className="data-[state=inactive]:hidden">
+                                <Voting />
+                            </TabsContent>
+                            <TabsContent value="room-map" forceMount className="data-[state=inactive]:hidden">
+                                <RoomMap form={form as any} />
+                            </TabsContent>
+                        </Tabs>
 
-                <Button className="mt-4 float-right" type="submit">
-                    + Tạo cuộc họp
-                </Button>
-            </form>
+                        <Button className="mt-4 float-right" type="submit">
+                            + Tạo cuộc họp
+                        </Button>
+                    </form>
+                </CardContent>
+            </Card>
         </FormProvider>
     )
 }

@@ -6,7 +6,7 @@ function Title(props: ITitleProps) {
     const { children } = props
 
     return (
-        <h1 className="text-xl">{children}</h1>
+        <h1 className="text-xl text-text">{children}</h1>
     )
 }
 

@@ -11,7 +11,7 @@ import ButtonTool from "../button-tool";
 import useUserSelectRoomLayout from "@/stores/use-user-select-room-layout";
 import { cn } from "@/lib/utils";
 
-function ListUserControl() {
+function ListUserControl({isMini}: {isMini: boolean}) {
     const { meeting } = useMeeting()
 
     const { members, isMainMember } = useUserMeeting()
@@ -94,7 +94,7 @@ function ListUserControl() {
                         </div>
 
                         <div className="flex-1 min-w-0">
-                            <p className="font-medium truncate text-white">{member.fullName}</p>
+                            <p className={cn("font-medium truncate text-white", !isMini && "text-black")}>{member.fullName}</p>
                             {
                                 member.isChuTri &&
                                 <Badge className=" pr-3">Chủ trì</Badge>

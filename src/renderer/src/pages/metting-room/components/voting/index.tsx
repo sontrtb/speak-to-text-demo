@@ -43,15 +43,15 @@ function Voting() {
                     <div className="flex gap-4">
                         <div className="flex-1 bg-linear-to-br from-blue-50 to-blue-100 rounded-lg p-3 border border-blue-200">
                             <p className="text-2xl font-bold text-blue-900">{meetingVoteList?.length}</p>
-                            <p className="text-xs text-blue-700">Tổng số</p>
+                            <p className="text-xs text-blue-900">Tổng số</p>
                         </div>
                         <div className="flex-1 bg-linear-to-br from-green-50 to-green-100 rounded-lg p-3 border border-green-200">
                             <p className="text-2xl font-bold text-green-900">{countMeeting.done}</p>
-                            <p className="text-xs text-green-700">Đã BQ</p>
+                            <p className="text-xs text-green-900">Đã BQ</p>
                         </div>
                         <div className="flex-1 bg-linear-to-br from-orange-50 to-orange-100 rounded-lg p-3 border border-orange-200">
                             <p className="text-2xl font-bold text-orange-900">{countMeeting.notYet}</p>
-                            <p className="text-xs text-orange-700">Chưa BQ</p>
+                            <p className="text-xs text-orange-900">Chưa BQ</p>
                         </div>
                     </div>
 

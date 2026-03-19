@@ -46,7 +46,7 @@ function CalendarMeeting() {
                 }}
             />
 
-            <p className="font-semibold my-4">Lịch sắp tới</p>
+            <p className="font-semibold my-4 text-text">Lịch sắp tới</p>
 
             <div className="h-[calc(100vh-470px)] overflow-y-auto hide-scrollbar">
                 {
