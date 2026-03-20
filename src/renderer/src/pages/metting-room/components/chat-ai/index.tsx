@@ -4,11 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import { useMutation } from "@tanstack/react-query";
-import { askAi } from "@/apis/ai";
 import iconAI from "@/assets/gif/chat_bot.gif"
 import VoiceButton from "./voice-button";
 import { markdown } from "markdown"
+import useSendMessage, { EStatusSendMessage } from "@/hooks/use-send-message";
 
 type Message = {
     id: number;
@@ -29,6 +28,37 @@ function ChatAI() {
 
     const [message, setMessage] = useState("")
     const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
+
+    const typingAiMessageIdRef = useRef<number | null>(null)
+    const { sendMessage, statusSendMessage } = useSendMessage({
+        onTyping: (messText) => {
+            const currentId = typingAiMessageIdRef.current
+            if (currentId == null) {
+                const newId = new Date().getTime()
+                typingAiMessageIdRef.current = newId
+                setMessages((prev) => [...prev, { id: newId, role: "ai", text: messText }])
+                return
+            }
+
+            setMessages((prev) =>
+                prev.map((m) => (m.id === currentId ? { ...m, text: messText } : m))
+            )
+        },
+        onDoneTyping: (mess) => {
+            const currentId = typingAiMessageIdRef.current
+            if (currentId == null) {
+                const newId = new Date().getTime()
+                setMessages((prev) => [...prev, { id: newId, role: "ai", text: mess.message }])
+                typingAiMessageIdRef.current = null
+                return
+            }
+
+            setMessages((prev) =>
+                prev.map((m) => (m.id === currentId ? { ...m, text: mess.message } : m))
+            )
+            typingAiMessageIdRef.current = null
+        },
+    })
 
     // --- Drag logic dùng useRef để tránh stale closure ---
     const containerRef = useRef<HTMLDivElement>(null);
@@ -109,28 +139,19 @@ function ChatAI() {
 
     const { x, y } = positionRef.current;
 
-    // Gửi tin nhắn
-    const askAiMutation = useMutation({
-        mutationFn: askAi,
-        onSuccess: (res) => {
-            const newMessage: Message = {
-                id: new Date().getTime(),
-                role: "ai",
-                text: res.answer
-            }
-            setMessages(pre => [...pre, newMessage])
-        }
-    })
     const onSend = () => {
         const textToSend = (inputRef.current?.value ?? message).trim()
         if (!textToSend) return
+
+        typingAiMessageIdRef.current = null
+
         const newMessage: Message = {
             id: new Date().getTime(),
             role: "user",
             text: textToSend
         }
         setMessages(pre => [...pre, newMessage])
-        askAiMutation.mutate({ question: textToSend })
+        sendMessage({ message: textToSend })
         setMessage("")
         if (inputRef.current) inputRef.current.value = ""
     }
@@ -186,7 +207,7 @@ function ChatAI() {
                                             <Bot className="size-6 text-primary" />
                                         </div>
                                         <div
-                                            className="rounded-2xl rounded-tl-sm bg-muted px-3 py-2 text-sm leading-relaxed"
+                                            className="rounded-2xl rounded-tl-sm bg-card/30 px-3 py-2 text-sm leading-relaxed"
                                             dangerouslySetInnerHTML={{
                                                 __html: markdown.toHTML(msg.text)
                                             }}
@@ -212,7 +233,7 @@ function ChatAI() {
                     >
                         <Input
                             ref={inputRef}
-                            className="h-11 rounded-full bg-muted border-0 focus-visible:ring-1 text-black"
+                            className="h-11 rounded-full bg-card/30 border-0 focus-visible:ring-1 text-black placeholder:text-gray-500"
                             placeholder="Nhập câu hỏi của bạn..."
                             value={message}
                             onChange={e => setMessage(e.target.value)}
@@ -225,13 +246,21 @@ function ChatAI() {
                             }}
                         />
                         <Button
-                            isLoading={askAiMutation.isPending}
+                            // isLoading={askAiMutation.isPending}
                             type="button"
                             size="icon"
                             className="size-11 rounded-full shrink-0"
+                            disabled={
+                                statusSendMessage != null &&
+                                statusSendMessage !== EStatusSendMessage.complete
+                            }
                             onClick={onSend}
                         >
-                            {!askAiMutation.isPending && <Send className="size-5" />}
+                            {statusSendMessage === EStatusSendMessage.loading ? (
+                                <span className="size-5 inline-block border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+                            ) : (
+                                <Send className="size-5" />
+                            )}
                         </Button>
                     </div>
                 </div>
