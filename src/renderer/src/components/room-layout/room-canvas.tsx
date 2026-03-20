@@ -3,7 +3,6 @@ import { useRef, useEffect, useState, Fragment } from "react";
 import ChairFormUi from "./chair-form-ui";
 import ChairViewUi from "./chair-view-ui";
 import ChairDeviceIdentificationUi from "./chair-device-identification-ui";
-import { Button } from "../ui/button";
 import Empty from "../ui/empty";
 
 interface RoomLayoutProps {
@@ -18,7 +17,7 @@ const ZOOM_MIN = 0.25;
 const ZOOM_MAX = 3;
 const ZOOM_STEP = 0.1;
 /** Chuẩn chiều cao cho zoom: 100vh − offset (dùng innerHeight khi resize) */
-const ZOOM_VIEWPORT_HEIGHT_OFFSET_PX = 280;
+const ZOOM_VIEWPORT_HEIGHT_OFFSET_PX = 200;
 
 function resolveTableType(style: string, roomTableType: TableType): TableType {
     if (style === "round" || style === "rectangle" || style === "ellipse") {
@@ -226,7 +225,7 @@ export default function RoomLayout(props: RoomLayoutProps) {
     return (
         <div className="relative flex flex-col w-full rounded-lg">
             {/* Thanh zoom: giới hạn theo viewport ngang + chuẩn cao 100vh−300px */}
-            <div className="flex items-center gap-1 shrink-0 p-2">
+            {/* <div className="flex items-center gap-1 shrink-0 p-2">
                 <Button
                     onClick={() => handleZoom(-ZOOM_STEP)}
                     disabled={scaleClamped <= ZOOM_MIN}
@@ -248,7 +247,7 @@ export default function RoomLayout(props: RoomLayoutProps) {
                 >
                     +
                 </Button>
-            </div>
+            </div> */}
             {/* Viewport giới hạn bằng kích thước cha, scroll khi zoom lớn */}
             <div
                 ref={viewportRef}
