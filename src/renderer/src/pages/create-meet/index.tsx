@@ -17,6 +17,7 @@ import { useMutation } from "@tanstack/react-query"
 import { createRoom } from "@/apis/room"
 import { useNavigate } from "react-router-dom"
 import { Card, CardContent } from "@/components/ui/card"
+import moment from "moment"
 
 function CreateMeet() {
     const navigate = useNavigate()
@@ -24,7 +25,6 @@ function CreateMeet() {
     const form = useForm({
         resolver: yupResolver(createRoomSchema),
         defaultValues: {
-            expectedStartTime: new Date(),
             votes: []
         },
     })
@@ -61,7 +61,18 @@ function CreateMeet() {
 
     const onSubmit: SubmitHandler<ICreateRoomForm> = (data) => {
         if (!validationData(data)) return;
-        createRoomMutation.mutate(data)
+
+        const expectedStartTime = data.expectedStartTime ? moment(data.expectedStartTime) : undefined
+
+        const newExpectedStartTime = expectedStartTime ? moment.utc({
+            year: expectedStartTime.year(),
+            month: expectedStartTime.month(),
+            date: expectedStartTime.date(),
+            hour: expectedStartTime.hour(),
+            minute: expectedStartTime.minute(),
+            second: expectedStartTime.second(),
+        }).toDate() : undefined
+        createRoomMutation.mutate({ ...data, expectedStartTime: newExpectedStartTime })
     }
 
     return (

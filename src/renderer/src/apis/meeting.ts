@@ -20,6 +20,7 @@ export interface IMeeting {
 
 export interface IMeetingPerson {
     id: string;
+    avatarFileId: string;
     meetingId: string;
     userName: string;
     fullName: string;

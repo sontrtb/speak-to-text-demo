@@ -20,7 +20,7 @@ function MemberDrag(props: IMemberDrag) {
         <div
             ref={ref}
             className={cn(
-                "border flex items-center gap-4 bg-card cursor-grab hover:bg-gray-50 transition-colors rounded-lg px-6 py-4 mb-4",
+                "border flex items-center gap-4 bg-card cursor-grab hover:bg-card/50 transition-colors rounded-lg px-6 py-4 mb-4",
                 isDragging && "opacity-50"
             )}
         >
@@ -28,7 +28,7 @@ function MemberDrag(props: IMemberDrag) {
                 {getInitials(member.fullName ?? '')}
             </div>
             <div className="flex-1">
-                <h4 className="font-semibold text-gray-900 truncate">{member.fullName}</h4>
+                <h4 className="font-semibold text-text truncate">{member.fullName}</h4>
                 {
                     member.isChuTri &&
                     <Badge className=" pb-1 pr-3">Chủ trì</Badge>

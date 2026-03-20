@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import type { IMeeting } from "@/apis/meeting";
 import Empty from "@/components/ui/empty";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/components/ui/avatar";
+import getInitials from "@/lib/get-initials";
 
 interface IMyMeetingList {
     data: IMeeting[]
@@ -78,20 +79,14 @@ function MyMeetingList(props: IMyMeetingList) {
                                 <div className="flex gap-2 items-center">
                                     <Calendar size={18} />
                                     <p>
-                                        {moment
-                                            .utc(meet.startDate ?? meet.expectedStartTime)
-                                            .local()
-                                            .format("DD/MM/YYYY")}
+                                        {moment(meet.startDate ?? meet.expectedStartTime).format("DD/MM/YYYY")}
                                     </p>
                                 </div>
 
                                 <div className="flex gap-2 items-center">
                                     <Clock size={18} />
                                     <p>
-                                        {moment
-                                            .utc(meet.startDate ?? meet.expectedStartTime)
-                                            .local()
-                                            .format("HH:mm")}
+                                        {moment(meet.startDate ?? meet.expectedStartTime).format("HH:mm")}
                                     </p>
                                 </div>
 
@@ -102,22 +97,21 @@ function MyMeetingList(props: IMyMeetingList) {
                             </CardContent>
                             <CardFooter className="justify-between">
                                 <AvatarGroup>
-                                    <Avatar>
-                                        <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-                                        <AvatarFallback>CN</AvatarFallback>
-                                    </Avatar>
-                                    <Avatar>
-                                        <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-                                        <AvatarFallback>LR</AvatarFallback>
-                                    </Avatar>
-                                    <Avatar>
-                                        <AvatarImage
-                                            src="https://github.com/evilrabbit.png"
-                                            alt="@evilrabbit"
-                                        />
-                                        <AvatarFallback>ER</AvatarFallback>
-                                    </Avatar>
-                                    <AvatarGroupCount>+3</AvatarGroupCount>
+                                    {
+                                        meet.personal.slice(0, 4).map(p => (
+                                            <Avatar>
+                                                <AvatarImage
+                                                    src={`${import.meta.env.VITE_API_URL}/File/Image/${p.avatarFileId}`}
+                                                    alt="@shadcn"
+                                                />
+                                                <AvatarFallback>{getInitials(p.fullName ?? p.userName)}</AvatarFallback>
+                                            </Avatar>
+                                        ))
+                                    }
+                                    {
+                                        !!meet.personal.slice(4).length &&
+                                        <AvatarGroupCount>+{meet.personal.slice(0, 4).length}</AvatarGroupCount>
+                                    }
                                 </AvatarGroup>
                                 <Button
                                     className={cn("", colorButton)}

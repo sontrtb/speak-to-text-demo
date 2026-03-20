@@ -1,4 +1,3 @@
-import { Card, CardContent } from "@/components/ui/card"
 import type { UseFormReturn } from "react-hook-form"
 import type { ICreateRoomForm } from "../../validaton"
 import { useWatch } from "react-hook-form"
@@ -72,11 +71,11 @@ function RoomMap({ form }: { form: UseFormReturn<ICreateRoomForm> }) {
                 form.setValue("roomLayouts", newRoomLayout)
             }}
         >
-            <Card className="h-[calc(100vh-216px)] overflow-hidden">
-                <CardContent className="grid grid-cols-3 gap-8">
-                    <div className="col-span-1">
-                        <h3 className="font-semibold text-text">Danh sách người tham dự</h3>
-                        <Separator className="my-4" />
+            <div className="grid grid-cols-3 gap-8 h-[calc(100vh-216px)] overflow-hidden">
+                <div className="col-span-1">
+                    <h3 className="font-semibold text-text">Danh sách người tham dự</h3>
+                    <Separator className="my-4" />
+                    <div className="h-[calc(100vh-280px)] overflow-scroll hide-scrollbar">
                         {
                             personal?.map(p => (
                                 <MemberDrag
@@ -85,21 +84,21 @@ function RoomMap({ form }: { form: UseFormReturn<ICreateRoomForm> }) {
                                 />
                             ))
                         }
-
-                        {(!personal || personal.length === 0) && <Empty text="Chưa chọn người tham gia"/>}
                     </div>
-                    <div className="col-span-2 flex flex-col min-h-0">
-                        {
-                            roomSelected ?
+
+                    {(!personal || personal.length === 0) && <Empty text="Chưa chọn người tham gia" />}
+                </div>
+                <div className="col-span-2 flex flex-col min-h-0">
+                    {
+                        roomSelected ?
                             <RoomLayout
                                 room={roomSelected}
                                 type="create-room"
                             /> :
-                             <Empty text="Chưa chọn phòng họp"/>
-                        }
-                    </div>
-                </CardContent>
-            </Card>
+                            <Empty text="Chưa chọn phòng họp" />
+                    }
+                </div>
+            </div>
         </DragDropProvider>
     )
 }
