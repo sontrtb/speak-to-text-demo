@@ -2,7 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { cn } from "@/lib/utils";
-import { Calendar, Clock, Users, Video } from "lucide-react"
+import { Calendar, Clock, Video } from "lucide-react"
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
 import type { IMeeting } from "@/apis/meeting";

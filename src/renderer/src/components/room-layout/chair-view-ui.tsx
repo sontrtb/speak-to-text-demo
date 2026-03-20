@@ -8,13 +8,14 @@ import {
 } from "@/components/ui/tooltip"
 import useUserSelectRoomLayout from "@/stores/use-user-select-room-layout";
 
-import { Mic, MicOff } from "lucide-react";
+import { Mic, MicOff, Video, VideoOff } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { controlParticipantState, ESyncParticipantStateAction } from "@/apis/meeting";
 import { useMeeting } from "@/pages/metting-room/providers/metting-provider";
 import { useUserMeeting } from "@/pages/metting-room/providers/user-metting-provider";
-// import getInitials from "@/lib/get-initials";
+import getInitials from "@/lib/get-initials";
 import chairIcon from "@/assets/img/chair-icon.png";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 
 interface ChairViewProps {
     item: IRoomItem;
@@ -51,7 +52,7 @@ function ButtonTool({ isOn, icon: Icon, iconOff: IconOff, onClick, isHidden }: I
 
 function ChairViewUi(props: ChairViewProps) {
     const { item, scale, layoutUser, rotationDeg = 0 } = props;
-    
+
     const { userSelectRoomLayout, setUserSelectRoomLayout, clearUserSelectRoomLayout } = useUserSelectRoomLayout()
 
 
@@ -125,15 +126,22 @@ function ChairViewUi(props: ChairViewProps) {
                             }}
                             draggable={false}
                         />
-
-                        {/* <p className="text-sm font-semibold text-white">{getInitials(userActive.fullName ?? userActive.userName)}</p> */}
                     </div>
                 </TooltipTrigger>
                 <TooltipContent className="p-3">
                     <div className="flex items-center justify-between gap-3">
-                        <p className="text-sm font-semibold">
-                            {userActive.fullName ?? userActive.userName}
-                        </p>
+                        <div className="flex gap-4 items-center">
+                            <Avatar size="lg">
+                                <AvatarImage
+                                    src={`${import.meta.env.VITE_API_URL}/File/Image/${userActive.avatarFileId}`}
+                                    alt="@shadcn"
+                                />
+                                <AvatarFallback>{getInitials(userActive.fullName ?? userActive.userName)}</AvatarFallback>
+                            </Avatar>
+                            <p className="text-lg font-semibold">
+                                {userActive.fullName ?? userActive.userName}
+                            </p>
+                        </div>
 
                         {
                             meeting.status === 1 &&
@@ -144,12 +152,12 @@ function ChairViewUi(props: ChairViewProps) {
                                     iconOff={Mic}
                                     onClick={() => handleToggleMedia(ESyncParticipantStateAction.audio)}
                                 />
-                                {/* <ButtonTool
+                                <ButtonTool
                                     isOn={!memberMediaStatus?.cameraOn}
                                     icon={VideoOff}
                                     iconOff={Video}
                                     onClick={() => handleToggleMedia(ESyncParticipantStateAction.video)}
-                                /> */}
+                                />
                             </div>
                         }
 

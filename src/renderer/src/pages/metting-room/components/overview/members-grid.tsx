@@ -1,4 +1,4 @@
-import { Mic, MicOff } from "lucide-react";
+import { Mic, MicOff, Video, VideoOff } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { controlParticipantState, ESyncParticipantStateAction } from "@/apis/meeting";
 import { useMeeting } from "../../providers/metting-provider";
@@ -9,18 +9,44 @@ import ButtonTool from "../button-tool";
 
 const AVATAR_PLACEHOLDER = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/User_icon_2.svg/250px-User_icon_2.svg.png";
 
+const getGridLayout = (n: number): { cols: number; rows: number } => {
+    if (n <= 0) return { cols: 1, rows: 1 };
+    if (n === 1) return { cols: 1, rows: 1 };
+
+    const containerAspect = 16 / 9;
+    const cellAspect = 16 / 9;
+
+    let bestCols = 1, bestRows = n, bestScore = Infinity;
+
+    for (let cols = 1; cols <= n; cols++) {
+        const rows = Math.ceil(n / cols);
+
+        const cellW = 1 / cols;
+        const cellH = 1 / rows;
+        const scaledCellW = cellW;
+        const scaledCellH = cellH * containerAspect / cellAspect;
+
+        const emptySlots = rows * cols - n;
+        const waste = emptySlots / (rows * cols);
+
+        const ratio = Math.min(scaledCellW, scaledCellH) / Math.max(scaledCellW, scaledCellH);
+        const score = waste * 2 - ratio;
+
+        if (score < bestScore) {
+            bestScore = score;
+            bestCols = cols;
+            bestRows = rows;
+        }
+    }
+
+    return { cols: bestCols, rows: bestRows };
+};
+
 function MembersGrid() {
     const { meeting } = useMeeting();
     const { members, isMainMember } = useUserMeeting();
 
-    const getGridColumns = (count: number) => {
-        if (count <= 0) return 1;
-        if (count === 1) return 1;
-        if (count === 2) return 2;
-        if (count === 3) return 3;
-        if (count === 4) return 4;
-        return 5;
-    };
+    const { cols, rows } = getGridLayout(members.length);
 
     const controlParticipantStateMutation = useMutation({
         mutationFn: controlParticipantState,
@@ -36,22 +62,25 @@ function MembersGrid() {
     };
 
     return (
-        <div className="overflow-y-auto hide-scrollbar h-[calc(100vh-190px)]">
+        <div className="overflow-hidden h-[calc(100vh-190px)]">
             <div
-                className="grid gap-4 h-full"
+                className="grid gap-4 h-full min-h-0"
                 style={{
-                    gridTemplateColumns: `repeat(${getGridColumns(members.length)}, minmax(0, 1fr))`,
+                    gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
+                    gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
                 }}
             >
                 {members.map((member) => (
                     <div
                         key={member.id}
-                        className={`${members.length === 1 ? "h-full" : "aspect-square"} rounded-xl overflow-hidden hide-scrollbar`}
+                        className="rounded-xl overflow-hidden min-h-0 min-w-0"
                     >
                         <div
                             className="relative w-full h-full bg-contain bg-center bg-no-repeat bg-gray-200"
                             style={{
-                                backgroundImage: `url(${AVATAR_PLACEHOLDER})`,
+                                backgroundImage: member.avatarFileId
+                                    ? `url(${import.meta.env.VITE_API_URL}/File/Image/${member.avatarFileId})`
+                                    : `url(${AVATAR_PLACEHOLDER})`,
                             }}
                         >
                             <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent" />
@@ -67,7 +96,7 @@ function MembersGrid() {
                                 </div>
 
                                 <div>
-                                    <p className="font-medium text-white text-sm truncate drop-shadow-md">
+                                    <p className="font-medium text-white text-lg truncate drop-shadow-md">
                                         {member.fullName ?? member.userName}
                                     </p>
                                     {isMainMember && meeting.status === 1 && (
@@ -78,12 +107,12 @@ function MembersGrid() {
                                                 iconOff={Mic}
                                                 onClick={() => toggleControlParticipantState(member, ESyncParticipantStateAction.audio)}
                                             />
-                                            {/* <ButtonTool
+                                            <ButtonTool
                                                 isOn={!member.cameraOn}
                                                 icon={VideoOff}
                                                 iconOff={Video}
                                                 onClick={() => toggleControlParticipantState(member, ESyncParticipantStateAction.video)}
-                                            /> */}
+                                            />
                                         </div>
                                     )}
                                 </div>

@@ -10,8 +10,9 @@ import { Badge } from "@/components/ui/badge";
 import ButtonTool from "../button-tool";
 import useUserSelectRoomLayout from "@/stores/use-user-select-room-layout";
 import { cn } from "@/lib/utils";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-function ListUserControl({isMini}: {isMini: boolean}) {
+function ListUserControl({ isMini }: { isMini: boolean }) {
     const { meeting } = useMeeting()
 
     const { members, isMainMember } = useUserMeeting()
@@ -87,11 +88,15 @@ function ListUserControl({isMini}: {isMini: boolean}) {
                             "flex items-center gap-3 px-2 py-2 rounded-lg transition-colors border",
                             userSelectRoomLayout?.userId === member.id ? "bg-card border-primary/30 border" : "border-transparent"
                         )}
-                        onClick={() => setUserSelectRoomLayout({userId: member.id, userName: member.userName})}
+                        onClick={() => setUserSelectRoomLayout({ userId: member.id, userName: member.userName })}
                     >
-                        <div className="w-10 h-10 bg-primary/90 rounded-full flex items-center justify-center text-white font-bold shadow-md">
-                            {getInitials(member.fullName ?? member.userName)}
-                        </div>
+                        <Avatar size="lg">
+                            <AvatarImage
+                                src={`${import.meta.env.VITE_API_URL}/File/Image/${member.avatarFileId}`}
+                                alt="@shadcn"
+                            />
+                            <AvatarFallback>{getInitials(member.fullName ?? member.userName)}</AvatarFallback>
+                        </Avatar>
 
                         <div className="flex-1 min-w-0">
                             <p className={cn("font-medium truncate text-white", !isMini && "text-black")}>{member.fullName}</p>

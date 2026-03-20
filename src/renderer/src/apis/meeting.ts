@@ -83,6 +83,8 @@ export interface IUserMeeting {
   pId: string;
   meetingId: string | null;
 
+  avatarFileId?: string;
+
   expanded: boolean;
 
   userName: string;

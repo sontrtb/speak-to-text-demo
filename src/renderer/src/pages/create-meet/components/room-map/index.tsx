@@ -72,7 +72,7 @@ function RoomMap({ form }: { form: UseFormReturn<ICreateRoomForm> }) {
                 form.setValue("roomLayouts", newRoomLayout)
             }}
         >
-            <Card className="h-[calc(100vh-216px)]">
+            <Card className="h-[calc(100vh-216px)] overflow-hidden">
                 <CardContent className="grid grid-cols-3 gap-8">
                     <div className="col-span-1">
                         <h3 className="font-semibold text-text">Danh sách người tham dự</h3>

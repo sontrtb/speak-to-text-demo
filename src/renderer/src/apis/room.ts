@@ -39,6 +39,7 @@ export interface ILayoutUser {
   userId: string;
   userName: string;
   roomItemId: string;
+  avatarFileId: string;
 }
 
 const path = {

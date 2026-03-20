@@ -16,7 +16,9 @@ export const n = (v: number | string): number => Number(v);
 
 const ZOOM_MIN = 0.25;
 const ZOOM_MAX = 3;
-const ZOOM_STEP = 0.2;
+const ZOOM_STEP = 0.1;
+/** Chuẩn chiều cao cho zoom: 100vh − offset (dùng innerHeight khi resize) */
+const ZOOM_VIEWPORT_HEIGHT_OFFSET_PX = 280;
 
 function resolveTableType(style: string, roomTableType: TableType): TableType {
     if (style === "round" || style === "rectangle" || style === "ellipse") {
@@ -125,35 +127,57 @@ export default function RoomLayout(props: RoomLayoutProps) {
     const { room, type, layoutUser } = props
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const containerRef = useRef<HTMLDivElement>(null);
+    /** Vùng scroll (flex-1): đo rộng viewport; chiều cao chuẩn zoom = innerHeight − offset */
+    const viewportRef = useRef<HTMLDivElement>(null);
     const [scale, setScale] = useState<number>(1);
-    const [containerWidth, setContainerWidth] = useState<number>(0);
+    const [viewportWidth, setViewportWidth] = useState<number>(0);
+    const [standardZoomHeightPx, setStandardZoomHeightPx] = useState(0);
 
-    // Giới hạn scale: không vượt quá kích thước cha (fit width) và nằm trong [ZOOM_MIN, ZOOM_MAX]
-    const scaleMax = room && containerWidth > 0
-        ? Math.min(ZOOM_MAX, containerWidth / n(room.width))
-        : ZOOM_MAX;
+    const roomW = room ? n(room.width) : 0;
+    const roomH = room ? n(room.height) : 0;
+    const fitScaleWidth =
+        roomW > 0 && viewportWidth > 0 ? viewportWidth / roomW : Infinity;
+    const fitScaleHeight =
+        roomH > 0 && standardZoomHeightPx > 0
+            ? standardZoomHeightPx / roomH
+            : Infinity;
+    const fitScale = Math.min(fitScaleWidth, fitScaleHeight);
+
+    // Giới hạn scale: vừa khung ngang (viewport) vừa khung cao (100vh − 300px), trong [ZOOM_MIN, ZOOM_MAX]
+    const scaleMax =
+        room && roomW > 0 && roomH > 0 && Number.isFinite(fitScale)
+            ? Math.min(ZOOM_MAX, fitScale)
+            : ZOOM_MAX;
     const scaleClamped = Math.max(ZOOM_MIN, Math.min(scaleMax, scale));
 
     useEffect(() => {
-        const container = containerRef.current;
-        if (!container) return;
+        const viewport = viewportRef.current;
+        if (!viewport) return;
         const obs = new ResizeObserver((entries) => {
-            setContainerWidth(entries[0].contentRect.width);
+            setViewportWidth(entries[0].contentRect.width);
         });
-        obs.observe(container);
+        obs.observe(viewport);
         return () => obs.disconnect();
     }, []);
 
-    // Đồng bộ scale khi room hoặc container thay đổi (fit width lần đầu)
     useEffect(() => {
-        if (!room || containerWidth <= 0) return;
-        const fitScale = containerWidth / n(room.width);
+        const update = () =>
+            setStandardZoomHeightPx(
+                Math.max(0, window.innerHeight - ZOOM_VIEWPORT_HEIGHT_OFFSET_PX),
+            );
+        update();
+        window.addEventListener("resize", update);
+        return () => window.removeEventListener("resize", update);
+    }, []);
+
+    // Đồng bộ scale khi room / viewport / chuẩn cao 100vh−300 thay đổi
+    useEffect(() => {
+        if (!room || !Number.isFinite(fitScale)) return;
         setScale((prev) => {
             if (prev === 1) return Math.min(1, fitScale);
             return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.min(prev, fitScale)));
         });
-    }, [room?.width, containerWidth]);
+    }, [room?.width, room?.height, viewportWidth, standardZoomHeightPx, fitScale]);
 
     const handleZoom = (delta: number) => {
         setScale((prev) => Math.max(ZOOM_MIN, Math.min(scaleMax, prev + delta)));
@@ -200,8 +224,8 @@ export default function RoomLayout(props: RoomLayoutProps) {
     }
 
     return (
-        <div ref={containerRef} className="relative flex flex-col min-h-0 h-full w-full rounded-lg">
-            {/* Thanh zoom: giới hạn bởi kích thước cha */}
+        <div className="relative flex flex-col w-full rounded-lg">
+            {/* Thanh zoom: giới hạn theo viewport ngang + chuẩn cao 100vh−300px */}
             <div className="flex items-center gap-1 shrink-0 p-2">
                 <Button
                     onClick={() => handleZoom(-ZOOM_STEP)}
@@ -227,7 +251,8 @@ export default function RoomLayout(props: RoomLayoutProps) {
             </div>
             {/* Viewport giới hạn bằng kích thước cha, scroll khi zoom lớn */}
             <div
-                className="overflow-auto flex-1 min-h-60 w-full"
+                ref={viewportRef}
+                className="hide-scrollbar overflow-auto flex-1 min-h-60 w-full"
                 onWheel={handleWheel}
             >
                 <div
