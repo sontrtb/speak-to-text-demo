@@ -121,25 +121,23 @@ function LoginForm() {
         <form onSubmit={handleSubmit(onSubmit)} className="w-md mt-4 pb-8">
             <FieldGroup>
                 <Field>
-                    <FieldLabel className="text-black">Tên đăng nhập</FieldLabel>
+                    <FieldLabel>Tên đăng nhập</FieldLabel>
                     <Input
                         placeholder="Nhập tên đăng nhập"
-                        className="text-black"
                         {...register("username")}
                     />
                 </Field>
 
                 <Field>
-                    <FieldLabel className="text-black">Mật khẩu</FieldLabel>
+                    <FieldLabel>Mật khẩu</FieldLabel>
                     <InputPassword
                         type="password"
-                        className="text-black"
                         {...register("password")}
                         placeholder="Nhập mật khẩu"    
                     />
                 </Field>
 
-                <Field>
+                <Field className="mt-4">
                     <Button
                         type="submit"
                         isLoading={listMeetingQuery.isPending || listMeetingQuery.isPending}
@@ -148,18 +146,6 @@ function LoginForm() {
 
                     <Button variant="outline" type="button" onClick={() => setOpenFaceId(true)}>
                         Đăng nhập bằng Face ID
-                    </Button>
-
-                    <Button variant="outline" type="button" onClick={() => {
-                        window.micro.start()
-                    }}>
-                        Bật mic
-                    </Button>
-
-                    <Button variant="outline" type="button" onClick={() => {
-                        window.micro.stop()
-                    }}>
-                        Tắt mic
                     </Button>
                 </Field>
             </FieldGroup>
@@ -171,9 +157,9 @@ function LoginForm() {
                     if (open) setFaceIdErrorCount(0)
                 }}
             >
-                <DialogContent className="max-w-210!">
+                <DialogContent className="max-w-210! bg-card backdrop-blur-lg">
                     <DialogHeader className="w-200">
-                        <DialogTitle>Đăng nhập bằng Face ID</DialogTitle>
+                        <DialogTitle className="text-text">Đăng nhập bằng Face ID</DialogTitle>
                     </DialogHeader>
 
                     {faceIdErrorCount > 0 && (

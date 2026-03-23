@@ -4,7 +4,6 @@ import {
     CardHeader,
 } from "@/components/ui/card"
 
-import BackgroundAuth from "@/components/background-auth"
 import logoBca from "@/assets/logo_bca.png"
 import LoginForm from "./components/login-form"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -15,28 +14,20 @@ export function SignIn() {
 
     return (
         <LogoutDetectorProvider>
-            <BackgroundAuth>
-                <Card className="w-lg p-0 bg-white">
-                    <CardHeader className="p-0">
-                        <div className="bg-white p-8 text-center relative overflow-hidden rounded-t-xl">
-                        <div className="relative z-10">
-                            <div className="flex justify-center mb-4">
-                                <div className="w-20 h-20 flex items-center justify-center">
-                                    <img
-                                        src={logoBca}
-                                        alt="Logo C06 Bộ Công an"
-                                        className="w-full h-full object-contain"
-                                    />
-                                </div>
-                            </div>
-                            <h2 className="text-3xl font-bold mb-2 ">
-                                Đăng nhập hệ thống
-                            </h2>
-                            <p className="">
-                                Hệ thống phòng họp thông minh C06
-                            </p>
-                        </div>
-                        </div>
+            <div className="min-h-screen flex items-center justify-center">
+                <Card className="w-xl">
+                    <CardHeader className="flex flex-col mb-4 items-center">
+                        <img
+                            src={logoBca}
+                            alt="Logo C06 Bộ Công an"
+                            className="w-24 h-24 object-contain"
+                        />
+                        <h2 className="text-3xl font-bold text-text">
+                            Đăng nhập hệ thống
+                        </h2>
+                        <p className="text-text">
+                            Hệ thống phòng họp thông minh C06
+                        </p>
                     </CardHeader>
 
                     <CardContent>
@@ -54,7 +45,7 @@ export function SignIn() {
                         </Tabs>
                     </CardContent>
                 </Card>
-            </BackgroundAuth>
-        </LogoutDetectorProvider>
+            </div>
+        </LogoutDetectorProvider >
     )
 }

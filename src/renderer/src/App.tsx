@@ -11,7 +11,7 @@ import MettingRoom from '@/pages/metting-room'
 import AuthenticatedLayout from '@/layouts/authenticated-layout'
 import SidebarLayout from '@/layouts/sidebar-layout'
 import { VirtualKeyboardProvider } from '@/providers/virtual-keyboard-provider'
-// import bgMeetingRoom from '@/assets/img/bg_meeting_room_3.jpg'
+import bgMeetingRoom from '@/assets/img/bg_main.jpg'
 
 import '@excalidraw/excalidraw/index.css'
 import 'react-simple-keyboard/build/css/index.css';
@@ -24,8 +24,7 @@ export default function App() {
   const isSecondScreen = searchParams.get("isSecondScreen") === "true"
 
   const appBackgroundStyle: React.CSSProperties = {
-    // backgroundImage: `url(${bgMeetingRoom})`,
-    backgroundImage: `url(${"https://i.pinimg.com/1200x/49/36/d5/4936d5fb85480d6f5e7082aadbffe051.jpg"})`,
+    backgroundImage: `url(${bgMeetingRoom})`,
     backgroundSize: '100% 100%',
   }
 
