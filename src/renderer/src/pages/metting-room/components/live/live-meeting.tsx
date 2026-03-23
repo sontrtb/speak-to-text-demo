@@ -2,7 +2,7 @@ import { JitsiMeeting } from "@jitsi/react-sdk";
 import type { IJitsiMeetExternalApi } from "@jitsi/react-sdk/lib/types";
 import { useMeeting } from "../../providers/metting-provider";
 import { useUserStore } from "@/stores/useUserStore";
-import { Fullscreen } from "lucide-react";
+// import { Fullscreen } from "lucide-react";
 import { useUserMeeting } from "../../providers/user-metting-provider";
 import { useMutation } from "@tanstack/react-query";
 import { startRecording } from "@/apis/meeting";
@@ -22,6 +22,8 @@ function LiveMeeting(props: LiveMeetingProps) {
     const startRecordingMutation = useMutation({
         mutationFn: startRecording
     })
+
+    console.log("user", user)
 
     return (
         <div className="relative w-full h-[calc(100vh-190px)] bg-black overflow-hidden rounded-lg">
@@ -43,13 +45,19 @@ function LiveMeeting(props: LiveMeetingProps) {
                     DISABLE_JOIN_LEAVE_NOTIFICATIONS: true
                 }}
                 userInfo={{
-                    displayName: user?.accountInfo.fullName ?? "AN",
-                    email: user?.accountInfo.email ?? ""
+                    displayName: user?.accountInfo.fullName ?? user?.accountInfo.userName ??"AN",
+                    email: user?.accountInfo.email ?? "",
                 }}
                 onApiReady={(externalApi) => {
                     setJitsiApi(externalApi)
 
-                    // share màn hình
+                    // sửa avatar
+                    externalApi.executeCommand(
+                        "avatarUrl",
+                        `${import.meta.env.VITE_API_URL}/File/Image/${user?.accountInfo.avatarFileId}`
+                    );
+
+                    // config share màn hình
                     if (window.electronAPI) {
                         externalApi.on('_requestDesktopSources', async (request, callback) => {
                             const { options } = request
@@ -74,7 +82,7 @@ function LiveMeeting(props: LiveMeetingProps) {
                         if (isMainMember) {
                             // set thằng chủ chính là chủ trong jitsi
                             externalApi.executeCommand('grantModerator', event.id);
-                            
+
                             // bắt đầu ghi hình luôn khi là chủ
                             externalApi.executeCommand('startRecording', {
                                 mode: 'file',
@@ -94,9 +102,9 @@ function LiveMeeting(props: LiveMeetingProps) {
                 }}
             />
 
-            <button className="absolute z-60 top-2 right-2 bg-white p-1 rounded-lg cursor-pointer">
+            {/* <button className="absolute z-60 top-2 right-2 bg-white p-1 rounded-lg cursor-pointer">
                 <Fullscreen size={32} />
-            </button>
+            </button> */}
         </div>
     )
 }

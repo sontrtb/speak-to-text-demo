@@ -14,6 +14,7 @@ export interface IAccountUser {
     rights: string[] | null;
     title: string | null;
     isActive: boolean;
+    avatarFileId?: string;
 }
 
 export interface IUserStore {

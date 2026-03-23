@@ -57,7 +57,7 @@ function ChairViewUi(props: ChairViewProps) {
 
 
     const { meeting } = useMeeting()
-    const { members } = useUserMeeting()
+    const { members, isMainMember } = useUserMeeting()
 
     const controlParticipantStateMutation = useMutation({
         mutationFn: controlParticipantState
@@ -144,7 +144,7 @@ function ChairViewUi(props: ChairViewProps) {
                         </div>
 
                         {
-                            meeting.status === 1 &&
+                            meeting.status === 1 && isMainMember &&
                             <div className="flex items-center gap-1.5">
                                 <ButtonTool
                                     isOn={!memberMediaStatus?.micOn}
