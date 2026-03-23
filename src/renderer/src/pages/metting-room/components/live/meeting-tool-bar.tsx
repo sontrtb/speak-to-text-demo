@@ -307,7 +307,7 @@ function MeetingToolBar(props: MeetingToolBarProps) {
 
     return (
         <div
-            className="flex items-center w-full mt-4 h-16 bg-card px-4 rounded-full backdrop-blur-[5px]"
+            className="flex items-center w-full mt-4 h-16 bg-card px-4 rounded-full backdrop-blur-lg"
         >
             {/* Left */}
             <div className="flex-1 flex items-center gap-2">
