@@ -1,12 +1,33 @@
 import logoBca from "@/assets/logo_bca.png";
 import { useState } from "react";
+import bgSecondScreen from "@/assets/img/bg_second_screen.png";
+import { useQuery } from "@tanstack/react-query";
+import keyQuery from "@/apis/keyQuery";
+import { currentRoomSnapshot } from "@/apis/room";
+import { useDeviceInforStore } from "@/stores/use-device-infor-store";
+
 
 function SecondScreenPage() {
+    const {deviceInfor} = useDeviceInforStore();
+
     const [name] = useState("Đại úy: Nguyễn Văn A")
+
+    const currentRoomSnapshotQuery = useQuery({
+        queryKey: [keyQuery.currentRoomSnapshot],
+        queryFn: () => currentRoomSnapshot({
+            roomCode: deviceInfor!.roomId!,
+            deviceId: deviceInfor!.deviceId!,
+            now: new Date(),
+        }),
+        enabled: !!deviceInfor?.roomId && !!deviceInfor!.deviceId
+    })
+
+    console.log("currentRoomSnapshotQuery", currentRoomSnapshotQuery.data, "sds")
 
     return (
         <div
-            className="min-h-screen w-screen flex justify-center flex-col items-center"
+            className="min-h-screen w-screen flex justify-center flex-col items-center bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: `url(${bgSecondScreen})` }}
         >
             <img
                 src={logoBca}
@@ -24,7 +45,7 @@ function SecondScreenPage() {
                 </>
             }
 
-            <div className="h-40"/>
+            <div className="h-40" />
         </div>
     )
 }

@@ -26,7 +26,8 @@ export interface IRoomItem {
     x: number;
     y: number;
     roomItemId: string,
-    deviceId?: string
+    deviceId?: string,
+    roomId?: string,
   }
 
 export interface IRoomDetail extends IRoom {
@@ -40,6 +41,19 @@ export interface ILayoutUser {
   userName: string;
   roomItemId: string;
   avatarFileId: string;
+}
+
+export interface ICurrentRoomSnapshotParams {
+  roomCode: string;
+  deviceId: string;
+  now: Date;
+}
+
+export interface ICurrentRoomSnapshotRes {
+  hasMeeting?: boolean;
+  currentSeat?: null;
+  meeting?: null;
+  message?: string;
 }
 
 const path = {
@@ -85,10 +99,23 @@ const layoutUser = async (id: string) => {
   );
 };
 
+const currentRoomSnapshot = async (params: ICurrentRoomSnapshotParams) => {
+  return await rootApi<ILayoutUser[]>(
+    {
+      url: '/Meeting/CurrentRoomSnapshot',
+      method: "get",
+      params: params
+    },
+  );
+};
+
+
+
 export {
   listRoom,
   roomDetail,
   createRoom,
-  layoutUser
+  layoutUser,
+  currentRoomSnapshot
 };
 

@@ -10,7 +10,8 @@ const keyQuery = {
     layoutUser: "layoutUser",
     getPersonalMeeting: "getPersonalMeeting",
     getAllTitle: "getAllTitle",
-    getListFilesCommon: "getListFilesCommon"
+    getListFilesCommon: "getListFilesCommon",
+    currentRoomSnapshot: "currentRoomSnapshot"
 }
 
 export default keyQuery

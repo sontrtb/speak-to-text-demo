@@ -4,6 +4,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 export interface IDeviceStore {
     roomId?: string;
+    deviceId?: string
 }
 
 export interface DeviceState {

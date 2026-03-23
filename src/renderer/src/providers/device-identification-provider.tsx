@@ -65,7 +65,15 @@ function DeviceIdentificationProvider({ children }: { children: ReactElement }) 
 
             const id = await window.device?.getId();
 
-            const matched = !!roomDetailSelected.items.find(c => c.deviceId === id)
+            const matched = roomDetailSelected.items.find(c => c.deviceId === id)
+
+            if(matched) {
+                setDeviceInfor({
+                    deviceId: matched.deviceId,
+                    roomId: matched.roomId
+                })
+            }
+
             setIsOpen(!matched)
         }
 
@@ -81,8 +89,12 @@ function DeviceIdentificationProvider({ children }: { children: ReactElement }) 
     // thêm thiết bị
     const assignDeviceMutation = useMutation({
         mutationFn: assignDevice,
-        onSuccess: (res) => {
-            console.log("res", res)
+        onSuccess: async () => {
+             const id = await window.device?.getId();
+            setDeviceInfor({
+                ...deviceInfor,
+                deviceId: id
+            })
             setIsOpen(false)
             if (deviceInfor?.roomId) {
                 queryClient.invalidateQueries({ queryKey: [keyQuery.roomDetail, deviceInfor.roomId] })
@@ -122,9 +134,8 @@ function DeviceIdentificationProvider({ children }: { children: ReactElement }) 
         }}>
             <div>
                 {children}
-
                 <Dialog open={isOpen}>
-                    <DialogContent className="max-w-[90vw]! w-[90vw] h-[90vh]">
+                    <DialogContent className="max-w-[90vw]! w-[90vw] h-[90vh]" showCloseButton={false}>
                         <DialogHeader>
                             <DialogTitle>Định danh thiết bị</DialogTitle>
                             <DialogDescription>Thiết bị chưa được định danh. Vui lòng cài vị trí máy</DialogDescription>
@@ -132,15 +143,15 @@ function DeviceIdentificationProvider({ children }: { children: ReactElement }) 
 
                         <FieldGroup>
                             <Field>
-                                <FieldLabel>Chọn phòng họp</FieldLabel>
+                                <FieldLabel className="text-black">Chọn phòng họp</FieldLabel>
                                 <Select
                                     value={deviceInfor?.roomId}
                                     onValueChange={(value) => {
                                         setDeviceInfor({ roomId: value })
                                     }}
                                 >
-                                    <SelectTrigger className="w-full">
-                                        <SelectValue placeholder="-- Chọn phòng họp --" />
+                                    <SelectTrigger className="w-full text-black data-placeholder:text-gray-500!">
+                                        <SelectValue className="placeholder-gray-500!" placeholder="-- Chọn phòng họp --" />
                                     </SelectTrigger>
 
                                     <SelectContent>

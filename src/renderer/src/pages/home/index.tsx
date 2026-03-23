@@ -1,8 +1,8 @@
 import BackgroundAuth from "@/components/background-auth";
 import logoBca from "@/assets/logo_bca.png";
-// import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { useUserStore } from "@/stores/useUserStore";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 // import { Shield, Video, Calendar, Users } from "lucide-react";
 
 function HomePage() {
@@ -75,24 +75,23 @@ function HomePage() {
                     </div>
                 </div> */}
 
-                    {/* <div className="flex justify-center">
-                    {
-                        isLogin ?
-                            <Link to="/dashboard">
-                                <Button
-                                    className="bg-blue-600 hover:bg-blue-700 text-white px-12 py-6 text-lg font-semibold rounded-lg">
-                                    Bắt đầu
-                                </Button>
-                            </Link> :
-                            <Link to="/sign-in">
-                                <Button
-                                    className="bg-blue-600 hover:bg-blue-700 text-white px-12 py-6 text-lg font-semibold rounded-lg">
-                                    <Shield className="w-5 h-5" />
-                                    Đăng nhập
-                                </Button>
-                            </Link>
-                    }
-                </div> */}
+                    <div className="flex justify-center">
+                        {
+                            isLogin ?
+                                <Link to="/dashboard">
+                                    <Button
+                                        className="bg-blue-600 hover:bg-blue-700 text-white px-12 py-6 text-lg font-semibold rounded-lg">
+                                        Bắt đầu
+                                    </Button>
+                                </Link> :
+                                <Link to="/sign-in">
+                                    <Button
+                                        className="bg-blue-600 hover:bg-blue-700 text-white px-12 py-6 text-lg font-semibold rounded-lg">
+                                        Đăng nhập
+                                    </Button>
+                                </Link>
+                        }
+                    </div>
 
                     {/* <div className="text-center mt-12 text-blue-200 text-sm">
                     <p>© 2026 Cục C06 - Bộ Công an. Bảo mật và An toàn thông tin</p>

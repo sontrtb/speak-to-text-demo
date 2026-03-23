@@ -87,7 +87,6 @@ function MeetingToolBar(props: MeetingToolBarProps) {
     }
 
     const toggleMic = () => {
-        // jitsiApi?.executeCommand('toggleAudio')
         toggleStateApi(ESyncParticipantStateAction.audio, !memberMediaStatus?.micOn)
     }
 
@@ -97,7 +96,6 @@ function MeetingToolBar(props: MeetingToolBarProps) {
     }
 
     const toggleCamera = () => {
-        // jitsiApi?.executeCommand('toggleVideo');
         toggleStateApi(ESyncParticipantStateAction.video, !memberMediaStatus?.cameraOn)
     }
 
@@ -236,6 +234,7 @@ function MeetingToolBar(props: MeetingToolBarProps) {
             inforToast(data.message)
             setIsRecord(true)
         })
+
         const unsubscribeEndRecord = subscribe(EActionNoti.EndRecord, (data) => {
             inforToast(data.message)
             setIsRecord(false)

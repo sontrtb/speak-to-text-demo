@@ -57,6 +57,7 @@ function LiveMeeting(props: LiveMeetingProps) {
                             window.electronAPI.getDesktopSources(options)
                                 .then((sources) => {
                                     callback({ sources })
+                                    console.log("getParticipantsInfo", externalApi.getParticipantsInfo())
                                 })
                                 .catch((error) => {
                                     callback({ error })
@@ -69,9 +70,12 @@ function LiveMeeting(props: LiveMeetingProps) {
                     // Có người rời phòng
                     externalApi.on("participantLeft", refetch);
 
-                    // bắt đầu ghi hình luôn khi là chủ
-                    externalApi.addListener("videoConferenceJoined", () => {
-                        if(isMainMember) {
+                    externalApi.addListener("videoConferenceJoined", (event) => {
+                        if (isMainMember) {
+                            // set thằng chủ chính là chủ trong jitsi
+                            externalApi.executeCommand('grantModerator', event.id);
+                            
+                            // bắt đầu ghi hình luôn khi là chủ
                             externalApi.executeCommand('startRecording', {
                                 mode: 'file',
                                 shouldShare: false,

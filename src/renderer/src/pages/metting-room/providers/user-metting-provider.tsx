@@ -59,7 +59,13 @@ export const UserMeetingProvider = ({ children }: { children: React.ReactNode })
 
         const unsubscribeToggleAllMedia = subscribe(EActionNoti.ToggleAllMedia, (data) => {
             if (data.mediaType === ESyncParticipantStateAction.audio) {
-                setMembers((prev) => prev.map((m) => ({ ...m, micOn: !!data.value })));
+                setMembers((prev) => prev.map((m) => ({ ...m, micOn: !!data.value })))
+                if (data.value) {
+                    window.micro.start()
+                } else {
+                    window.micro.stop()
+                }
+
             }
             if (data.mediaType === ESyncParticipantStateAction.video) {
                 setMembers((prev) => prev.map((m) => ({ ...m, cameraOn: !!data.value })));
