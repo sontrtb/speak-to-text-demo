@@ -60,7 +60,7 @@ function MessageList(props: IMessageList) {
 
               <div
                 className={`px-3 py-2 rounded-2xl text-sm leading-relaxed w-fit ${
-                  isMe ? "bg-blue-500 text-white ml-auto" : "bg-gray-200 text-gray-800"
+                  isMe ? "bg-primary/80 text-white ml-auto" : "bg-gray-200 text-gray-800"
                 }`}
               >
                 {msg.messageText}

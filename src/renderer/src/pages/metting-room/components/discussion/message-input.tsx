@@ -65,7 +65,7 @@ function MessageInput({ isMini }: { isMini?: boolean }) {
                         onClick={() => {
                             onSendMessage(tag)
                         }}
-                        className="px-3 py-1.5 text-sm rounded-full border border-primary/30 bg-primary/5 hover:bg-primary/10 transition-colors text-white/80"
+                        className="px-3 py-1.5 text-sm rounded-full border border-primary/30 bg-white/20 hover:bg-primary/40 transition-colors text-white/80"
                     >
                         {tag}
                     </button>

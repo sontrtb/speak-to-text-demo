@@ -22,7 +22,7 @@ createRoot(document.getElementById('root')!).render(
           <App />
         </QueryClientProvider>
       </TooltipProvider>
-      <ToastContainer autoClose={1000} />
+      <ToastContainer autoClose={1000} limit={2}/>
     </HashRouter>
   </StrictMode>,
 )
