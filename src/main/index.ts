@@ -14,7 +14,10 @@ import icon from '../../resources/icon.png?asset'
 
 import { machineIdSync } from "node-machine-id";
 
+import { ChildProcessWithoutNullStreams, spawn } from "child_process";
+
 let screenPermissionDialogShown = false
+let loopbackProcess: ChildProcessWithoutNullStreams | null = null;
 
 ipcMain.handle('jitsi-screen-sharing-get-sources', async (_event, options) => {
   if (process.platform === 'darwin') {
@@ -50,6 +53,33 @@ ipcMain.handle('jitsi-screen-sharing-get-sources', async (_event, options) => {
     }
   }))
 })
+
+// Bật mic mic
+ipcMain.handle("start-mic", () => {
+  if (loopbackProcess) return;
+
+  loopbackProcess = spawn("pw-loopback");
+
+  loopbackProcess.stdout.on("data", (data) => {
+    console.log(`stdout: ${data}`);
+  });
+
+  loopbackProcess.stderr.on("data", (data) => {
+    console.error(`stderr: ${data}`);
+  });
+
+  loopbackProcess.on("close", () => {
+    loopbackProcess = null;
+  });
+});
+
+// Tắt mic monitor
+ipcMain.handle("stop-mic", () => {
+  if (loopbackProcess) {
+    loopbackProcess.kill();
+    loopbackProcess = null;
+  }
+});
 
 function createMainWindow(): void {
   // Create the browser window.

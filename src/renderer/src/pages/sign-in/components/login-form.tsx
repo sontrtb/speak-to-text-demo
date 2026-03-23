@@ -149,6 +149,18 @@ function LoginForm() {
                     <Button variant="outline" type="button" onClick={() => setOpenFaceId(true)}>
                         Đăng nhập bằng Face ID
                     </Button>
+
+                    <Button variant="outline" type="button" onClick={() => {
+                        window.micro.start()
+                    }}>
+                        Bật mic
+                    </Button>
+
+                    <Button variant="outline" type="button" onClick={() => {
+                        window.micro.stop()
+                    }}>
+                        Tắt mic
+                    </Button>
                 </Field>
             </FieldGroup>
 

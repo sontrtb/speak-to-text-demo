@@ -12,5 +12,10 @@ declare global {
     device: {
       getId: () => Promise<string>
     }
+
+    micro: {
+      start: () => Promise<void>,
+      stop: () => Promise<void>
+    }
   }
 }
