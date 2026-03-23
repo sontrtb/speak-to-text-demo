@@ -8,6 +8,7 @@ export interface IMessage {
   user?: {
     fullName?: string;
     userName?: string;
+    avatarFileId?: string;
   };
 }
 

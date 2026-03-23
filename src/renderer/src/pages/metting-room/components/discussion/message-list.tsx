@@ -1,13 +1,13 @@
 import type { IMessage } from "@/apis/message"
 import { cn } from "@/lib/utils"
 import { useUserStore } from "@/stores/useUserStore"
-import { CircleUser, CircleUserRound } from "lucide-react"
 import moment from "moment"
 import { useEffect, useRef } from "react"
+import userIconDefault from "@/assets/img/user_icon.png"
 
 interface IMessageList {
-   messages: IMessage[];
-   isMini?: boolean
+  messages: IMessage[];
+  isMini?: boolean
 }
 
 function MessageList(props: IMessageList) {
@@ -28,12 +28,23 @@ function MessageList(props: IMessageList) {
       {messages.map((msg) => {
         const isMe = msg.user?.userName === user?.accountInfo.userName
 
+        const avatar = msg.user?.avatarFileId
+          ? `${import.meta.env.VITE_API_URL}/File/Image/${msg.user?.avatarFileId}`
+          : userIconDefault
+
         return (
           <div
             key={msg.id}
             className={`flex gap-3 ${isMe ? "justify-end" : "justify-start"}`}
           >
-            {!isMe && !isMini && <CircleUser className="text-gray-300" size={32} />}
+            {/* Avatar bên trái (người khác) */}
+            {!isMe && !isMini && (
+              <img
+                src={avatar}
+                alt={msg.user?.fullName ?? "avatar"}
+                className="w-8 h-8 rounded-full object-cover shrink-0"
+              />
+            )}
 
             <div className={`max-w-[70%] ${isMe ? "text-right" : ""}`}>
               <div
@@ -48,7 +59,7 @@ function MessageList(props: IMessageList) {
               </div>
 
               <div
-                className={`px-3 py-2 rounded-2xl text-sm leading-relaxed w-fit  ${
+                className={`px-3 py-2 rounded-2xl text-sm leading-relaxed w-fit ${
                   isMe ? "bg-blue-500 text-white ml-auto" : "bg-gray-200 text-gray-800"
                 }`}
               >
@@ -56,7 +67,13 @@ function MessageList(props: IMessageList) {
               </div>
             </div>
 
-            {isMe && !isMini && <CircleUserRound className="text-gray-300" size={32} />}
+            {isMe && !isMini && (
+              <img
+                src={avatar}
+                alt={msg.user?.fullName ?? "avatar"}
+                className="w-8 h-8 rounded-full object-cover shrink-0"
+              />
+            )}
           </div>
         )
       })}

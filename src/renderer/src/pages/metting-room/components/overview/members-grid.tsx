@@ -6,8 +6,7 @@ import { useUserMeeting } from "../../providers/user-metting-provider";
 import type { IMember } from "../../providers/user-metting-provider";
 import { Badge } from "@/components/ui/badge";
 import ButtonTool from "../button-tool";
-
-const AVATAR_PLACEHOLDER = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/User_icon_2.svg/250px-User_icon_2.svg.png";
+import userIconDefault from "@/assets/img/user_icon.png"
 
 const getGridLayout = (n: number): { cols: number; rows: number } => {
     if (n <= 0) return { cols: 1, rows: 1 };
@@ -80,7 +79,7 @@ function MembersGrid() {
                             style={{
                                 backgroundImage: member.avatarFileId
                                     ? `url(${import.meta.env.VITE_API_URL}/File/Image/${member.avatarFileId})`
-                                    : `url(${AVATAR_PLACEHOLDER})`,
+                                    : `url(${userIconDefault})`,
                             }}
                         >
                             <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent" />
