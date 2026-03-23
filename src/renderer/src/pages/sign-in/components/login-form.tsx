@@ -150,7 +150,7 @@ function LoginForm() {
                         Đăng nhập bằng Face ID
                     </Button>
 
-                    {/* <Button variant="outline" type="button" onClick={() => {
+                    <Button variant="outline" type="button" onClick={() => {
                         window.micro.start()
                     }}>
                         Bật mic
@@ -160,7 +160,7 @@ function LoginForm() {
                         window.micro.stop()
                     }}>
                         Tắt mic
-                    </Button> */}
+                    </Button>
                 </Field>
             </FieldGroup>
 
