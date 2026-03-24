@@ -70,6 +70,7 @@ function MeetingToolBar(props: MeetingToolBarProps) {
     const [openConfirmEnd, setOpenConfirmEnd] = useState(false)
 
     const backToHome = () => {
+        window.micro.stop()
         natvigate("/dashboard")
     }
 
