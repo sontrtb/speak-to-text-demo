@@ -12,7 +12,7 @@ import useUserSelectRoomLayout from "@/stores/use-user-select-room-layout";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-function ListUserControl({ isMini }: { isMini: boolean }) {
+function ListUserControl() {
     const { meeting } = useMeeting()
 
     const { members, isMainMember } = useUserMeeting()
@@ -99,7 +99,7 @@ function ListUserControl({ isMini }: { isMini: boolean }) {
                         </Avatar>
 
                         <div className="flex-1 min-w-0">
-                            <p className={cn("font-medium truncate text-white", !isMini && "text-black")}>{member.fullName}</p>
+                            <p className={cn("font-medium truncate text-text w-sm")}>{member.fullName}</p>
                             {
                                 member.isChuTri &&
                                 <Badge className=" pr-3">Chủ trì</Badge>

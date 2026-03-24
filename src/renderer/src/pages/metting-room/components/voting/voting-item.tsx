@@ -191,7 +191,7 @@ function VotingItem(props: IVotingItem) {
                 }
 
                 {
-                    meeting.status === 1 &&
+                    meeting.status === 1 && isMainMember &&
                     <div className="mt-4 flex gap-2">
                         {
                             vote.status === EStatusVote.notYet &&
@@ -203,7 +203,7 @@ function VotingItem(props: IVotingItem) {
                             </Button>
                         }
                         {
-                            vote.status === EStatusVote.inProgress && isMainMember &&
+                            vote.status === EStatusVote.inProgress &&
                             <>
                                 <Button
                                     className="flex-1 bg-red-600 hover:bg-red-700"

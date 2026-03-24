@@ -17,7 +17,7 @@ function ModalListUser({ open, setOpen }: IModalListUser) {
           </DialogTitle>
         </DialogHeader>
 
-        <ListUserControl isMini={false}/>
+        <ListUserControl />
       </DialogContent>
     </Dialog>
   );

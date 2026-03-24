@@ -54,6 +54,7 @@ function ModalVotting() {
 
         }
     })
+
     useEffect(() => {
         const unsubscribeStartVoting = subscribe(EActionNoti.StartVoting, (data) => {
             if (data.voteId && data.meetingId === meeting.id) {
