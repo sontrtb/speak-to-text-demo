@@ -51,7 +51,7 @@ function DatePicker(props: IDatePicker) {
           time_24hr: true,
           allowInput: false,
         }}
-        className="h-10 w-full rounded-md  pr-2 pl-8 placeholder:text-black text-sm"
+        className="h-10 w-full rounded-md  pr-2 pl-8 placeholder:text-text text-sm"
         defaultValue={
           defaultValue
             ? moment(defaultValue).format(

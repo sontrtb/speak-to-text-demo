@@ -2,13 +2,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { cn } from "@/lib/utils";
-import { Calendar, Clock, Video } from "lucide-react"
+import { Calendar, Clock, Users, Video } from "lucide-react"
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
 import type { IMeeting } from "@/apis/meeting";
 import Empty from "@/components/ui/empty";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/components/ui/avatar";
 import getInitials from "@/lib/get-initials";
+import { useUserStore } from "@/stores/useUserStore";
 
 interface IMyMeetingList {
     data: IMeeting[]
@@ -18,6 +19,8 @@ function MyMeetingList(props: IMyMeetingList) {
     const { data } = props;
 
     const navigate = useNavigate()
+
+    const { user } = useUserStore()
 
     const renderStatusUi = (status: number) => {
         let color = "bg-gray-500"
@@ -53,7 +56,6 @@ function MyMeetingList(props: IMyMeetingList) {
         navigate(`/meeting-room/${meet.id}`)
     }
 
-
     return (
         <div className="h-[calc(100vh-240px)] overflow-y-auto hide-scrollbar">
             {
@@ -64,7 +66,10 @@ function MyMeetingList(props: IMyMeetingList) {
                 data.map((meet) => {
                     const personalMain = meet.personal.find(m => m.isChuTri)
 
+                    const isAction = meet.personal.find(m => m.userName === user?.accountInfo.userName)
+
                     const { color, text, colorButton, textButton } = renderStatusUi(meet.status)
+
                     return (
                         <Card className="mb-4 text-white bg-transparent" key={meet.id}>
                             <CardContent className="flex gap-2 flex-col">
@@ -90,10 +95,10 @@ function MyMeetingList(props: IMyMeetingList) {
                                     </p>
                                 </div>
 
-                                {/* <div className="flex gap-2 items-center">
+                                <div className="flex gap-2 items-center">
                                     <Users size={18} />
                                     <p>{meet.personal.length} người tham gia</p>
-                                </div> */}
+                                </div>
                             </CardContent>
                             <CardFooter className="justify-between">
                                 <AvatarGroup>
@@ -113,13 +118,16 @@ function MyMeetingList(props: IMyMeetingList) {
                                         <AvatarGroupCount>+{meet.personal.slice(0, 4).length}</AvatarGroupCount>
                                     }
                                 </AvatarGroup>
-                                <Button
-                                    className={cn("", colorButton)}
-                                    onClick={() => onClickBtnMeet(meet)}
-                                >
-                                    <Video />
-                                    {textButton}
-                                </Button>
+                                {
+                                    isAction &&
+                                    <Button
+                                        className={cn("", colorButton)}
+                                        onClick={() => onClickBtnMeet(meet)}
+                                    >
+                                        <Video />
+                                        {textButton}
+                                    </Button>
+                                }
                             </CardFooter>
                         </Card>
                     )
