@@ -157,9 +157,9 @@ function LoginForm() {
                     if (open) setFaceIdErrorCount(0)
                 }}
             >
-                <DialogContent className="max-w-210! bg-card backdrop-blur-lg">
+                <DialogContent className="max-w-210!">
                     <DialogHeader className="w-200">
-                        <DialogTitle className="text-text">Đăng nhập bằng Face ID</DialogTitle>
+                        <DialogTitle>Đăng nhập bằng Face ID</DialogTitle>
                     </DialogHeader>
 
                     {faceIdErrorCount > 0 && (

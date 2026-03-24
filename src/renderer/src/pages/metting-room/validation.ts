@@ -7,28 +7,29 @@ import * as yup from "yup"
 export const formCreateVoteSchema = yup.object({
   meetingId: yup
     .string()
-    .required("Meeting ID is required"),
+    .required("Mã cuộc họp là bắt buộc"),
 
   name: yup
     .string()
-    .required("Name is required"),
+    .required("Tên là bắt buộc"),
 
   notes: yup
     .string()
-    .required("Notes is required"),
+    .required("Ghi chú là bắt buộc"),
 
   time: yup
     .number()
     .transform((_value, originalValue) => {
       return originalValue === "" ? undefined : Number(originalValue)
     })
-    .typeError("Time must be a number")
-    .required("Time is required"),
+    .typeError("Thời gian phải là số")
+    .required("Thời gian là bắt buộc")
+    .moreThan(0, "Thời gian phải lớn hơn 0"),
 
   status: yup
     .number()
-    .typeError("Status must be a number")
-    .required("Status is required"),
+    .typeError("Trạng thái phải là số")
+    .required("Trạng thái là bắt buộc"),
 
   files: yup
     .array()

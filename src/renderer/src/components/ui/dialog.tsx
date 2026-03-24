@@ -140,7 +140,7 @@ function DialogContent({
       style={{ content: {}, overlay: {} }}
       overlayClassName="fixed inset-0 z-50 bg-black/50 flex items-center justify-center"
       className={cn(
-        "bg-white relative grid w-full max-w-[calc(100%-2rem)] gap-4 rounded-lg border p-6 shadow-lg outline-none sm:max-w-lg focus:outline-none",
+        "bg-card backdrop-blur-lg relative grid w-full max-w-[calc(100%-2rem)] gap-4 rounded-lg border p-6 shadow-lg outline-none sm:max-w-lg focus:outline-none",
         className,
       )}
     >
@@ -204,7 +204,7 @@ function DialogTitle({ className, ...props }: React.ComponentProps<"h2">) {
   return (
     <h2
       data-slot="dialog-title"
-      className={cn("text-lg leading-none font-semibold", className)}
+      className={cn("text-lg leading-none font-semibold text-text", className)}
       {...props}
     />
   )

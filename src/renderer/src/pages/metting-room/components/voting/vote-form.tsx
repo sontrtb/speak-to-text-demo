@@ -27,14 +27,13 @@ interface IVoteForm {
 function VoteForm(props: IVoteForm) {
     const { onSubmit, initValue, type } = props
 
-    console.log("initValue", initValue)
-
     const { meeting } = useMeeting()
 
     const {
         register,
         handleSubmit,
         control,
+        formState: {errors}
     } = useForm<ICreateVoteForm>({
         disabled: type === "view",
         resolver: yupResolver(formCreateVoteSchema),
@@ -52,16 +51,16 @@ function VoteForm(props: IVoteForm) {
             </DialogHeader>
             <FieldGroup className="mt-4">
                 <Field>
-                    <Label className="text-black">Tiêu đề biểu quyết</Label>
-                    <Input {...register("name")} />
+                    <Label>Tiêu đề biểu quyết</Label>
+                    <Input {...register("name")} error={errors.name?.message}/>
                 </Field>
                 <Field>
-                    <Label className="text-black">Mô tả chi tiết</Label>
-                    <Textarea  {...register("notes")} />
+                    <Label>Mô tả chi tiết</Label>
+                    <Textarea  {...register("notes")} error={errors.notes?.message}/>
                 </Field>
                 <Field>
-                    <Label className="text-black">Thời gian biểu quyết (phút)</Label>
-                    <Input type="number" {...register("time")} />
+                    <Label>Thời gian biểu quyết (phút)</Label>
+                    <Input type="number" {...register("time")} error={errors.time?.message} />
                 </Field>
 
                 <Controller
@@ -69,7 +68,7 @@ function VoteForm(props: IVoteForm) {
                     control={control}
                     render={({ field }) => (
                         <Field>
-                            <Label className="text-black">File</Label>
+                            <Label>File</Label>
                             <InputFile
                                 defaultValue={field.value as IFile[]}
                                 disabled={field.disabled}

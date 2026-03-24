@@ -36,10 +36,10 @@ function Voting() {
             <CardContent>
                 {
                     votes?.map((vote) => (
-                        <div key={vote.id} className="rounded-lg border border-gray-200 p-2 pl-4 mt-4 flex justify-between">
+                        <div key={vote.id} className="rounded-lg p-2 pl-4 mt-4 flex justify-between bg-primary/30">
                             <div>
-                                <p className="font-semibold">{vote.name}</p>
-                                <p className="text-xs text-gray-500">{vote.time} phút</p>
+                                <p className="font-semibold text-text">{vote.name}</p>
+                                <p className="text-xs text-text/80">{vote.time} phút</p>
                                 {
                                     vote.files.map(file => (
                                         <FileUi

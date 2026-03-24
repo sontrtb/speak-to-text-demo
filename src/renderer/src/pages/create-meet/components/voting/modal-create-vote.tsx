@@ -33,6 +33,7 @@ function ModalCreateVote(props: IModalCreateVote) {
         handleSubmit,
         reset,
         control,
+        formState: {errors}
     } = useForm({
         resolver: yupResolver(formCreateVoteSchema),
         defaultValues: {
@@ -55,19 +56,19 @@ function ModalCreateVote(props: IModalCreateVote) {
                 </DialogHeader>
                 <FieldGroup className="mt-4">
                     <Field>
-                        <Label className="text-black">Tiêu đề biểu quyết</Label>
-                        <Input {...register("name")} />
+                        <Label>Tiêu đề biểu quyết</Label>
+                        <Input {...register("name")} error={errors.name?.message}/>
                     </Field>
                     <Field>
                         <Label>Mô tả chi tiết</Label>
-                        <Textarea {...register("notes")} />
+                        <Textarea {...register("notes")} error={errors.notes?.message}/>
                     </Field>
                     <Field>
-                        <Label className="text-black">Thời gian biểu quyết (phút)</Label>
-                        <Input type="number" {...register("time")} />
+                        <Label>Thời gian biểu quyết (phút)</Label>
+                        <Input type="number" {...register("time")} error={errors.time?.message} />
                     </Field>
                     <Field>
-                        <Label className="text-black">File</Label>
+                        <Label>File</Label>
                         <Controller
                             name="files"
                             control={control}

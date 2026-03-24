@@ -64,7 +64,7 @@ const Input = React.forwardRef<HTMLInputElement, IInput>(function Input(
         onBlur={handleBlur}
         {...props}
       />
-      {error && <FieldError>{error}</FieldError>}
+      {error && <FieldError className="text-red-400">{error}</FieldError>}
     </>
   )
 })
