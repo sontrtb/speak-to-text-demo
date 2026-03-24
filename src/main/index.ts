@@ -116,7 +116,9 @@ function createMainWindow(): void {
     mainWindow.loadFile(join(__dirname, '../renderer/index.html'))
   }
 
-  // mainWindow.webContents.setAudioMuted(true);
+  if (process.env.VITE_MODE === 'app') {
+    mainWindow.webContents.setAudioMuted(true)
+  }
 }
 
 function createSecondaryWindow(secondWindow: BrowserWindow): void {
