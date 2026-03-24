@@ -1,5 +1,6 @@
 import type { ICreateRoomForm } from "@/pages/create-meet/validaton";
 import rootApi from "./root-api";
+import { IAccountUser } from "@/stores/useUserStore";
 
 
 export type TableType = "rectangle" | "round" | "ellipse";
@@ -51,9 +52,14 @@ export interface ICurrentRoomSnapshotParams {
 
 export interface ICurrentRoomSnapshotRes {
   hasMeeting?: boolean;
-  currentSeat?: null;
-  meeting?: null;
-  message?: string;
+  currentSeat?: {
+    participant?: {
+      account?: IAccountUser,
+      displayName?: string,
+      isGuest?: string;
+      roleLabel?: string;
+    }
+  };
 }
 
 const path = {
@@ -100,7 +106,7 @@ const layoutUser = async (id: string) => {
 };
 
 const currentRoomSnapshot = async (params: ICurrentRoomSnapshotParams) => {
-  return await rootApi<ILayoutUser[]>(
+  return await rootApi<ICurrentRoomSnapshotRes>(
     {
       url: '/Meeting/CurrentRoomSnapshot',
       method: "get",
