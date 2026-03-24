@@ -58,7 +58,9 @@ ipcMain.handle('jitsi-screen-sharing-get-sources', async (_event, options) => {
 ipcMain.handle("start-mic", () => {
   if (loopbackProcess) return;
 
-  loopbackProcess = spawn("pw-loopback");
+  loopbackProcess = spawn("pw-loopback", [], {
+    detached: false
+  });
 
   loopbackProcess.stdout.on("data", (data) => {
     console.log(`stdout: ${data}`);
@@ -201,6 +203,13 @@ app.on('window-all-closed', () => {
     app.quit()
   }
 })
+
+app.on("before-quit", () => {
+  if (loopbackProcess) {
+    loopbackProcess.kill("SIGTERM");
+    loopbackProcess = null;
+  }
+});
 
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and require them here.
