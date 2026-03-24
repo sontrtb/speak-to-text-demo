@@ -118,17 +118,17 @@ function ModalVotting() {
                 <div
                     className=""
                 >
-                    <p className="text-gray-500 text-sm mb-2">ID: {open.vote?.id}</p>
+                    <p className="text-gray-200 text-sm mb-2">ID: {open.vote?.id}</p>
                     <Badge className="bg-orange-600" >
                         <Clock size={14} />
                         Đang biểu quyết
                     </Badge>
 
-                    <p className="font-semibold mt-2 text-2xl">{open.vote?.name}</p>
+                    <p className="font-semibold mt-2 text-2xl text-text">{open.vote?.name}</p>
 
-                    <p>{open.vote?.notes}</p>
+                    <p className=" text-text">{open.vote?.notes}</p>
 
-                    <div className="flex items-center justify-between text-gray-600">
+                    <div className="flex items-center justify-between text-gray-200">
                         <p className="text-sm mt-2">Thời gian: {open.vote?.time} phút</p>
 
 
@@ -167,8 +167,8 @@ function ModalVotting() {
                                     key={option.value}
                                     type="button"
                                     className={`w-full rounded-full border px-6 py-4 flex items-center justify-between text-gray-700 transition-colors ${selectedAnswer === option.value
-                                            ? "border-primary bg-primary/10"
-                                            : "border-gray-300 bg-white hover:bg-gray-50"
+                                            ? "border-primary bg-white"
+                                            : "border-gray-300 bg-white/70 hover:bg-gray-50"
                                         }`}
                                     onClick={() => setSelectedAnswer(option.value)}
                                 >
@@ -191,10 +191,9 @@ function ModalVotting() {
                     <div className="mt-4 flex justify-center">
                         <Button
                             className="w-56 rounded-full"
-                            disabled={!(selectedAnswer?.toString()) || meetingAnswerVoteMutation.isPending}
+                            disabled={selectedAnswer === undefined || meetingAnswerVoteMutation.isPending}
                             onClick={() => {
-                                if (!selectedAnswer) return;
-                                handleMeetingAnswerVoteMutation(selectedAnswer)
+                                handleMeetingAnswerVoteMutation(selectedAnswer!)
                             }}
                         >
                             Xác nhận
