@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ChevronRight, ChevronDown, Building2, User, Users } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import type {ITreeOrgAndUser} from "@/apis/meeting";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface TreeNode extends ITreeOrgAndUser {
   children: TreeNode[];
@@ -257,7 +258,7 @@ export default function MembersTree(props: IMembersTree) {
           </div>
 
           {/* Tree */}
-          <div className="p-2">
+          <ScrollArea className="h-[calc(100vh-300px)] overflow-scroll">
             {tree.map((root) => (
               <TreeNodeComponent
                 key={root.id}
@@ -268,7 +269,7 @@ export default function MembersTree(props: IMembersTree) {
                 depth={0}
               />
             ))}
-          </div>
+          </ScrollArea>
     </div>
   );
 }

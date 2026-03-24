@@ -41,7 +41,7 @@ function MettingRoom() {
 
     const { user } = useUserStore()
 
-    useNotification(user?.accountInfo.userName)
+    useNotification(id, user?.accountInfo.userName)
 
     const [jitsiApi, setJitsiApi] = useState<IJitsiMeetExternalApi | null>(null);
 

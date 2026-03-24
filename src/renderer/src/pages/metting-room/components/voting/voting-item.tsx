@@ -10,6 +10,7 @@ import { useMemo } from "react"
 import { useMeeting } from "../../providers/metting-provider"
 import CountdownTimer from "./countdown-timer"
 import FileUi from "@/components/file-ui";
+import { useUserMeeting } from "../../providers/user-metting-provider";
 
 interface IVotingItem {
     vote: IMeetingVote
@@ -19,6 +20,8 @@ function VotingItem(props: IVotingItem) {
     const { vote } = props
 
     const { meeting } = useMeeting()
+
+    const { isMainMember } = useUserMeeting()
 
     const renderStatus = useMemo(() => {
         let text = "Chưa biểu quyết"
@@ -200,7 +203,7 @@ function VotingItem(props: IVotingItem) {
                             </Button>
                         }
                         {
-                            vote.status === EStatusVote.inProgress &&
+                            vote.status === EStatusVote.inProgress && isMainMember &&
                             <>
                                 <Button
                                     className="flex-1 bg-red-600 hover:bg-red-700"

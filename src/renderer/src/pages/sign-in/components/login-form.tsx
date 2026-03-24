@@ -131,7 +131,6 @@ function LoginForm() {
                 <Field>
                     <FieldLabel>Mật khẩu</FieldLabel>
                     <InputPassword
-                        type="password"
                         {...register("password")}
                         placeholder="Nhập mật khẩu"    
                     />

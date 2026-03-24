@@ -59,7 +59,7 @@ const InputPassword = React.forwardRef<HTMLInputElement, React.ComponentProps<"i
           type="button"
           onClick={() => setShow((prev) => !prev)}
           aria-label={show ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-          className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-foreground transition-colors disabled:pointer-events-none"
+          className="absolute inset-y-0 right-0 flex items-center px-3 transition-colors disabled:pointer-events-none"
           tabIndex={-1}
           disabled={props.disabled}
         >
