@@ -112,6 +112,7 @@ function MeetingToolBar(props: MeetingToolBarProps) {
     const endMeetingMutation = useMutation({
         mutationFn: endMeeting,
         onSuccess: () => {
+            window.micro.stop()
             natvigate("/dashboard")
         }
     })
@@ -353,7 +354,7 @@ function MeetingToolBar(props: MeetingToolBarProps) {
                 <AlertDialogContent>
                     <AlertDialogHeader>
                         <AlertDialogTitle>Bạn có chắc chắn kết thúc cuộc họp?</AlertDialogTitle>
-                        <AlertDialogDescription>
+                        <AlertDialogDescription className="text-gray-500">
                             Cuộc họp sẽ kết thúc khi nhấn "Xác nhận".
                         </AlertDialogDescription>
                     </AlertDialogHeader>
