@@ -11,7 +11,8 @@ const keyQuery = {
     getPersonalMeeting: "getPersonalMeeting",
     getAllTitle: "getAllTitle",
     getListFilesCommon: "getListFilesCommon",
-    currentRoomSnapshot: "currentRoomSnapshot"
+    currentRoomSnapshot: "currentRoomSnapshot",
+    getOnlineUsers: "getOnlineUsers"
 }
 
 export default keyQuery

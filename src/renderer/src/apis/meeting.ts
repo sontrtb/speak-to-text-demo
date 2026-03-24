@@ -174,6 +174,7 @@ const path = {
     kickParticipant: "/Meeting/KickParticipant",
     getListFilesCommon: "/Meeting/GetListFilesCommon/",
     saveVoiceToText: "/Meeting/SaveVoiceToText",
+    getOnlineUsers: "/SignalR/GetOnlineUsers"
 };
 
 const listMeeting = async (params: IListMeetingParams) => {
@@ -342,6 +343,14 @@ const saveVoiceToText = async (data: IFilesCommon) => {
     );
 };
 
+const getOnlineUsers = async () => {
+    return await rootApi<string[]>(
+        {
+            url: path.getOnlineUsers,
+            method: "get",
+        },
+    );
+};
 
 export {
     listMeeting,
@@ -361,5 +370,6 @@ export {
     kickParticipant,
     getListFilesCommon,
     saveVoiceToText,
+    getOnlineUsers
 };
 

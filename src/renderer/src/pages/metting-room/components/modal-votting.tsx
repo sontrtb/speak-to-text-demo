@@ -1,4 +1,4 @@
-import { EActionNoti, useNotificationStore } from "@/stores/useNotificationStore"
+import { EActionNoti, useNotificationStore } from "@/stores/use-notification-store"
 import { useEffect, useState } from "react"
 import {
     Dialog,
@@ -56,7 +56,7 @@ function ModalVotting() {
     })
     useEffect(() => {
         const unsubscribeStartVoting = subscribe(EActionNoti.StartVoting, (data) => {
-            if (data.voteId) {
+            if (data.voteId && data.meetingId === meeting.id) {
                 getDetailVoteMutation.mutate(data.voteId)
             }
         })
@@ -92,6 +92,21 @@ function ModalVotting() {
             answer: answer,
         })
     }
+
+    const options = [
+        {
+            value: EAnswer.approved,
+            label: "Tán thành"
+        },
+        {
+            value: EAnswer.not_approved,
+            label: "Không tán thành"
+        },
+        {
+            value: EAnswer.voiceless,
+            label: "Không biểu quyết"
+        },
+    ]
 
     return (
         <Dialog open={open.isOpen}>
@@ -145,82 +160,38 @@ function ModalVotting() {
                         </>
                     }
 
-
                     <div className="mt-4 flex flex-col gap-2">
-                        <button
-                            type="button"
-                            className={`w-full rounded-full border px-6 py-4 flex items-center justify-between text-gray-700 transition-colors ${
-                                selectedAnswer === EAnswer.approved
-                                    ? "border-primary bg-primary/10"
-                                    : "border-gray-300 bg-white hover:bg-gray-50"
-                            }`}
-                            onClick={() => setSelectedAnswer(EAnswer.approved)}
-                        >
-                            <span>Tán thành</span>
-                            <span
-                                className={`h-5 w-5 rounded-full border flex items-center justify-center ${
-                                    selectedAnswer === EAnswer.approved
-                                        ? "border-primary"
-                                        : "border-gray-400"
-                                }`}
-                            >
-                                {selectedAnswer === EAnswer.approved && (
-                                    <span className="h-2.5 w-2.5 rounded-full bg-primary" />
-                                )}
-                            </span>
-                        </button>
-
-                        <button
-                            type="button"
-                            className={`w-full rounded-full border px-6 py-4 flex items-center justify-between text-gray-700 transition-colors ${
-                                selectedAnswer === EAnswer.not_approved
-                                    ? "border-blue-500 bg-blue-50"
-                                    : "border-gray-300 bg-white hover:bg-gray-50"
-                            }`}
-                            onClick={() => setSelectedAnswer(EAnswer.not_approved)}
-                        >
-                            <span>Không tán thành</span>
-                            <span
-                                className={`h-5 w-5 rounded-full border flex items-center justify-center ${
-                                    selectedAnswer === EAnswer.not_approved
-                                        ? "border-blue-500"
-                                        : "border-gray-400"
-                                }`}
-                            >
-                                {selectedAnswer === EAnswer.not_approved && (
-                                    <span className="h-2.5 w-2.5 rounded-full bg-blue-500" />
-                                )}
-                            </span>
-                        </button>
-
-                        <button
-                            type="button"
-                            className={`w-full rounded-full border px-6 py-4 flex items-center justify-between text-gray-700 transition-colors ${
-                                selectedAnswer === EAnswer.voiceless
-                                    ? "border-blue-500 bg-blue-50"
-                                    : "border-gray-300 bg-white hover:bg-gray-50"
-                            }`}
-                            onClick={() => setSelectedAnswer(EAnswer.voiceless)}
-                        >
-                            <span>Không biểu quyết</span>
-                            <span
-                                className={`h-5 w-5 rounded-full border flex items-center justify-center ${
-                                    selectedAnswer === EAnswer.voiceless
-                                        ? "border-blue-500"
-                                        : "border-gray-400"
-                                }`}
-                            >
-                                {selectedAnswer === EAnswer.voiceless && (
-                                    <span className="h-2.5 w-2.5 rounded-full bg-blue-500" />
-                                )}
-                            </span>
-                        </button>
+                        {
+                            options.map(option => (
+                                <button
+                                    key={option.value}
+                                    type="button"
+                                    className={`w-full rounded-full border px-6 py-4 flex items-center justify-between text-gray-700 transition-colors ${selectedAnswer === option.value
+                                            ? "border-primary bg-primary/10"
+                                            : "border-gray-300 bg-white hover:bg-gray-50"
+                                        }`}
+                                    onClick={() => setSelectedAnswer(option.value)}
+                                >
+                                    <span>{option.label}</span>
+                                    <span
+                                        className={`h-5 w-5 rounded-full border flex items-center justify-center ${selectedAnswer === option.value
+                                                ? "border-primary"
+                                                : "border-gray-400"
+                                            }`}
+                                    >
+                                        {selectedAnswer === option.value && (
+                                            <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+                                        )}
+                                    </span>
+                                </button>
+                            ))
+                        }
                     </div>
 
                     <div className="mt-4 flex justify-center">
                         <Button
                             className="w-56 rounded-full"
-                            disabled={!selectedAnswer || meetingAnswerVoteMutation.isPending}
+                            disabled={!(selectedAnswer?.toString()) || meetingAnswerVoteMutation.isPending}
                             onClick={() => {
                                 if (!selectedAnswer) return;
                                 handleMeetingAnswerVoteMutation(selectedAnswer)

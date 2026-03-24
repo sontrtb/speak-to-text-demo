@@ -8,7 +8,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import MyMeetingList from "./my-meeting-list";
 import { useMemo } from "react";
 
-function MyMeeting() {
+interface IMyMeeting {
+    searchString: string
+}
+
+function MyMeeting(props: IMyMeeting) {
+    const {searchString} = props;
+
     const { date } = useDate();
 
     const params: IListMeetingParams = {
@@ -24,7 +30,9 @@ function MyMeeting() {
         const live: IMeeting[] = [];
         const end: IMeeting[] = [];
 
-        listMeetingQuery.data?.data?.data?.forEach(m => {
+        const listMeetingSearch = listMeetingQuery.data?.data?.data?.filter(s => s.name.includes(searchString))
+
+        listMeetingSearch?.forEach(m => {
             if(m.status === 0) {
                 upcoming.push(m)
             } else if(m.status == 1) {
@@ -39,7 +47,7 @@ function MyMeeting() {
             live,
             end
         }
-    }, [listMeetingQuery.data?.data?.data])
+    }, [listMeetingQuery.data?.data?.data, searchString])
     
     return (
         <div className="mt-4">

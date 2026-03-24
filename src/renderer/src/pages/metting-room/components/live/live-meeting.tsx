@@ -23,8 +23,6 @@ function LiveMeeting(props: LiveMeetingProps) {
         mutationFn: startRecording
     })
 
-    console.log("user", user)
-
     return (
         <div className="relative w-full h-[calc(100vh-190px)] bg-black overflow-hidden rounded-lg">
             <JitsiMeeting

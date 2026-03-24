@@ -1,6 +1,5 @@
 import { Outlet } from 'react-router-dom'
 import { AuthGate } from '@/providers/auth-provider'
-import useNotification from '@/hooks/use-notification'
 import { useUserStore } from '@/stores/useUserStore'
 import { getRightOfUser } from '@/apis/auth'
 import { useEffect } from 'react'
@@ -10,8 +9,6 @@ import { accountDetail } from '@/apis/profile'
 
 export default function AuthenticatedLayout() {
     const { user, setUser } = useUserStore()
-
-    useNotification(user?.accountInfo.userName)
 
     const { setRight } = useRightStore()
 

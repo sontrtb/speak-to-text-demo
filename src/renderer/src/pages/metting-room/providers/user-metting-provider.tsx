@@ -1,11 +1,12 @@
-import { ESyncParticipantStateAction, getPersonalMeeting } from "@/apis/meeting";
+import { ESyncParticipantStateAction, getOnlineUsers, getPersonalMeeting } from "@/apis/meeting";
 import type { IUserMeeting } from "@/apis/meeting";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { useMeeting } from "./metting-provider";
 import { useQuery } from "@tanstack/react-query";
 import keyQuery from "@/apis/keyQuery";
-import { EActionNoti, useNotificationStore } from "@/stores/useNotificationStore";
+import { EActionNoti, useNotificationStore } from "@/stores/use-notification-store";
 import { useUserStore } from "@/stores/useUserStore";
+import { turnOffMicro, turnOnMicro } from "@/lib/micro";
 
 export interface IMember extends IUserMeeting {
     micOn: boolean;
@@ -36,14 +37,30 @@ export const UserMeetingProvider = ({ children }: { children: React.ReactNode })
     })
     const listPersonalMeeting = personalMeetingQuery.data?.data
 
-    const personalMeetingRefetch = () => {
-        personalMeetingQuery.refetch()
+    const onlineUsersQuery = useQuery({
+        queryFn: () => getOnlineUsers(),
+        queryKey: [keyQuery.getOnlineUsers]
+    })
+    const onlineUsers = onlineUsersQuery.data?.data
+
+    const onlineUsersRefetch = () => {
+        onlineUsersQuery.refetch()
     }
 
     useEffect(() => {
-        const membersInit = listPersonalMeeting?.map(p => ({ ...p, micOn: false, cameraOn: false }))
+        let membersInit: IMember[] | undefined
+        if (meeting.status === 1) {
+            membersInit =
+                listPersonalMeeting
+                    ?.filter(u => onlineUsers?.includes(u.userName))
+                    ?.map(p => ({ ...p, micOn: false, cameraOn: false }))
+        } else {
+            membersInit = listPersonalMeeting
+                ?.map(p => ({ ...p, micOn: false, cameraOn: false }))
+        }
+
         setMembers(membersInit ?? [])
-    }, [listPersonalMeeting])
+    }, [listPersonalMeeting, onlineUsers, meeting.status])
 
     // Bắt thông báo
     const { subscribe } = useNotificationStore()
@@ -52,9 +69,9 @@ export const UserMeetingProvider = ({ children }: { children: React.ReactNode })
             if (data.controlAction === ESyncParticipantStateAction.audio) {
                 setMembers((prev) => prev.map((m) => (m.userName === data.username ? { ...m, micOn: !!data.value } : m)));
                 if (data.value) {
-                    window.micro.start()
+                    turnOnMicro()
                 } else {
-                    window.micro.stop()
+                    turnOffMicro()
                 }
             }
             if (data.controlAction === ESyncParticipantStateAction.video) {
@@ -66,9 +83,9 @@ export const UserMeetingProvider = ({ children }: { children: React.ReactNode })
             if (data.mediaType === ESyncParticipantStateAction.audio) {
                 setMembers((prev) => prev.map((m) => ({ ...m, micOn: !!data.value })))
                 if (data.value) {
-                    window.micro.start()
+                    turnOnMicro()
                 } else {
-                    window.micro.stop()
+                    turnOffMicro()
                 }
             }
             if (data.mediaType === ESyncParticipantStateAction.video) {
@@ -80,11 +97,11 @@ export const UserMeetingProvider = ({ children }: { children: React.ReactNode })
             if (data.controlType === ESyncParticipantStateAction.audio) {
                 setMembers((prev) => prev.map((m) => (m.userName === data.username ? { ...m, micOn: !!data.value } : m)));
                 if (data.value) {
-                    window.micro.start()
+                    turnOnMicro()
                 } else {
-                    window.micro.stop()
+                    turnOffMicro()
                 }
-            
+
             } else if (data.controlType === ESyncParticipantStateAction.video) {
                 setMembers((prev) => prev.map((m) => (m.userName === data.username ? { ...m, cameraOn: !!data.value } : m)));
             }
@@ -107,7 +124,7 @@ export const UserMeetingProvider = ({ children }: { children: React.ReactNode })
             value={{
                 members: members,
                 isMainMember: isMainMember,
-                refetch: personalMeetingRefetch
+                refetch: onlineUsersRefetch
             }}
         >
             {children}

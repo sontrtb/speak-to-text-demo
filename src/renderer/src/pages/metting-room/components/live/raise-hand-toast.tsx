@@ -1,4 +1,4 @@
-import type { INotificationData } from "@/stores/useNotificationStore";
+import type { INotificationData } from "@/stores/use-notification-store";
 import { Hand } from "lucide-react";
 
 function RaiseHandToast({ data }: { data: INotificationData }) {

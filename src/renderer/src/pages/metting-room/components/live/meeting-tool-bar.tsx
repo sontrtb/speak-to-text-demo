@@ -8,7 +8,7 @@ import { useMeeting } from "../../providers/metting-provider"
 import { useNavigate } from "react-router-dom"
 import { cn } from "@/lib/utils"
 import { useUserStore } from "@/stores/useUserStore"
-import { EActionNoti, useNotificationStore } from "@/stores/useNotificationStore"
+import { EActionNoti, useNotificationStore } from "@/stores/use-notification-store"
 import { toast } from "react-toastify"
 import RaiseHandToast from "./raise-hand-toast"
 import ModalListUser from "./modal-list-user"
@@ -27,6 +27,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+import { turnOffMicro } from "@/lib/micro"
 
 interface MeetingToolBarProps {
     jitsiApi: IJitsiMeetExternalApi | null
@@ -70,7 +71,7 @@ function MeetingToolBar(props: MeetingToolBarProps) {
     const [openConfirmEnd, setOpenConfirmEnd] = useState(false)
 
     const backToHome = () => {
-        window.micro.stop()
+        turnOffMicro()
         natvigate("/dashboard")
     }
 
@@ -112,7 +113,7 @@ function MeetingToolBar(props: MeetingToolBarProps) {
     const endMeetingMutation = useMutation({
         mutationFn: endMeeting,
         onSuccess: () => {
-            window.micro.stop()
+            turnOffMicro()
             natvigate("/dashboard")
         }
     })

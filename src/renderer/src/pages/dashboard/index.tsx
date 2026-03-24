@@ -16,6 +16,8 @@ import { EManagerMeeting } from "@/apis/auth"
 function DashboardPage() {
     const { right } = useRightStore()
 
+    const [searchString, setSearchString] = useState("")
+
     const [openCreateMeet, setOpenCreateMeet] = useState(false)
     const [openJoinMeet, setOpenJoinMeet] = useState(false)
 
@@ -48,6 +50,7 @@ function DashboardPage() {
                         <Input
                             className="my-4"
                             placeholder="Tìm kiếm cuộc họp..."
+                            onChange={e => setSearchString(e.target.value)}
                         />
 
                         {/* <div className="flex mt-4 gap-4">
@@ -82,7 +85,7 @@ function DashboardPage() {
                         </Card>
                     </div> */}
 
-                        <MyMeeting />
+                        <MyMeeting searchString={searchString}/>
                     </CardContent>
                 </Card>
 

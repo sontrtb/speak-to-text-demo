@@ -16,7 +16,7 @@ import Overview from "./components/overview";
 import Empty from "@/components/ui/empty";
 import { Button } from "@/components/ui/button";
 import ModalVotting from "./components/modal-votting";
-import { EActionNoti, useNotificationStore } from "@/stores/useNotificationStore";
+import { EActionNoti, useNotificationStore } from "@/stores/use-notification-store";
 import { inforToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
@@ -33,9 +33,15 @@ import type { IJitsiMeetExternalApi } from "@jitsi/react-sdk/lib/types";
 import MeetingToolBar from "./components/live/meeting-tool-bar";
 import ChatAI from "./components/chat-ai";
 import MeetingCaption from "./components/live/meeting-caption";
+import useNotification from "@/hooks/use-notification";
+import { useUserStore } from "@/stores/useUserStore";
 
 function MettingRoom() {
     const { id } = useParams() as { id: string };
+
+    const { user } = useUserStore()
+
+    useNotification(user?.accountInfo.userName)
 
     const [jitsiApi, setJitsiApi] = useState<IJitsiMeetExternalApi | null>(null);
 

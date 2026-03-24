@@ -7,7 +7,7 @@ import { useMeeting } from "../../providers/metting-provider"
 import { useUserStore } from "@/stores/useUserStore"
 import keyQuery from "@/apis/keyQuery"
 import { useEffect, useState } from "react"
-import { EActionNoti, useNotificationStore } from "@/stores/useNotificationStore"
+import { EActionNoti, useNotificationStore } from "@/stores/use-notification-store"
 import { inforToast } from "@/lib/toast"
 import { cn } from "@/lib/utils";
 

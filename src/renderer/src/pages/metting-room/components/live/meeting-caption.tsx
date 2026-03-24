@@ -1,4 +1,4 @@
-import { EActionNoti, useNotificationStore } from "@/stores/useNotificationStore"
+import { EActionNoti, useNotificationStore } from "@/stores/use-notification-store"
 import { useEffect, useRef, useState } from "react"
 import { useUserMeeting } from "../../providers/user-metting-provider"
 
