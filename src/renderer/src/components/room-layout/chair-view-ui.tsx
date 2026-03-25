@@ -55,7 +55,6 @@ function ChairViewUi(props: ChairViewProps) {
 
     const { userSelectRoomLayout, setUserSelectRoomLayout, clearUserSelectRoomLayout } = useUserSelectRoomLayout()
 
-
     const { meeting } = useMeeting()
     const { members, isMainMember } = useUserMeeting()
 

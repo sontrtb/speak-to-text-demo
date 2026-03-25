@@ -2,7 +2,7 @@ import { create } from 'zustand'
 
 interface IUserSelectRoomLayout {
   userId: string;
-  userName: string
+  userName: string;
 }
 
 export interface UserSelectRoomLayoutState {

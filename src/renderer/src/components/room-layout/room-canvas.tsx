@@ -4,10 +4,11 @@ import ChairFormUi from "./chair-form-ui";
 import ChairViewUi from "./chair-view-ui";
 import ChairDeviceIdentificationUi from "./chair-device-identification-ui";
 import Empty from "../ui/empty";
+import ChairViewWelcomeUi from "./chair-view-welcome-ui";
 
 interface RoomLayoutProps {
     room: IRoomDetail | undefined;
-    type: "create-room" | "view-user" | "device-identification";
+    type: "create-room" | "view-user" | "device-identification" | "view-user-welcome";
     layoutUser?: ILayoutUser[];
 }
 
@@ -217,6 +218,13 @@ export default function RoomLayout(props: RoomLayoutProps) {
             />
         } else if (type === "device-identification") {
             return <ChairDeviceIdentificationUi item={chair} scale={scaleClamped} rotationDeg={rotationDeg} />
+        } else if (type === "view-user-welcome") {
+            return <ChairViewWelcomeUi
+                item={chair}
+                scale={scaleClamped}
+                rotationDeg={rotationDeg}
+                layoutUser={layoutUser ?? []}
+            />
         }
 
         return null
@@ -224,31 +232,6 @@ export default function RoomLayout(props: RoomLayoutProps) {
 
     return (
         <div className="relative flex flex-col w-full rounded-lg">
-            {/* Thanh zoom: giới hạn theo viewport ngang + chuẩn cao 100vh−300px */}
-            {/* <div className="flex items-center gap-1 shrink-0 p-2">
-                <Button
-                    onClick={() => handleZoom(-ZOOM_STEP)}
-                    disabled={scaleClamped <= ZOOM_MIN}
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                >
-                    -
-                </Button>
-                <span className="text-xs text-white min-w-16 text-center tabular-nums">
-                    {Math.round(scaleClamped * 100)}%
-                </span>
-                <Button
-                    type="button"
-                    onClick={() => handleZoom(ZOOM_STEP)}
-                    disabled={scaleClamped >= scaleMax}
-                    variant="outline"
-                    size="sm"
-                >
-                    +
-                </Button>
-            </div> */}
-            {/* Viewport giới hạn bằng kích thước cha, scroll khi zoom lớn */}
             <div
                 ref={viewportRef}
                 className="hide-scrollbar overflow-auto flex-1 min-h-60 w-full"

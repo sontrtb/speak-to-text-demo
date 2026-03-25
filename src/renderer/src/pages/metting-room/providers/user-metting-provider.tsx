@@ -17,6 +17,7 @@ type UserMeetingContextType = {
     members: IMember[];
     isMainMember: boolean;
     refetch: () => void;
+    inforMe?: IMember;
 };
 
 const UserMeetingContext = createContext<UserMeetingContextType | undefined>(undefined);
@@ -30,6 +31,7 @@ export const UserMeetingProvider = ({ children }: { children: React.ReactNode })
     const [members, setMembers] = useState<IMember[]>([]);
 
     const isMainMember = members.find(m => m.isChuTri)?.userName === user?.accountInfo.userName
+    const inforMe = members.find(m => m.userName === user?.accountInfo.userName)
 
     const personalMeetingQuery = useQuery({
         queryFn: () => getPersonalMeeting(meeting.id),
@@ -124,6 +126,7 @@ export const UserMeetingProvider = ({ children }: { children: React.ReactNode })
             value={{
                 members: members,
                 isMainMember: isMainMember,
+                inforMe: inforMe,
                 refetch: onlineUsersRefetch
             }}
         >

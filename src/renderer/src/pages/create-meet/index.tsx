@@ -9,18 +9,20 @@ import RoomMap from "./components/room-map"
 import { createRoomSchema } from "./validaton"
 import type { ICreateRoomForm } from "./validaton";
 import { yupResolver } from "@hookform/resolvers/yup"
-import { FormProvider, useForm } from "react-hook-form"
+import { FormProvider, useForm, useWatch } from "react-hook-form"
 import type { SubmitHandler } from "react-hook-form";
 import { Button } from "@/components/ui/button"
 import { errorToast, successToast } from "@/lib/toast"
-import { useMutation } from "@tanstack/react-query"
-import { createRoom } from "@/apis/room"
+import { useMutation, useQuery } from "@tanstack/react-query"
+import { createRoom, roomDetail } from "@/apis/room"
 import { useNavigate } from "react-router-dom"
 import { Card, CardContent } from "@/components/ui/card"
 import moment from "moment"
+import keyQuery from "@/apis/keyQuery"
 
 function CreateMeet() {
     const navigate = useNavigate()
+
 
     const form = useForm({
         resolver: yupResolver(createRoomSchema),
@@ -28,6 +30,18 @@ function CreateMeet() {
             votes: []
         },
     })
+
+    const roomId = useWatch({
+        control: form.control,
+        name: "roomId",
+    })
+
+    const roomDetailQuery = useQuery({
+        enabled: !!roomId,
+        queryFn: () => roomDetail(roomId!),
+        queryKey: [keyQuery.roomDetail, roomId]
+    })
+    const roomSelected = roomDetailQuery.data?.data
 
     const createRoomMutation = useMutation({
         mutationFn: createRoom,
@@ -39,6 +53,15 @@ function CreateMeet() {
 
     const validationData = (data: ICreateRoomForm) => {
         const isChuTri = data.personal?.find(d => d.isChuTri)
+        if (!data.expectedStartTime) {
+            errorToast("Vui lòng chọn thời gian bắt đầu")
+            return false
+        }
+
+        if (moment(data.expectedStartTime).isBefore(moment())) {
+            errorToast("Thời gian bắt đầu không được ở quá khứ")
+            return false
+        }
         if (!isChuTri) {
             errorToast("Vui lòng chọn người chủ trì")
             return false
@@ -53,6 +76,16 @@ function CreateMeet() {
         const isName = data.name && data.name.length > 0
         if (!isName) {
             errorToast("Vui lòng nhập tên cuộc họp")
+            return false
+        }
+
+        if ((roomSelected?.items?.length ?? 0) < (data.personal?.length ?? 0)) {
+            errorToast("Số người vượt quá số ghế ngồi")
+            return false
+        }
+
+        if (data.personal?.length !== data.roomLayouts?.length) {
+            errorToast("Vui lòng sắp xếp hết vị trí chỗ ngồi")
             return false
         }
 
@@ -114,7 +147,7 @@ function CreateMeet() {
                                 <Voting />
                             </TabsContent>
                             <TabsContent value="room-map" forceMount className="data-[state=inactive]:hidden">
-                                <RoomMap form={form as any} />
+                                <RoomMap roomSelected={roomSelected} form={form} />
                             </TabsContent>
                         </Tabs>
 

@@ -88,7 +88,7 @@ function ListUserControl() {
                             "flex items-center gap-3 px-2 py-2 rounded-lg transition-colors border",
                             userSelectRoomLayout?.userId === member.id ? "bg-card border-primary/30 border" : "border-transparent"
                         )}
-                        onClick={() => setUserSelectRoomLayout({ userId: member.id, userName: member.userName })}
+                        onClick={() => setUserSelectRoomLayout({ userId: member.id, userName: member.userName, })}
                     >
                         <Avatar size="lg">
                             <AvatarImage

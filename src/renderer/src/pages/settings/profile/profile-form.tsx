@@ -97,7 +97,7 @@ function ProfileForm() {
                     <FieldLabel>Chức danh</FieldLabel>
 
                     <Controller
-                        name="title"
+                        name="titleCode"
                         control={control}
                         render={({ field }) => (
                             <Select
@@ -119,8 +119,8 @@ function ProfileForm() {
                         )}
                     />
 
-                    {errors.title && (
-                        <FieldError>{errors.title.message}</FieldError>
+                    {errors.titleCode && (
+                        <FieldError>{errors.titleCode.message}</FieldError>
                     )}
                 </Field>
 

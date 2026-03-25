@@ -12,9 +12,11 @@ export interface IAccountUser {
     faceId: string;
     accountGroups: string[] | null;
     rights: string[] | null;
-    title: string | null;
     isActive: boolean;
     avatarFileId?: string;
+    title?: {
+        name?: string
+    }
 }
 
 export interface IUserStore {

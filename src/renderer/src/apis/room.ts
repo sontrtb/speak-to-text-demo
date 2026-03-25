@@ -1,6 +1,7 @@
 import type { ICreateRoomForm } from "@/pages/create-meet/validaton";
 import rootApi from "./root-api";
 import { IAccountUser } from "@/stores/useUserStore";
+import { IMeeting } from "./meeting";
 
 
 export type TableType = "rectangle" | "round" | "ellipse";
@@ -18,18 +19,18 @@ export interface IRoom {
 }
 
 export interface IRoomItem {
-    id: string;
-    height: number,
-    rotation: number,
-    style: string;
-    type: string;
-    width: number;
-    x: number;
-    y: number;
-    roomItemId: string,
-    deviceId?: string,
-    roomId?: string,
-  }
+  id: string;
+  height: number,
+  rotation: number,
+  style: string;
+  type: string;
+  width: number;
+  x: number;
+  y: number;
+  roomItemId: string,
+  deviceId?: string,
+  roomId?: string,
+}
 
 export interface IRoomDetail extends IRoom {
   items?: IRoomItem[]
@@ -42,6 +43,9 @@ export interface ILayoutUser {
   userName: string;
   roomItemId: string;
   avatarFileId: string;
+  title?: {
+    name?: string
+  }
 }
 
 export interface ICurrentRoomSnapshotParams {
@@ -60,6 +64,7 @@ export interface ICurrentRoomSnapshotRes {
       roleLabel?: string;
     }
   };
+  meeting?: IMeeting
 }
 
 const path = {
@@ -87,13 +92,13 @@ const roomDetail = async (id: string) => {
 };
 
 const createRoom = async (data: ICreateRoomForm) => {
-    return await rootApi<string>(
-        {
-            url: path.createRoom,
-            method: "post",
-            data: data
-        },
-    );
+  return await rootApi<string>(
+    {
+      url: path.createRoom,
+      method: "post",
+      data: data
+    },
+  );
 };
 
 const layoutUser = async (id: string) => {

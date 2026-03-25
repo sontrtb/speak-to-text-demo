@@ -82,7 +82,7 @@ function Overview(props: IOverview) {
                             </button>
                         </div>
 
-                        <ListUserControl isMini/>
+                        <ListUserControl/>
 
                         <div className="flex items-center gap-3 my-2 justify-between">
                             <h3 className="font-semibold text-white">Trò chuyện nhanh</h3>

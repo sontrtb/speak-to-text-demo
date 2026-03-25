@@ -49,13 +49,13 @@ function SecondScreenPage() {
                     <h1 className="text-7xl font-bold text-[#FFF200] mb-4 tracking-tight">
                         {currentRoomSnapshotData.currentSeat?.participant?.isGuest ?
                             currentRoomSnapshotData.currentSeat?.participant?.displayName :
-                            `${currentRoomSnapshotData.currentSeat?.participant?.roleLabel}: ${currentRoomSnapshotData.currentSeat?.participant?.displayName}`
+                            `${currentRoomSnapshotData.currentSeat?.participant?.roleLabel}: Đồng chí ${currentRoomSnapshotData.currentSeat?.participant?.displayName}`
                         }
                     </h1>
 
                     {
                         !currentRoomSnapshotData.currentSeat?.participant?.isGuest &&
-                        <p className="text-5xl mt-4 text-[#FFF200]">Phó đội trưởng</p>
+                        <p className="text-5xl mt-4 text-[#FFF200]">{currentRoomSnapshotData.currentSeat?.participant?.account?.title?.name}</p>
                     }
                 </>
             }

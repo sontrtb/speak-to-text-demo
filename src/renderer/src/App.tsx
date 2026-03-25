@@ -17,6 +17,7 @@ import '@excalidraw/excalidraw/index.css'
 import 'react-simple-keyboard/build/css/index.css';
 import SecondScreenPage from './pages/second-screen'
 import DeviceIdentificationProvider from './providers/device-identification-provider'
+import WelcomeScreen from './pages/welcome-screen'
 
 export default function App() {
   const [searchParams] = useSearchParams();
@@ -39,13 +40,14 @@ export default function App() {
       className="relative min-h-screen w-screen bg-center bg-no-repeat"
       style={appBackgroundStyle}
     >
-      {/* <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px]" /> */}
       <DeviceIdentificationProvider>
         <VirtualKeyboardProvider>
           <div className="relative z-10">
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/sign-in" element={<SignIn />} />
+
+              <Route path="/welcome" element={<WelcomeScreen />} />
 
               <Route element={<AuthenticatedLayout />}>
                 <Route element={<SidebarLayout />}>

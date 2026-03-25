@@ -114,9 +114,11 @@ export interface IUserMeeting {
   isJoined: boolean | null;
   joinTime: string | null;
 
-  title: string | null;
-
   isActive: boolean;
+
+  title?: {
+    name?: string
+  }
 }
 
 export type ITreeOrgAndUser = IUserMeeting;

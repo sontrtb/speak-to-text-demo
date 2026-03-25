@@ -16,14 +16,14 @@ import { EAnswer, getDetailVote, meetingAnswerVote } from "@/apis/vote";
 import type { IMeetingVote } from "@/apis/vote";
 import { useMeeting } from "../providers/metting-provider"
 import keyQuery from "@/apis/keyQuery"
-import { useUserStore } from "@/stores/useUserStore"
+import { useUserMeeting } from "../providers/user-metting-provider"
 
 function ModalVotting() {
     const { subscribe } = useNotificationStore()
 
     const { meeting } = useMeeting()
 
-    const { user } = useUserStore()
+    const { inforMe } = useUserMeeting()
 
     const [open, setOpen] = useState<{
         isOpen: boolean,
@@ -57,12 +57,16 @@ function ModalVotting() {
 
     useEffect(() => {
         const unsubscribeStartVoting = subscribe(EActionNoti.StartVoting, (data) => {
+            if (!inforMe?.isParticipateInVoting) return;
+
             if (data.voteId && data.meetingId === meeting.id) {
                 getDetailVoteMutation.mutate(data.voteId)
             }
         })
 
         const unsubscribeEndVoting = subscribe(EActionNoti.EndVoting, () => {
+            if (!inforMe?.isParticipateInVoting) return;
+            
             setOpen({
                 isOpen: false,
                 vote: undefined
@@ -85,11 +89,11 @@ function ModalVotting() {
         }
     })
     const handleMeetingAnswerVoteMutation = (answer: EAnswer) => {
-        if (!open.vote || !user?.accountInfo.userName) return;
+        if (!open.vote || !inforMe?.userName) return;
 
         meetingAnswerVoteMutation.mutate({
             voteId: open.vote.id,
-            userName: user.accountInfo.userName,
+            userName: inforMe.userName,
             answer: answer,
         })
     }
@@ -108,6 +112,10 @@ function ModalVotting() {
             label: "Không biểu quyết"
         },
     ]
+
+    if (!inforMe?.isParticipateInVoting) {
+        return null
+    }
 
     return (
         <Dialog open={open.isOpen}>
@@ -168,16 +176,16 @@ function ModalVotting() {
                                     key={option.value}
                                     type="button"
                                     className={`w-full rounded-full border px-6 py-4 flex items-center justify-between text-gray-700 transition-colors ${selectedAnswer === option.value
-                                            ? "border-primary bg-white"
-                                            : "border-gray-300 bg-white/70 hover:bg-gray-50"
+                                        ? "border-primary bg-white"
+                                        : "border-gray-300 bg-white/70 hover:bg-gray-50"
                                         }`}
                                     onClick={() => setSelectedAnswer(option.value)}
                                 >
                                     <span>{option.label}</span>
                                     <span
                                         className={`h-5 w-5 rounded-full border flex items-center justify-center ${selectedAnswer === option.value
-                                                ? "border-primary"
-                                                : "border-gray-400"
+                                            ? "border-primary"
+                                            : "border-gray-400"
                                             }`}
                                     >
                                         {selectedAnswer === option.value && (

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unnecessary-condition */
 import { Card, CardContent } from "@/components/ui/card"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -60,7 +59,10 @@ function InforMeet({ form }: { form: UseFormReturn<ICreateRoomForm> }) {
                             render={({ field }) => (
                                 <Select
                                     value={field.value ?? undefined}
-                                    onValueChange={field.onChange}
+                                    onValueChange={(value) => {
+                                        field.onChange(value)
+                                        form.setValue("roomLayouts", [])
+                                    }}
                                 >
                                     <SelectTrigger className="w-full">
                                         <SelectValue placeholder="-- Phòng họp --" />
@@ -90,7 +92,6 @@ function InforMeet({ form }: { form: UseFormReturn<ICreateRoomForm> }) {
                             render={({ field }) => (
                                 <DatePicker
                                     enableTime
-                                    // error={formState.errors.expectedStartTime?.message}
                                     onChange={field.onChange}
                                     value={field.value}
                                 />)}

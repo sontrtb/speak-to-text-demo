@@ -1,28 +1,17 @@
-import type { UseFormReturn } from "react-hook-form"
-import type { ICreateRoomForm } from "../../validaton"
 import { useWatch } from "react-hook-form"
-import keyQuery from "@/apis/keyQuery"
-import { useQuery } from "@tanstack/react-query"
-import { roomDetail } from "@/apis/room"
+import { IRoomDetail } from "@/apis/room"
 import RoomLayout from "../../../../components/room-layout/room-canvas"
 import { Separator } from "@/components/ui/separator"
 import MemberDrag from "./member-drag"
 import { DragDropProvider } from "@dnd-kit/react"
 import Empty from "@/components/ui/empty"
 
-function RoomMap({ form }: { form: UseFormReturn<ICreateRoomForm> }) {
+interface IRoomMap {
+    roomSelected?: IRoomDetail;
+    form: any
+}
 
-    const roomId = useWatch({
-        control: form.control,
-        name: "roomId",
-    })
-
-    const roomDetailQuery = useQuery({
-        enabled: !!roomId,
-        queryFn: () => roomDetail(roomId!),
-        queryKey: [keyQuery.roomDetail, roomId]
-    })
-    const roomSelected = roomDetailQuery.data?.data
+function RoomMap({ roomSelected, form }: IRoomMap) {
 
     const personal = useWatch({
         control: form.control,

@@ -143,15 +143,15 @@ function DeviceIdentificationProvider({ children }: { children: ReactElement }) 
 
                         <FieldGroup>
                             <Field>
-                                <FieldLabel className="text-black">Chọn phòng họp</FieldLabel>
+                                <FieldLabel>Chọn phòng họp</FieldLabel>
                                 <Select
                                     value={deviceInfor?.roomId}
                                     onValueChange={(value) => {
                                         setDeviceInfor({ roomId: value })
                                     }}
                                 >
-                                    <SelectTrigger className="w-full text-black data-placeholder:text-gray-500!">
-                                        <SelectValue className="placeholder-gray-500!" placeholder="-- Chọn phòng họp --" />
+                                    <SelectTrigger className="w-ful">
+                                        <SelectValue placeholder="-- Chọn phòng họp --" />
                                     </SelectTrigger>
 
                                     <SelectContent>
