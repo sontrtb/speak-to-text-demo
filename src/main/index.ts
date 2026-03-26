@@ -18,32 +18,44 @@ let screenPermissionDialogShown = false
 
 let rtAudio: RtAudio | null = null;
 
-ipcMain.handle("start-mic", () => {
+ipcMain.handle("start-mic", async () => {
   if (rtAudio) return;
 
-  rtAudio = new RtAudio();
+  try {
+    rtAudio = new RtAudio();
 
-  rtAudio.openStream(
-    {
-      deviceId: rtAudio.getDefaultOutputDevice(), // Output device id (Get all devices using `getDevices`)
-      nChannels: 1, // Number of channels
-      firstChannel: 0, // First channel index on device (default = 0).
-    },
-    {
-      deviceId: rtAudio.getDefaultInputDevice(), // Input device id (Get all devices using `getDevices`)
-      nChannels: 1, // Number of channels
-      firstChannel: 0, // First channel index on device (default = 0).
-    },
-    0x2,
-    48000,
-    512,
-    "MicLoopback",
-    (input) => input,
-    () => { },
-  )
+    const devices = rtAudio.getDevices()
 
-  // Start the stream
-  rtAudio.start();
+    const inputDeviceId = rtAudio.getDefaultInputDevice();
+    const outputDeviceId = rtAudio.getDefaultOutputDevice();
+
+    const inputInfo = devices.find(d => d.id === inputDeviceId)
+    const outputInfo = devices.find(d => d.id === outputDeviceId)
+
+    const sampleRate = 48000;
+
+    const inputChannels = inputInfo?.inputChannels || 1
+    const outputChannels = outputInfo?.inputChannels || 2
+
+    rtAudio.openStream(
+      { deviceId: outputDeviceId, nChannels: outputChannels, firstChannel: 0 },
+      { deviceId: inputDeviceId, nChannels: inputChannels, firstChannel: 0 },
+      0x2,
+      sampleRate,
+      512,
+      "MicLoopback",
+      (pcm) => {
+       rtAudio?.write(pcm)
+      },
+      () => {},
+    );
+
+    rtAudio.start();
+  } catch (err) {
+    console.error("start-mic error:", err);
+    rtAudio = null;
+    throw err;
+  }
 });
 
 ipcMain.handle("stop-mic", () => {
@@ -211,5 +223,10 @@ app.on('window-all-closed', () => {
   }
 })
 
-// In this file you can include the rest of your app's specific main process
-// code. You can also put them in separate files and require them here.
+app.on("before-quit", () => {
+  if (rtAudio) {
+    rtAudio.stop();
+    rtAudio.closeStream();
+    rtAudio = null;
+  }
+})
