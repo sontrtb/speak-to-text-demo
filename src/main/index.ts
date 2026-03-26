@@ -11,13 +11,48 @@ import {
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
-
 import { machineIdSync } from "node-machine-id";
-
-import { ChildProcessWithoutNullStreams, spawn } from "child_process";
+import { RtAudio } from "audify";
 
 let screenPermissionDialogShown = false
-let loopbackProcess: ChildProcessWithoutNullStreams | null = null;
+
+let rtAudio: RtAudio | null = null;
+
+ipcMain.handle("start-mic", () => {
+  if (rtAudio) return;
+
+  rtAudio = new RtAudio();
+
+  rtAudio.openStream(
+    {
+      deviceId: rtAudio.getDefaultOutputDevice(), // Output device id (Get all devices using `getDevices`)
+      nChannels: 1, // Number of channels
+      firstChannel: 0, // First channel index on device (default = 0).
+    },
+    {
+      deviceId: rtAudio.getDefaultInputDevice(), // Input device id (Get all devices using `getDevices`)
+      nChannels: 1, // Number of channels
+      firstChannel: 0, // First channel index on device (default = 0).
+    },
+    0x2,
+    48000,
+    512,
+    "MicLoopback",
+    (input) => input,
+    () => { },
+  )
+
+  // Start the stream
+  rtAudio.start();
+});
+
+ipcMain.handle("stop-mic", () => {
+  if (rtAudio) {
+    rtAudio.stop();
+    rtAudio.closeStream();
+    rtAudio = null;
+  }
+});
 
 ipcMain.handle('jitsi-screen-sharing-get-sources', async (_event, options) => {
   if (process.platform === 'darwin') {
@@ -54,43 +89,15 @@ ipcMain.handle('jitsi-screen-sharing-get-sources', async (_event, options) => {
   }))
 })
 
-// Bật mic mic
-ipcMain.handle("start-mic", () => {
-  if (loopbackProcess) return;
-
-  loopbackProcess = spawn("pw-loopback", [], {
-    detached: false
-  });
-
-  loopbackProcess.stdout.on("data", (data) => {
-    console.log(`stdout: ${data}`);
-  });
-
-  loopbackProcess.stderr.on("data", (data) => {
-    console.error(`stderr: ${data}`);
-  });
-
-  loopbackProcess.on("close", () => {
-    loopbackProcess = null;
-  });
-});
-
-// Tắt mic monitor
-ipcMain.handle("stop-mic", () => {
-  if (loopbackProcess) {
-    loopbackProcess.kill();
-    loopbackProcess = null;
-  }
-});
-
 function createMainWindow(): void {
+
   // Create the browser window.
   const mainWindow = new BrowserWindow({
     width: 900,
     height: 670,
     show: false,
     autoHideMenuBar: true,
-    fullscreen: true,
+    fullscreen: false,
     ...(process.platform === 'linux' ? { icon } : {}),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
@@ -119,7 +126,7 @@ function createMainWindow(): void {
   }
 
   // if (process.env.VITE_MODE === 'app') {
-  //   mainWindow.webContents.setAudioMuted(true)
+  // mainWindow.webContents.setAudioMuted(true)
   // }
 }
 
@@ -203,13 +210,6 @@ app.on('window-all-closed', () => {
     app.quit()
   }
 })
-
-app.on("before-quit", () => {
-  if (loopbackProcess) {
-    loopbackProcess.kill("SIGTERM");
-    loopbackProcess = null;
-  }
-});
 
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and require them here.
