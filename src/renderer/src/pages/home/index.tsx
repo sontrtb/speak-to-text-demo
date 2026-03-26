@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { useUserStore } from "@/stores/useUserStore";
 import { Link, useNavigate } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
-import { turnOffMicro, turnOnMicro } from "@/lib/micro";
 // import { Shield, Video, Calendar, Users } from "lucide-react";
 
 function HomePage() {
@@ -13,11 +12,11 @@ function HomePage() {
     const navigate = useNavigate()
 
     const onClick = () => {
-        // if (isLogin) {
-        //     navigate("/dashboard")
-        // } else {
-        //     navigate("/sign-in")
-        // }
+        if (isLogin) {
+            navigate("/dashboard")
+        } else {
+            navigate("/sign-in")
+        }
     }
 
     return (
