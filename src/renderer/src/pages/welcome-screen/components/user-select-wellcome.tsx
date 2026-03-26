@@ -17,7 +17,7 @@ function UserSelectWellcome() {
       style={{ backgroundImage: `url(${bgSecondScreen})`, backgroundSize: "cover", backgroundPosition: "center" }}
     >
       <h1
-        className="text-3xl font-bold tracking-wide text-white uppercase"
+        className="text-3xl font-bold tracking-wide text-yellow-200 uppercase"
         style={{
           fontFamily: "'Georgia', 'Times New Roman', serif",
         }}
@@ -55,19 +55,19 @@ function UserSelectWellcome() {
         {/* Thông tin người dùng */}
         <div className="flex flex-col items-center gap-2 text-center">
           <p
-            className="text-4xl font-bold text-white leading-tight"
+            className="text-4xl font-bold text-yellow-200 leading-tight"
             style={{
               textShadow: "0 2px 12px rgba(0,0,0,0.5)",
             }}
           >
             Đồng chí:{" "}
-            <span className="text-yellow-200">
+            <span>
               {userActive?.fullName ?? userActive?.userName}
             </span>
           </p>
           {userActive?.title?.name && (
             <p
-              className="text-2xl font-medium text-white/90 mt-1"
+              className="text-2xl font-medium text-yellow-200 mt-1"
             >
               {userActive.title.name}
             </p>
