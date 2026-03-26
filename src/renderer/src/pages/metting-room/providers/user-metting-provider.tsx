@@ -43,13 +43,14 @@ export const UserMeetingProvider = ({ children }: { children: React.ReactNode })
         queryFn: () => getOnlineUsers(),
         queryKey: [keyQuery.getOnlineUsers]
     })
-    const onlineUsers = onlineUsersQuery.data?.data
+    
 
     const onlineUsersRefetch = () => {
         onlineUsersQuery.refetch()
     }
 
     useEffect(() => {
+        const onlineUsers = [...(onlineUsersQuery.data?.data ?? []), user?.accountInfo.userName]
         let membersInit: IMember[] | undefined
         if (meeting.status === 1) {
             membersInit =
@@ -62,7 +63,7 @@ export const UserMeetingProvider = ({ children }: { children: React.ReactNode })
         }
 
         setMembers(membersInit ?? [])
-    }, [listPersonalMeeting, onlineUsers, meeting.status])
+    }, [listPersonalMeeting, onlineUsersQuery.data?.data, meeting.status])
 
     // Bắt thông báo
     const { subscribe } = useNotificationStore()
