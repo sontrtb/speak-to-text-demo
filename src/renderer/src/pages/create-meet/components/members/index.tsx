@@ -19,7 +19,7 @@ function Members({ form }: { form: UseFormReturn<ICreateRoomForm> }) {
     const rawData = buildTreeOrgAndUserQuery.data?.data
 
     return (
-        <Card>
+        <Card className="h-[calc(100vh-216px)]">
             <CardContent>
                 <Controller
                     name="personal"

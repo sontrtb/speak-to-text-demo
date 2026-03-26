@@ -110,7 +110,7 @@ function CreateMeet() {
 
     return (
         <FormProvider {...form}>
-            <Card className="m-4 py-0 pb-3">
+            <Card className="m-4 py-0 pb-3 overflow-hidden">
                 <CardContent>
                     <form className="p-4" onSubmit={form.handleSubmit(onSubmit)}>
                         <Title>Tạo cuộc họp mới</Title>
