@@ -13,6 +13,7 @@ import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { machineIdSync } from "node-machine-id";
 import { RtAudio } from "audify";
+import faceEmbedding from './face-embedding';
 
 let screenPermissionDialogShown = false
 
@@ -120,7 +121,7 @@ function createMainWindow(): void {
   mainWindow.on('ready-to-show', () => {
     mainWindow.show()
     if (is.dev) {
-      mainWindow.webContents.openDevTools()
+      // mainWindow.webContents.openDevTools()
     }
   })
 
@@ -210,3 +211,5 @@ app.on("before-quit", () => {
     rtAudio = null;
   }
 })
+
+faceEmbedding()
