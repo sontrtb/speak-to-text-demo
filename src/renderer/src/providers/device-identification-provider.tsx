@@ -176,7 +176,7 @@ function DeviceIdentificationProvider({ children }: { children: ReactElement }) 
                         </FieldGroup>
 
                         <DialogFooter className="mt-4">
-                            <Button onClick={onSave}>
+                            <Button onClick={onSave} className="z-90">
                                 Lưu
                             </Button>
                         </DialogFooter>
