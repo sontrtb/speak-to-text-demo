@@ -212,4 +212,6 @@ app.on("before-quit", () => {
   }
 })
 
-faceEmbedding()
+faceEmbedding().catch((error) => {
+  console.error("Failed to start face embedding pipeline:", error);
+});
