@@ -5,7 +5,7 @@ interface IParseVoiceCommand {
     meetingId: string
 }
 
-type IDeviceType = 'light' | 'ac' | 'screen' | 'speaker' | 'projector'
+type IDeviceType = 'light' | 'ac' | 'screen' | 'speaker' | 'projector' | 'light_secondary'
 
 interface IBaseCommand {
     deviceType: IDeviceType

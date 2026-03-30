@@ -38,7 +38,7 @@ function IotItemControl(props: IIotItemControl) {
                 </div>
 
                 {
-                    unit && (
+                    valueMax != null && valueMin != null && (
                         <div
                             className="touch-none"
                             onPointerDown={(e) => e.stopPropagation()}
@@ -51,7 +51,7 @@ function IotItemControl(props: IIotItemControl) {
                                 <p className="text-sm">{value}{unit}</p>
                             </div>
                             <Slider
-                                value={[value ?? 0]}
+                                value={[value ?? valueMin]}
                                 max={valueMax}
                                 min={valueMin}
                                 step={1}

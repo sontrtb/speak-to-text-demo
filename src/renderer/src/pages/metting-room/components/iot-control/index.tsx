@@ -23,9 +23,9 @@ type IotControlItem = {
     value?: number;
 }
 
-// Index mapping: light=0, ac=1, screen/projector=2, speaker=3
 const DEVICE_TYPE_INDEX: Record<IDeviceType, number> = {
     light: 0,
+    light_secondary: 4,
     ac: 1,
     screen: 2,
     projector: 2,
@@ -68,11 +68,15 @@ const INITIAL_IOT_CONTROLS: IotControlItem[] = [
         value: 30,
         icon: <Speaker size={22} className="text-green-500" />
     },
-    // {
-    //     name: "Hệ thống micro",
-    //     status: true,
-    //     icon: <Mic size={22} className="text-red-500" />
-    // }
+    {
+        name: "Đèn phụ",
+        status: true,
+        unitText: "Độ sáng",
+        valueMax: 4,
+        valueMin: 1,
+        value: 2,
+        icon: <Lightbulb size={22} className="text-yellow-500" />
+    }
 ]
 
 function IotControl() {
@@ -88,13 +92,6 @@ function IotControl() {
             color: "text-primary",
             border: "border-blue-200"
         },
-        // {
-        //     name: "Kết nối",
-        //     value: "Tốt",
-        //     icon: Wifi,
-        //     color: "text-primary",
-        //     border: "border-blue-200"
-        // },
         {
             name: "Thiết bị",
             value: "4/4",
@@ -118,14 +115,6 @@ function IotControl() {
                 if (targetIndex < 0 || targetIndex >= updated.length) continue
 
                 const item = { ...updated[targetIndex] }
-
-                console.log('[IOT] Processing:', {
-                    action: cmd.action,
-                    value: cmd.value,
-                    deviceType: cmd.deviceType,
-                    targetIndex,
-                    before: { status: item.status, value: item.value }
-                })
 
                 if (cmd.action === 'toggle') {
                     item.status = cmd.value
