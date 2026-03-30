@@ -11,73 +11,8 @@ import {
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
-import { machineIdSync } from "node-machine-id";
-import { RtAudio } from "audify";
-import {
-  enableFaceEmbedding,
-  disableFaceEmbedding,
-  onNewFaceDetected,
-} from './face-embedding';
 
 let screenPermissionDialogShown = false
-
-let rtAudio: RtAudio | null = null;
-
-ipcMain.handle("start-mic", async () => {
-  if (rtAudio) return;
-
-  try {
-    rtAudio = new RtAudio();
-
-    const devices = rtAudio.getDevices()
-
-    const inputDeviceId = rtAudio.getDefaultInputDevice();
-    const outputDeviceId = rtAudio.getDefaultOutputDevice();
-
-    const inputInfo = devices.find(d => d.id === inputDeviceId)
-    const outputInfo = devices.find(d => d.id === outputDeviceId)
-
-    const sampleRate = 48000;
-
-    const inputChannels = inputInfo?.inputChannels || 1
-    const outputChannels = outputInfo?.inputChannels || 2
-
-    rtAudio.openStream(
-      { deviceId: outputDeviceId, nChannels: outputChannels, firstChannel: 0 },
-      { deviceId: inputDeviceId, nChannels: inputChannels, firstChannel: 0 },
-      0x2,
-      sampleRate,
-      512,
-      "MicLoopback",
-      (pcm) => {
-       rtAudio?.write(pcm)
-      },
-      () => {},
-    );
-
-    rtAudio.start();
-  } catch (err) {
-    console.error("start-mic error:", err);
-    rtAudio = null;
-    throw err;
-  }
-});
-
-ipcMain.handle("stop-mic", () => {
-  if (rtAudio) {
-    rtAudio.stop();
-    rtAudio.closeStream();
-    rtAudio = null;
-  }
-});
-
-ipcMain.handle("enable-face-embedding", async () => {
-  await enableFaceEmbedding();
-});
-
-ipcMain.handle("disable-face-embedding", () => {
-  disableFaceEmbedding();
-});
 
 ipcMain.handle('jitsi-screen-sharing-get-sources', async (_event, options) => {
   if (process.platform === 'darwin') {
@@ -181,10 +116,6 @@ app.whenReady().then(() => {
 
   ipcMain.on('ping', () => console.log('pong'))
 
-  ipcMain.handle('getDeviceId', () => {
-    return machineIdSync()
-  })
-
   createMainWindow()
 
   // màn hình phụ
@@ -213,22 +144,5 @@ app.whenReady().then(() => {
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {
     app.quit()
-  }
-})
-
-app.on("before-quit", () => {
-  disableFaceEmbedding();
-  if (rtAudio) {
-    rtAudio.stop();
-    rtAudio.closeStream();
-    rtAudio = null;
-  }
-})
-
-onNewFaceDetected((result) => {
-  for (const win of BrowserWindow.getAllWindows()) {
-    if (!win.isDestroyed()) {
-      win.webContents.send('face:new-detected', result)
-    }
   }
 })
