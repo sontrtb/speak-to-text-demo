@@ -44,7 +44,7 @@ export default function App() {
         <VirtualKeyboardProvider>
           <div className="relative z-10">
             <Routes>
-              <Route path="/" element={<HomePage />} />
+              <Route path="/" element={<WelcomeScreen />} />
               <Route path="/sign-in" element={<SignIn />} />
 
               <Route path="/welcome" element={<WelcomeScreen />} />

@@ -28,7 +28,7 @@ function resolveModelPath(fileName: string): string {
 
 export const FPS = 20;
 export const RTSP_URL = "rtsp://admin:d2s%402026@192.168.110.64:554/Streaming/Channels/101";
-export const CACHE_TTL = 10000;
+export const CACHE_TTL = 5000;
 /** Thời gian giữ embedding khách trong cache (ms). */
 export const GUEST_CACHE_TTL = 2000;
 
