@@ -64,35 +64,37 @@ function InputFile({
 
     return (
         <div>
-            {
-                isPreview && files.map((file) => (
-                    <div key={file.id} className="flex gap-4 p-2 items-center border rounded-md mb-2">
-                        <img
-                            src={getFileIcon(file.icon)}
-                            className="w-8 h-8 shrink-0"
-                        />
+            <div className="h-60 overflow-scroll hide-scrollbar mb-2">
+                {
+                    isPreview && files.map((file) => (
+                        <div key={file.id} className="flex gap-4 p-2 items-center border rounded-md mb-2 bg-white/20">
+                            <img
+                                src={getFileIcon(file.icon)}
+                                className="w-8 h-8 shrink-0"
+                            />
 
-                        <div className="flex-1 min-w-0">
-                            <p className="truncate">{file.fileName}</p>
-                            <p className="text-xs text-gray-500">
-                                {formatBytes(file.fileSize)}
-                            </p>
-                        </div>
-
-                        {
-                            !disabled &&
-                            <div className="shrink-0">
-                                <Button variant="outline" onClick={() => {
-                                    setFiles(pre => pre.filter(f => f.id !== file.id))
-                                }}>
-                                    <Trash className="text-red-400" />
-                                </Button>
+                            <div className="flex-1 min-w-0">
+                                <p className="truncate text-text">{file.fileName}</p>
+                                <p className="text-xs text-gray-300">
+                                    {formatBytes(file.fileSize)}
+                                </p>
                             </div>
-                        }
 
-                    </div>
-                ))
-            }
+                            {
+                                !disabled &&
+                                <div className="shrink-0">
+                                    <Button variant="outline" onClick={() => {
+                                        setFiles(pre => pre.filter(f => f.id !== file.id))
+                                    }}>
+                                        <Trash className="text-red-400" />
+                                    </Button>
+                                </div>
+                            }
+
+                        </div>
+                    ))
+                }
+            </div>
 
             {
                 !disabled &&

@@ -28,7 +28,7 @@ function DocumentsList(props: IDocumentsList) {
 
     return (
         <CardContent>
-            <div className="h-full overflow-scroll hide-scrollbar">
+            <div className="h-[calc(100vh-180px)] overflow-scroll hide-scrollbar">
                 {
                     getDocsInMeetQuery.data?.data?.map((doc) => (
                         <div key={doc.fileName} className="p-4 mt-4 flex rounded-sm bg-primary-foreground justify-between">

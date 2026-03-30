@@ -40,7 +40,7 @@ function ModalCreateVote(props: IModalCreateVote) {
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
-            <DialogContent className="sm:max-w-sm">
+            <DialogContent className="w-lg">
                 <VoteForm
                     type="create"
                     onSubmit={onSubmit}
