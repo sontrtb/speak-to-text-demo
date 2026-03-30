@@ -5,7 +5,7 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from "@/components/ui/tooltip"
-import useUserSelectRoomLayout from "@/stores/use-user-select-room-layout";
+import useUserSelectWelcomeScreen from "@/stores/use-user-select-welcome-screen";
 
 import getInitials from "@/lib/get-initials";
 import chairIcon from "@/assets/img/chair-icon.png";
@@ -22,7 +22,7 @@ interface ChairViewProps {
 function ChairViewWelcomeUi(props: ChairViewProps) {
     const { item, scale, layoutUser, rotationDeg = 0 } = props;
 
-    const { userSelectRoomLayout, setUserSelectRoomLayout, clearUserSelectRoomLayout } = useUserSelectRoomLayout()
+    const { userSelectWelcomeScreen } = useUserSelectWelcomeScreen()
 
     const size = n(item.width) * scale;
     const left = n(item.x) * scale;
@@ -31,16 +31,12 @@ function ChairViewWelcomeUi(props: ChairViewProps) {
     const userActive = layoutUser.find(user => user.roomItemId === item.id)
     const isGray = !!userActive;
 
-    const isShowDetail = userSelectRoomLayout?.userName === userActive?.userName
+    const isShowDetail = !!userActive?.userName &&  userSelectWelcomeScreen.some(u => u.userName === userActive.userName)
 
     if (userActive) {
         return (
-            <Tooltip open={isShowDetail} onOpenChange={(open) => {
-                if (!open) {
-                    clearUserSelectRoomLayout()
-                }
-            }}>
-                <TooltipTrigger asChild onClick={() => setUserSelectRoomLayout(userActive)}>
+            <Tooltip open={isShowDetail}>
+                <TooltipTrigger asChild>
                     <div
                         style={{
                             position: "absolute",

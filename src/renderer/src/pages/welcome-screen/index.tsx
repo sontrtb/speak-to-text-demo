@@ -8,14 +8,18 @@ import { MeetingProvider } from "../metting-room/providers/metting-provider";
 import { UserMeetingProvider } from "../metting-room/providers/user-metting-provider";
 import RoomLayoutWelcome from "./components/room-layout-welcome";
 import ListUserWellcome from "./components/list-user-welcome";
-import useUserSelectRoomLayout from "@/stores/use-user-select-room-layout";
 import UserSelectWellcome from "./components/user-select-wellcome";
 import { useEffect } from "react";
+import useUserSelectWelcomeScreen from "@/stores/use-user-select-welcome-screen";
 
 function WelcomeScreen() {
     const { deviceInfor } = useDeviceInforStore();
 
-    const { userSelectRoomLayout, setUserSelectRoomLayout, clearUserSelectRoomLayout } = useUserSelectRoomLayout();
+    const {
+        userSelectWelcomeScreen,
+        upsertUserSelectWelcomeScreen,
+        removeExpiredUserSelectWelcomeScreen,
+    } = useUserSelectWelcomeScreen();
 
     const now = moment();
 
@@ -44,11 +48,11 @@ function WelcomeScreen() {
         if (!meeting) return;
 
         const unsub = window.faceEmbedding.onNewFaceDetected((data) => {
-            console.log("onNewFaceDetected", data)
-            if(data.userName !== "anonymous") {
-                setUserSelectRoomLayout({
+            console.log("onNewFaceDetected", data.userName)
+            if (data.userName !== "anonymous") {
+                upsertUserSelectWelcomeScreen({
                     userName: data.userName,
-                    userId: data.userName
+                    timeStart: new Date().getTime(),
                 })
             }
         })
@@ -61,20 +65,22 @@ function WelcomeScreen() {
             unsub()
             window.faceEmbedding.disable()
         }
-    }, [meeting])
+    }, [meeting, upsertUserSelectWelcomeScreen])
 
+    // Tự xoá các “check” user sau 30 giây dựa trên `timeStart`
     useEffect(() => {
-        if (!userSelectRoomLayout) return;
+        if (!meeting) return;
 
-        const id = setTimeout(() => {
-            clearUserSelectRoomLayout();
-        }, 30_000);
+        const intervalId = window.setInterval(() => {
+            removeExpiredUserSelectWelcomeScreen(30_000)
+        }, 1000)
 
-        return () => clearTimeout(id);
-    }, [userSelectRoomLayout, clearUserSelectRoomLayout]);
+        return () => {
+            window.clearInterval(intervalId)
+        }
+    }, [meeting, removeExpiredUserSelectWelcomeScreen])
 
     // render
-
     if (currentRoomSnapshotQuery.isLoading) {
         return (
             <div className="text-text pt-20 text-center">Đang tải cuộc họp...</div>
@@ -98,7 +104,7 @@ function WelcomeScreen() {
                             </div>
                             <div className="col-span-3">
                                 {
-                                    userSelectRoomLayout ?
+                                    userSelectWelcomeScreen.length > 0 ?
                                         <UserSelectWellcome /> :
                                         <ListUserWellcome />
                                 }

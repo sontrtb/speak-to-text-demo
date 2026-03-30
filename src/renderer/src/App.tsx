@@ -1,5 +1,4 @@
 import { Routes, Route, useSearchParams } from 'react-router-dom'
-import HomePage from '@/pages/home'
 import { SignIn } from '@/pages/sign-in'
 import DashboardPage from '@/pages/dashboard'
 import CreateMeet from '@/pages/create-meet'
@@ -44,7 +43,7 @@ export default function App() {
         <VirtualKeyboardProvider>
           <div className="relative z-10">
             <Routes>
-              <Route path="/" element={<HomePage />} />
+              <Route path="/" element={<WelcomeScreen />} />
               <Route path="/sign-in" element={<SignIn />} />
 
               <Route path="/welcome" element={<WelcomeScreen />} />

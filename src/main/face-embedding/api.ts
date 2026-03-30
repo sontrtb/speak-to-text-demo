@@ -1,5 +1,9 @@
 import axios from "axios";
 import { IFaceSearchRes } from "./types";
+// import path from "node:path";
+// import fs from "node:fs";
+// import os from "node:os";
+// import { pathToFileURL } from "node:url";
 
 const apiClient = axios.create({
   baseURL: "https://smr.d2s.com.vn:12000/api",
@@ -26,6 +30,13 @@ async function callRecognitionAPI(jpgBuffer: Buffer): Promise<IFaceSearchRes | n
     const { data } = await apiClient.post<IFaceSearchRes>(
       "/FaceCamera/CheckFaceAccount",
       formData,
+      {
+        headers: {
+          // Keep consistent with the renderer-side implementation.
+          // The server expects multipart/form-data payload.
+          "Content-Type": "multipart/form-data",
+        },
+      },
     );
 
     return data;
