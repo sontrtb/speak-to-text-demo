@@ -1,8 +1,10 @@
-const cache = [];
+import { ICacheFace } from "./types";
+
+const cache: ICacheFace[] = [];
 const CACHE_TTL = 10000; // 10 giây
 const SIMILARITY_THRESHOLD = 0.75;
 
-export function cosineSimilarity(a, b) {
+export function cosineSimilarity(a: number[], b: number[]) {
   let dot = 0, normA = 0, normB = 0;
 
   for (let i = 0; i < a.length; i++) {
@@ -37,10 +39,10 @@ export function findMatchedFace(embedding) {
 }
 
 // 👉 thêm face mới
-export function addFaceToCache(embedding, name = null) {
+export function addFaceToCache(embedding: number[], userName: string) {
   cache.push({
     embedding,
-    name,
+    userName,
     lastSeen: Date.now()
   });
 }

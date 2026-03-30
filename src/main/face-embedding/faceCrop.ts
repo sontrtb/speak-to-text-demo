@@ -1,9 +1,11 @@
 import { createCanvas } from "canvas";
-import { WIDTH, HEIGHT, PADDING } from "./config.js";
+import { PADDING } from "./config.js";
 import { IFacesCrops } from "./types/index.js";
 
 export async function facesCrops(sourceCanvas, faces) {
   const saved: IFacesCrops[] = [];
+  const imgW = sourceCanvas.width;
+  const imgH = sourceCanvas.height;
 
   for (let i = 0; i < faces.length; i++) {
     const face = faces[i];
@@ -11,8 +13,8 @@ export async function facesCrops(sourceCanvas, faces) {
     // Thêm padding, clamp trong bounds ảnh
     const x1    = Math.max(0, Math.floor(face.x1 - PADDING));
     const y1    = Math.max(0, Math.floor(face.y1 - PADDING));
-    const x2    = Math.min(WIDTH,  Math.ceil(face.x2 + PADDING));
-    const y2    = Math.min(HEIGHT, Math.ceil(face.y2 + PADDING));
+    const x2    = Math.min(imgW, Math.ceil(face.x2 + PADDING));
+    const y2    = Math.min(imgH, Math.ceil(face.y2 + PADDING));
     const cropW = x2 - x1;
     const cropH = y2 - y1;
 

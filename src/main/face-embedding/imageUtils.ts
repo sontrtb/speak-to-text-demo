@@ -2,15 +2,24 @@
 import { createCanvas, loadImage } from "canvas";
 import { WIDTH, HEIGHT } from "./config.js";
 
+export type DecodedFrame = {
+  canvas: ReturnType<typeof createCanvas>;
+  ctx: ReturnType<ReturnType<typeof createCanvas>["getContext"]>;
+  width: number;
+  height: number;
+};
+
 /**
- * Decode buffer JPEG thành canvas + imageData.
+ * Decode buffer JPEG thành canvas đúng kích thước gốc (dùng cho tiling + crop mặt).
  */
-export async function decodeJPEG(buffer) {
+export async function decodeJPEG(buffer: Buffer): Promise<DecodedFrame> {
   const img = await loadImage(buffer);
-  const canvas = createCanvas(WIDTH, HEIGHT);
+  const width = img.width;
+  const height = img.height;
+  const canvas = createCanvas(width, height);
   const ctx = canvas.getContext("2d");
-  ctx.drawImage(img, 0, 0, WIDTH, HEIGHT);
-  return { canvas, ctx, imageData: ctx.getImageData(0, 0, WIDTH, HEIGHT).data };
+  ctx.drawImage(img, 0, 0);
+  return { canvas, ctx, width, height };
 }
 
 /**

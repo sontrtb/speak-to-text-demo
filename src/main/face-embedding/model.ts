@@ -7,6 +7,7 @@ export async function loadModel() {
   session = await ort.InferenceSession.create(MODEL_PATH);
   console.log("ONNX model loaded");
   console.log("Input names:", session.inputNames);
+  console.log("Metadata:", session.inputMetadata);
   console.log("Output names:", session.outputNames);
 }
 

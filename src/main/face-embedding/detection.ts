@@ -25,6 +25,39 @@ export function nms(detections: IDetectionData[]) {
   return kept;
 }
 
+/**
+ * Giống NMS nhưng thay vì bỏ box bị overlap, gộp chúng thành union.
+ * Dùng sau khi merge detection từ nhiều tile + full-frame để bounding box
+ * bao trọn toàn bộ mặt dù từng tile chỉ thấy một phần.
+ */
+export function mergeNms(detections: IDetectionData[]): IDetectionData[] {
+  let remaining = [...detections].sort((a, b) => b.score - a.score);
+  const kept: IDetectionData[] = [];
+
+  while (remaining.length > 0) {
+    const best = remaining.shift()!;
+    const group = [best];
+
+    remaining = remaining.filter(d => {
+      if (iou(best, d) >= IOU_THRESHOLD) {
+        group.push(d);
+        return false;
+      }
+      return true;
+    });
+
+    kept.push({
+      x1: Math.min(...group.map(d => d.x1)),
+      y1: Math.min(...group.map(d => d.y1)),
+      x2: Math.max(...group.map(d => d.x2)),
+      y2: Math.max(...group.map(d => d.y2)),
+      score: best.score,
+    });
+  }
+
+  return kept;
+}
+
 export function parseDetections(output: Float32Array): IDetectionData[] {
   const numAnchors = 8400;
   const detections: IDetectionData[] = [];

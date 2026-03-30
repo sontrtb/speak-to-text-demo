@@ -10,11 +10,12 @@ import RoomLayoutWelcome from "./components/room-layout-welcome";
 import ListUserWellcome from "./components/list-user-welcome";
 import useUserSelectRoomLayout from "@/stores/use-user-select-room-layout";
 import UserSelectWellcome from "./components/user-select-wellcome";
+import { useEffect } from "react";
 
 function WelcomeScreen() {
     const { deviceInfor } = useDeviceInforStore();
 
-    const { userSelectRoomLayout } = useUserSelectRoomLayout();
+    const { userSelectRoomLayout, setUserSelectRoomLayout, clearUserSelectRoomLayout } = useUserSelectRoomLayout();
 
     const now = moment();
 
@@ -39,9 +40,50 @@ function WelcomeScreen() {
     const currentRoomSnapshotData = currentRoomSnapshotQuery.data?.data
     const meeting = currentRoomSnapshotData?.meeting
 
+    useEffect(() => {
+        if (!meeting) return;
+
+        const unsub = window.faceEmbedding.onNewFaceDetected((data) => {
+            console.log("onNewFaceDetected", data)
+            if(data.userName !== "anonymous") {
+                setUserSelectRoomLayout({
+                    userName: data.userName,
+                    userId: data.userName
+                })
+            }
+        })
+
+        void window.faceEmbedding.enable().catch((err) => {
+            console.error('faceEmbedding.enable failed:', err)
+        })
+
+        return () => {
+            unsub()
+            window.faceEmbedding.disable()
+        }
+    }, [meeting])
+
+    useEffect(() => {
+        if (!userSelectRoomLayout) return;
+
+        const id = setTimeout(() => {
+            clearUserSelectRoomLayout();
+        }, 30_000);
+
+        return () => clearTimeout(id);
+    }, [userSelectRoomLayout, clearUserSelectRoomLayout]);
+
+    // render
+
+    if (currentRoomSnapshotQuery.isLoading) {
+        return (
+            <div className="text-text pt-20 text-center">Đang tải cuộc họp...</div>
+        )
+    }
+
     if (!meeting) {
         return (
-            <div>Đang tải...</div>
+            <div className="text-text pt-20 text-center">Không có cuộc họp nào trong thời gian này</div>
         )
     }
 

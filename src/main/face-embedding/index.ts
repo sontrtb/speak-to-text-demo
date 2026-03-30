@@ -1,11 +1,36 @@
 import { loadModel } from "./model";
 import { loadModelEmbed } from "./embedModel";
-import { processStream } from "./processor";
+import { processStream, stopStreamProcessing } from "./processor";
+import { setOnNewFaceDetectedListener } from "./inference";
+import { IUserDataFaceSearch } from "./types";
 
-async function faceEmbedding() {
+let initialized = false;
+let embeddingEnabled = false;
+
+async function ensureModelsLoaded() {
+  if (initialized) return;
   await loadModel();
   await loadModelEmbed();
-  await processStream();
+  initialized = true;
 }
 
-export default faceEmbedding
+export async function enableFaceEmbedding() {
+  if (embeddingEnabled) return;
+  await ensureModelsLoaded();
+  await processStream();
+  embeddingEnabled = true;
+}
+
+export function disableFaceEmbedding() {
+  if (!embeddingEnabled) return;
+  stopStreamProcessing();
+  embeddingEnabled = false;
+}
+
+export function onNewFaceDetected(
+  listener: ((result?: IUserDataFaceSearch, embedding?: number[]) => void | Promise<void>) | null
+) {
+  setOnNewFaceDetectedListener(listener);
+}
+
+export default enableFaceEmbedding;

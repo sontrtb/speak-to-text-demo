@@ -13,7 +13,11 @@ import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { machineIdSync } from "node-machine-id";
 import { RtAudio } from "audify";
-import faceEmbedding from './face-embedding';
+import {
+  enableFaceEmbedding,
+  disableFaceEmbedding,
+  onNewFaceDetected,
+} from './face-embedding';
 
 let screenPermissionDialogShown = false
 
@@ -65,6 +69,14 @@ ipcMain.handle("stop-mic", () => {
     rtAudio.closeStream();
     rtAudio = null;
   }
+});
+
+ipcMain.handle("enable-face-embedding", async () => {
+  await enableFaceEmbedding();
+});
+
+ipcMain.handle("disable-face-embedding", () => {
+  disableFaceEmbedding();
 });
 
 ipcMain.handle('jitsi-screen-sharing-get-sources', async (_event, options) => {
@@ -205,6 +217,7 @@ app.on('window-all-closed', () => {
 })
 
 app.on("before-quit", () => {
+  disableFaceEmbedding();
   if (rtAudio) {
     rtAudio.stop();
     rtAudio.closeStream();
@@ -212,6 +225,10 @@ app.on("before-quit", () => {
   }
 })
 
-faceEmbedding().catch((error) => {
-  console.error("Failed to start face embedding pipeline:", error);
-});
+onNewFaceDetected((result) => {
+  for (const win of BrowserWindow.getAllWindows()) {
+    if (!win.isDestroyed()) {
+      win.webContents.send('face:new-detected', result)
+    }
+  }
+})
