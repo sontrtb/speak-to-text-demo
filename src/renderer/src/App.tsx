@@ -17,6 +17,7 @@ import 'react-simple-keyboard/build/css/index.css';
 import SecondScreenPage from './pages/second-screen'
 import DeviceIdentificationProvider from './providers/device-identification-provider'
 import WelcomeScreen from './pages/welcome-screen'
+import HomePage from './pages/home'
 
 export default function App() {
   const [searchParams] = useSearchParams();
@@ -43,7 +44,7 @@ export default function App() {
         <VirtualKeyboardProvider>
           <div className="relative z-10">
             <Routes>
-              <Route path="/" element={<WelcomeScreen />} />
+              <Route path="/" element={<HomePage />} />
               <Route path="/sign-in" element={<SignIn />} />
 
               <Route path="/welcome" element={<WelcomeScreen />} />
