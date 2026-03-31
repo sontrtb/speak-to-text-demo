@@ -64,7 +64,7 @@ function InputFile({
 
     return (
         <div>
-            <div className="h-60 overflow-scroll hide-scrollbar mb-2">
+            <div className="max-h-60 overflow-scroll hide-scrollbar mb-2">
                 {
                     isPreview && files.map((file) => (
                         <div key={file.id} className="flex gap-4 p-2 items-center border rounded-md mb-2 bg-white/20">
