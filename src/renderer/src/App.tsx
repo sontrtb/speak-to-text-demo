@@ -18,6 +18,7 @@ import SecondScreenPage from './pages/second-screen'
 import DeviceIdentificationProvider from './providers/device-identification-provider'
 import WelcomeScreen from './pages/welcome-screen'
 import HomePage from './pages/home'
+import DemoSpeakToText from './pages/demo-speak-to-text'
 
 export default function App() {
   const [searchParams] = useSearchParams();
@@ -44,7 +45,7 @@ export default function App() {
         <VirtualKeyboardProvider>
           <div className="relative z-10">
             <Routes>
-              <Route path="/" element={<HomePage />} />
+              <Route path="/" element={<DemoSpeakToText />} />
               <Route path="/sign-in" element={<SignIn />} />
 
               <Route path="/welcome" element={<WelcomeScreen />} />
