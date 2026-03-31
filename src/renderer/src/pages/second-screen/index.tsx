@@ -5,6 +5,7 @@ import keyQuery from "@/apis/keyQuery";
 import { currentRoomSnapshot } from "@/apis/room";
 import { useDeviceInforStore } from "@/stores/use-device-infor-store";
 import moment from "moment";
+import { useEffect } from "react";
 
 
 function SecondScreenPage() {
@@ -31,6 +32,12 @@ function SecondScreenPage() {
         enabled: !!deviceInfor?.roomId && !!deviceInfor!.deviceId
     })
     const currentRoomSnapshotData = currentRoomSnapshotQuery.data?.data
+
+    useEffect(() => {
+        const timeOutRefetch = setTimeout(currentRoomSnapshotQuery.refetch, 60000)
+
+        return () => clearTimeout(timeOutRefetch)
+    }, [])
 
     return (
         <div

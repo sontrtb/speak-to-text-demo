@@ -110,6 +110,10 @@ export const UserMeetingProvider = ({ children }: { children: React.ReactNode })
             }
         })
 
+        // const unsubscribeRaiseHand = subscribe(EActionNoti.RaiseHand, (data) => {
+        //    console.log("data", data)
+        // })
+
         const unsubscribeKickParticipant = subscribe(EActionNoti.KickParticipant, (data) => {
             setMembers((prev) => prev.filter(m => m.userName !== data.username))
         })
@@ -119,6 +123,7 @@ export const UserMeetingProvider = ({ children }: { children: React.ReactNode })
             unsubscribeToggleAllMedia()
             unsubscribeSyncParticipantState()
             unsubscribeKickParticipant()
+            // unsubscribeRaiseHand()
         }
     }, [subscribe])
 
